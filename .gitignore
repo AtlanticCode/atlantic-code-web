@@ -1,14 +1,46 @@
+# Dependencias
 node_modules/
+.npm/
+
+# Compilación y cachés de herramientas
 dist/
 .astro/
-.wrangler/
 .cloudflare/
+.wrangler/
+.vite/
+.cache/
+.eslintcache
+*.tsbuildinfo
+
+# Secretos y variables locales (los .example sí se versionan)
 .dev.vars
 .dev.vars.*
 !.dev.vars.example
 .env
 .env.*
+!.env.example
+*.pem
+*.key
+
+# Pruebas e informes
 test-results/
 playwright-report/
+coverage/
+
+# Imágenes originales y copias de seguridad (solo se versionan los WebP de src/assets/images)
 image-sources/
+
+# Registros
+*.log
+npm-debug.log*
+
+# Claude Code: skills y agentes del proyecto sí se versionan, la configuración local no
+.claude/settings.local.json
+.claude/worktrees/
+
+# Editores y sistema operativo
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
