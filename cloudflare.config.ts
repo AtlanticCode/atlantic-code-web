@@ -5,6 +5,8 @@ export default defineConfig({
   worker: {
     name: 'atlantic-code-web',
     compatibilityDate: '2026-12-15',
+    // Serves the site on the custom domain only; this also turns workers.dev off by default.
+    domains: [new URL(SITE.url).hostname],
     env: {
       ASSETS: bindings.assets(),
       EMAIL: bindings.sendEmail({

@@ -45,17 +45,20 @@ Web Analytics → Add a site → `atlanticcode.dev` → instalación **manual**.
 
 1. Crea el repositorio en GitHub y sube `main`.
 2. Workers & Pages → Create → Import a repository. Nombre del Worker: `atlantic-code-web`.
-3. Ajustes de build:
-   - Build command: `npm run build`
-   - Deploy command: `npx cf deploy`
+3. Ajustes de build. Cloudflare detecta el proyecto y propone estos comandos; déjalos:
+   - Build command: `npx cf build`
+   - Deploy command: `npx cf deploy --prebuilt`
    - Preview command: `npx cf previews deploy`
    - Variables de build: `PUBLIC_TURNSTILE_SITE_KEY` = tu Site Key, `NODE_VERSION` = `24`
-4. Worker → Settings → Variables and Secrets → añade el **secreto** `TURNSTILE_SECRET_KEY`. El primer despliegue puede fallar si aún no existe: añádelo y relánzalo.
-5. Worker → Settings → Domains & Routes → Add → Custom domain → `atlanticcode.dev`.
+4. Worker → Settings → Variables and Secrets → añade `TURNSTILE_SECRET_KEY` con tipo **Secret**.
+   - **Nunca como variable de texto (`Text`)**: Cloudflare la imprime en claro en los logs de build. Si pasa, rota la clave en Turnstile («Rotate Secret Key»), borra la variable y créala de nuevo como Secret.
+   - El primer despliegue falla mientras no exista: añádelo y reintenta el build.
+5. **Primer despliegue con `--force`.** El Worker se crea desde el panel con valores distintos a `cloudflare.config.ts`, y `cf deploy` aborta para no pisarlos. Cambia el Deploy command a `npx cf deploy --prebuilt --force`, relanza el build y, cuando salga en verde, **vuelve a `npx cf deploy --prebuilt`**.
+6. El dominio `atlanticcode.dev` ya está declarado en `cloudflare.config.ts` (`domains`): el despliegue lo adjunta y crea el registro de la web en la raíz. No toca MX, SPF, DKIM ni DMARC. No lo añadas también a mano.
 
 Si olvidas `PUBLIC_TURNSTILE_SITE_KEY`, la compilación en Workers Builds falla a propósito.
 
-No he podido probar estos comandos contra tu cuenta. En las previsualizaciones por rama el formulario rechaza el envío (origen distinto): es intencionado.
+En las previsualizaciones por rama el formulario rechaza el envío (origen distinto): es intencionado.
 
 ## 7. Seguridad de la zona
 
