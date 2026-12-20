@@ -2,16 +2,9 @@
 
 Las páginas legales son **plantillas, no asesoramiento legal**. Una persona cualificada debe revisarlas antes de publicar.
 
-## Rellenar
+## Datos del titular
 
-En `src/i18n/legal/es.ts` y `en.ts`:
-
-| Marcador              | Qué es                       |
-| --------------------- | ---------------------------- |
-| `[[NOMBRE_COMPLETO]]` | Nombre del titular           |
-| `[[NIF]]`             | NIF                          |
-| `[[DOMICILIO]]`       | Domicilio a efectos legales  |
-| `[[CORREO_LEGAL]]`    | Correo para ejercer derechos |
+Rellenados el 2026-12-20 en `src/i18n/legal/es.ts` y `en.ts`: nombre, NIF, domicilio y correo (`info@atlanticcode.dev`). Si cambian, se editan ahí. Confirma que el domicilio es el que quieres publicar y si «Loc» debe decir «Local».
 
 ## Confirmar en la revisión
 
