@@ -4,7 +4,7 @@ Las páginas legales son **plantillas, no asesoramiento legal**. Una persona cua
 
 ## Datos del titular
 
-Rellenados el 2026-12-20 en `src/i18n/legal/es.ts` y `en.ts`: nombre, NIF, domicilio y correo (`info@atlanticcode.dev`). Si cambian, se editan ahí. Confirma que el domicilio es el que quieres publicar.
+Rellenados el 2026-12-20 en `src/i18n/legal/es.ts` y `en.ts`: nombre, NIF, domicilio y correo (`info@atlanticcode.dev`). Si cambian, se editan ahí.
 
 ## Confirmar en la revisión
 

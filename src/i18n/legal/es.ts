@@ -13,7 +13,7 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
         heading: 'Titular del sitio',
         paragraphs: [
           'Titular: Mario Monzón Delgado, con NIF 42210834S, que opera con la marca Atlantic Code.',
-          'Domicilio: Calle Diego de Alcalá, 49, Local, 35110 Vecindario.',
+          'Domicilio: Calle Diego de Alcalá, 49, Local, 35110 Vecindario, Las Palmas (Gran Canaria).',
           `Contacto: ${SITE.email}.`,
         ],
       },
@@ -48,7 +48,7 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'Responsable del tratamiento',
         paragraphs: [
-          `Mario Monzón Delgado, con NIF 42210834S y domicilio en Calle Diego de Alcalá, 49, Local, 35110 Vecindario. Contacto: ${SITE.email}.`,
+          `Mario Monzón Delgado, con NIF 42210834S y domicilio en Calle Diego de Alcalá, 49, Local, 35110 Vecindario, Las Palmas (Gran Canaria). Contacto: ${SITE.email}.`,
         ],
       },
       {
