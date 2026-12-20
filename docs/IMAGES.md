@@ -4,17 +4,17 @@ Prompts de todas las ilustraciones de la web. Destino: `src/assets/images/*.webp
 
 ## Estado
 
-| Archivo                | Uso                                    | Proporción | Ancho   | Peso máx. | Estado    |
-| ---------------------- | -------------------------------------- | ---------- | ------- | --------- | --------- |
-| `hero.webp`            | Portada, junto al titular              | 16:9       | 1024 px | ~250 KB   | Pendiente |
-| `service-apps.webp`    | Servicio «Apps móviles»                | 4:3        | 800 px  | ~150 KB   | Pendiente |
-| `service-web.webp`     | Servicio «Webs a medida»               | 4:3        | 800 px  | ~150 KB   | Pendiente |
-| `service-backend.webp` | Servicio «Backends y APIs»             | 4:3        | 800 px  | ~150 KB   | Pendiente |
-| `og-background.webp`   | Fondo de la imagen para redes sociales | 1.91:1     | 1024 px | ~150 KB   | Pendiente |
+| Archivo                | Uso                                    | Proporción | Ancho   | Peso máx. | Estado   |
+| ---------------------- | -------------------------------------- | ---------- | ------- | --------- | -------- |
+| `hero.webp`            | Portada, junto al titular              | 16:9       | 1024 px | ~250 KB   | Generada |
+| `service-apps.webp`    | Servicio «Apps móviles»                | 4:3        | 800 px  | ~150 KB   | Generada |
+| `service-web.webp`     | Servicio «Webs a medida»               | 4:3        | 800 px  | ~150 KB   | Generada |
+| `service-backend.webp` | Servicio «Backends y APIs»             | 4:3        | 800 px  | ~150 KB   | Generada |
+| `og-background.webp`   | Fondo de la imagen para redes sociales | 1.91:1     | 1024 px | ~150 KB   | Generada |
 
-`hero.webp`: el servicio de imágenes de `agy` devolvió HTTP 500 en dos intentos (2026-12-20).
+Las cinco ilustraciones se colocaron en `image-sources/` el 2026-12-20. Se generaron fuera de este proyecto y la herramienta no quedó registrada; los WebP se recortaron y convirtieron con `sharp`.
 
-`public/og-image.png` ya existe: compuesta sin IA con `node scripts/build-og-image.mjs` (2026-12-20). Cuando exista `og-background.webp` habrá que añadirlo a ese script.
+`public/og-image.png` se compone con `node scripts/build-og-image.mjs` (usa `og-background.webp`); vuelve a ejecutarlo si cambias ese fondo o el titular.
 
 ## Cómo generarlas
 

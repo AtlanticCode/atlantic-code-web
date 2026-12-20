@@ -26,6 +26,7 @@ export const en: Dictionary = {
     subtitle:
       'Custom apps and websites for small businesses and freelancers in the Canary Islands. You deal with me directly, in plain language.',
     cta: 'Tell me about your project',
+    imageAlt: 'Geometric volcano rising from the ocean, with an orange ember above the summit',
   },
   services: {
     title: 'Services',
@@ -33,14 +34,17 @@ export const en: Dictionary = {
       {
         title: 'Mobile apps',
         text: 'Android and iOS with Flutter, built so your customers actually use them every day.',
+        imageAlt: 'Two phones joined by a zigzag line',
       },
       {
         title: 'Custom websites',
         text: 'Fast, secure and easy to update, without leaning on templates.',
+        imageAlt: 'Browser windows made of geometric blocks',
       },
       {
         title: 'Backends and APIs',
         text: 'For when your project needs users, data or connections to other systems.',
+        imageAlt: 'Network of connected hexagons',
       },
     ],
   },

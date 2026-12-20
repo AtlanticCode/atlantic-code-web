@@ -1,4 +1,4 @@
-// Renders public/og-image.png (1200×630) from the brand's own SVG, fonts and colours.
+// Renders public/og-image.png (1200×630) from the brand's SVG logo, fonts, colours and og-background.webp.
 // Usage: node scripts/build-og-image.mjs
 import { readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
@@ -17,7 +17,7 @@ const html = `<style>
 ${tokens}
 ${font('sora', 300)}${font('sora', 700)}${font('jetbrains-mono', 400)}
 .c{fill:var(--on-deep)}
-body{margin:0;width:1200px;height:630px;box-sizing:border-box;padding:80px;background:var(--deep) url(data:image/svg+xml;base64,${read('src/assets/waves.svg', 'base64')}) 0 0/96px 48px;color:var(--on-deep);font-family:sora;display:flex;flex-direction:column;justify-content:space-between}
+body{margin:0;width:1200px;height:630px;box-sizing:border-box;padding:80px 80px 120px;background:var(--deep) url(data:image/webp;base64,${read('src/assets/images/og-background.webp', 'base64')}) center/cover;color:var(--on-deep);font-family:sora;display:flex;flex-direction:column;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:20px;font-size:48px;font-weight:300}
 b{font-weight:700}
 svg{width:96px;height:96px}

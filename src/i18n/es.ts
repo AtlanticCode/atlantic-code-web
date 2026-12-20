@@ -25,6 +25,7 @@ export const es = {
     subtitle:
       'Apps y webs a medida para pymes y autónomos de Canarias, con trato directo y lenguaje claro.',
     cta: 'Cuéntame tu proyecto',
+    imageAlt: 'Volcán geométrico que sale del océano, con una brasa naranja sobre la cima',
   },
   services: {
     title: 'Servicios',
@@ -32,14 +33,17 @@ export const es = {
       {
         title: 'Apps móviles',
         text: 'Android e iOS con Flutter, pensadas para que tu cliente las use a diario.',
+        imageAlt: 'Dos móviles unidos por una línea en zigzag',
       },
       {
         title: 'Webs a medida',
         text: 'Rápidas, seguras y fáciles de actualizar, sin depender de plantillas.',
+        imageAlt: 'Ventanas de navegador formadas por bloques geométricos',
       },
       {
         title: 'Backends y APIs',
         text: 'Cuando el proyecto necesita usuarios, datos o integraciones con otros sistemas.',
+        imageAlt: 'Red de hexágonos conectados',
       },
     ],
   },

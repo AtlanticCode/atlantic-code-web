@@ -70,6 +70,24 @@ for (const [width, menuRows] of [
   });
 }
 
+test('every illustration loads and has a description', async ({ page }) => {
+  for (const path of ['/', '/en/']) {
+    await page.goto(path);
+    await page.evaluate(() => {
+      for (const img of document.images) img.loading = 'eager';
+    });
+    await page.waitForFunction(() => [...document.images].every((img) => img.complete));
+    const images = await page.evaluate(() =>
+      [...document.images].map((img) => ({ loaded: img.naturalWidth > 0, alt: img.alt })),
+    );
+    expect(images).toHaveLength(4);
+    for (const { loaded, alt } of images) {
+      expect(loaded).toBe(true);
+      expect(alt.length).toBeGreaterThan(10);
+    }
+  }
+});
+
 test('legal pages and the 404 are accessible', async ({ page }) => {
   for (const path of ['/aviso-legal/', '/en/privacy-policy/', '/does-not-exist']) {
     const response = await page.goto(path);
