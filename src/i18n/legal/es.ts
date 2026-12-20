@@ -1,3 +1,4 @@
+import { SITE } from '../../config/site';
 import type { LegalDocument } from '../types';
 
 const updated = 'Última actualización: diciembre de 2026';
@@ -13,7 +14,7 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
         paragraphs: [
           'Titular: Mario Monzón Delgado, con NIF 42210834S, que opera con la marca Atlantic Code.',
           'Domicilio: Calle Diego de Alcalá, 49, Loc, 35110 Vecindario.',
-          'Contacto: info@atlanticcode.dev.',
+          `Contacto: ${SITE.email}.`,
         ],
       },
       {
@@ -47,7 +48,7 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'Responsable del tratamiento',
         paragraphs: [
-          'Mario Monzón Delgado, con NIF 42210834S y domicilio en Calle Diego de Alcalá, 49, Loc, 35110 Vecindario. Contacto: info@atlanticcode.dev.',
+          `Mario Monzón Delgado, con NIF 42210834S y domicilio en Calle Diego de Alcalá, 49, Loc, 35110 Vecindario. Contacto: ${SITE.email}.`,
         ],
       },
       {
@@ -79,7 +80,7 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'Tus derechos',
         paragraphs: [
-          'Puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación del tratamiento y la portabilidad de tus datos escribiendo a info@atlanticcode.dev.',
+          `Puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación del tratamiento y la portabilidad de tus datos escribiendo a ${SITE.email}.`,
           'Si crees que no he atendido bien tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).',
         ],
       },

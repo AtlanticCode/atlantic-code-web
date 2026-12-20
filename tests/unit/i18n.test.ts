@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { SITE } from '../../src/config/site';
 import { getDictionary, LOCALES, PAGE_PATHS } from '../../src/i18n';
 import { en } from '../../src/i18n/en';
 import { es } from '../../src/i18n/es';
@@ -28,6 +29,20 @@ describe('dictionaries', () => {
   it('give every page a different path per language', () => {
     const paths = Object.values(PAGE_PATHS).flatMap((page) => Object.values(page));
     expect(new Set(paths).size).toBe(paths.length);
+  });
+});
+
+describe('legal pages', () => {
+  const documents = LOCALES.flatMap((locale) => Object.values(getDictionary(locale).legal));
+
+  it('have no unfilled marker', () => {
+    expect(JSON.stringify(documents)).not.toMatch(/\[\[[A-Z_]+\]\]/);
+  });
+
+  it('give the contact email in both the notice and the privacy policy', () => {
+    for (const document of documents) {
+      expect(JSON.stringify(document)).toContain(SITE.email);
+    }
   });
 });
 

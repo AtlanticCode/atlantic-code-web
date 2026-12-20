@@ -1,3 +1,4 @@
+import { SITE } from '../../config/site';
 import type { LegalDocument } from '../types';
 
 const updated = 'Last updated: December 2026';
@@ -13,7 +14,7 @@ export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
         paragraphs: [
           'Owner: Mario Monzón Delgado, tax ID 42210834S, trading as Atlantic Code.',
           'Address: Calle Diego de Alcalá, 49, Loc, 35110 Vecindario.',
-          'Contact: info@atlanticcode.dev.',
+          `Contact: ${SITE.email}.`,
         ],
       },
       {
@@ -47,7 +48,7 @@ export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'Data controller',
         paragraphs: [
-          'Mario Monzón Delgado, tax ID 42210834S, address Calle Diego de Alcalá, 49, Loc, 35110 Vecindario. Contact: info@atlanticcode.dev.',
+          `Mario Monzón Delgado, tax ID 42210834S, address Calle Diego de Alcalá, 49, Loc, 35110 Vecindario. Contact: ${SITE.email}.`,
         ],
       },
       {
@@ -79,7 +80,7 @@ export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'Your rights',
         paragraphs: [
-          'You can ask to access, correct, delete, object to, restrict or move your data by writing to info@atlanticcode.dev.',
+          `You can ask to access, correct, delete, object to, restrict or move your data by writing to ${SITE.email}.`,
           'If you believe I have not respected your rights, you can complain to the Spanish Data Protection Agency (www.aepd.es).',
         ],
       },
