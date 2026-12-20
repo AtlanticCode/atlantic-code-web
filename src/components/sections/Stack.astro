@@ -1,0 +1,50 @@
+---
+import { TECHNOLOGIES } from '../../config/site';
+import { SECTION_IDS, type Dictionary } from '../../i18n';
+import Container from '../ui/Container.astro';
+import Heading from '../ui/Heading.astro';
+
+interface Props {
+  dictionary: Dictionary;
+}
+const { dictionary: t } = Astro.props;
+---
+
+<section class="section" id={SECTION_IDS.stack} aria-labelledby="stack-title">
+  <Container>
+    <Heading level={2} id="stack-title">
+      {t.stack.title}
+    </Heading>
+    <ul>
+      {TECHNOLOGIES.map((name) => (
+        <li>{name}</li>
+      ))}
+    </ul>
+  </Container>
+</section>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: 300 clamp(1.5rem, 1rem + 2vw, 2.25rem) / 1.5 var(--font-display);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  li::before {
+    width: 0.625rem;
+    height: 0.55rem;
+    background: var(--ocean);
+    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+    content: '';
+  }
+</style>

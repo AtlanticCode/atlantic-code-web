@@ -1,0 +1,86 @@
+---
+import { SECTION_IDS, type Dictionary } from '../../i18n';
+import Container from '../ui/Container.astro';
+import Heading from '../ui/Heading.astro';
+
+interface Props {
+  dictionary: Dictionary;
+}
+const { dictionary: t } = Astro.props;
+---
+
+<section class="section process" id={SECTION_IDS.process} aria-labelledby="process-title">
+  <Container>
+    <Heading level={2} id="process-title">
+      {t.process.title}
+    </Heading>
+    <ol>
+      {t.process.steps.map((step, index) => (
+        <li>
+          <span class="marker" aria-hidden="true">
+            {index + 1}
+          </span>
+          <Heading level={3}>{step.title}</Heading>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </Container>
+</section>
+
+<style>
+  .process {
+    background: var(--bg-2);
+  }
+
+  ol {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--space-2);
+    align-content: start;
+  }
+
+  .marker {
+    display: grid;
+    grid-row: span 2;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.5rem;
+    background: var(--deep);
+    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+    color: var(--on-deep);
+    font: 600 1rem var(--font-mono);
+  }
+
+  li:last-child .marker {
+    background: var(--lava);
+    color: var(--on-lava);
+  }
+
+  p {
+    margin-block: var(--space-1) 0;
+  }
+
+  @media (width >= 56rem) {
+    ol {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    li {
+      grid-template-columns: 1fr;
+      row-gap: var(--space-2);
+    }
+
+    .marker {
+      grid-row: auto;
+    }
+  }
+</style>

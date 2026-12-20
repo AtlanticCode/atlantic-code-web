@@ -1,0 +1,139 @@
+---
+import { SITE } from '../../config/site';
+import { PAGE_PATHS, SECTION_IDS, type Dictionary, type Locale } from '../../i18n';
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+import FormField from '../ui/FormField.astro';
+import Heading from '../ui/Heading.astro';
+
+interface Props {
+  locale: Locale;
+  dictionary: Dictionary;
+}
+const { locale, dictionary } = Astro.props;
+const t = dictionary.contact;
+const f = t.form;
+// Cloudflare's public "always passes" test key; production sets the real one at build time.
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA';
+---
+
+<section class="section contact" id={SECTION_IDS.contact} aria-labelledby="contact-title">
+  <Container class="contact__grid">
+    <div>
+      <Heading level={2} id="contact-title">
+        {t.title}
+      </Heading>
+      <p>{t.intro}</p>
+      <p>
+        {t.emailLead} <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+      <p>{t.location}</p>
+    </div>
+
+    <div>
+      <p class="notice" id={SECTION_IDS.sent}>
+        {f.success}
+      </p>
+      <p class="notice notice--error" id={SECTION_IDS.failed}>
+        {f.errors.server}
+      </p>
+      <noscript>
+        <p class="notice notice--shown">{f.noscript}</p>
+      </noscript>
+
+      <form
+        action="/api/contact"
+        method="post"
+        data-contact-form
+        data-sending={f.sending}
+        data-success={f.success}
+        data-turnstile-error={f.errors.turnstile}
+        data-server-error={f.errors.server}
+      >
+        <FormField
+          name="name"
+          label={f.name}
+          error={f.errors.name}
+          autocomplete="name"
+          minlength={2}
+          maxlength={80}
+        />
+        <FormField
+          name="email"
+          type="email"
+          label={f.email}
+          error={f.errors.email}
+          autocomplete="email"
+          minlength={6}
+          maxlength={254}
+        />
+        <FormField
+          name="message"
+          type="textarea"
+          label={f.message}
+          hint={f.messageHint}
+          error={f.errors.message}
+          minlength={10}
+          maxlength={3000}
+        />
+
+        <div class="field">
+          <label class="consent">
+            <input type="checkbox" name="consent" required aria-describedby="field-consent-error" />
+            <span>
+              {f.consent} <a href={PAGE_PATHS.privacy[locale]}>{f.consentLink}</a>
+            </span>
+          </label>
+          <p
+            class="field__error"
+            aria-live="polite"
+            id="field-consent-error"
+            data-error-for="consent"
+            data-message={f.errors.consent}
+          ></p>
+        </div>
+
+        <div class="trap" aria-hidden="true">
+          <label>
+            {f.honeypot}
+            <input name="website" tabindex="-1" autocomplete="off" />
+          </label>
+        </div>
+        <input type="hidden" name="locale" value={locale} />
+        <input type="hidden" name="elapsedMs" />
+
+        <div
+          class="cf-turnstile"
+          data-sitekey={siteKey}
+          data-language={locale}
+          data-theme="auto"
+        ></div>
+
+        <Button type="submit">{f.submit}</Button>
+        <p class="status" role="status" aria-live="polite" tabindex="-1" data-status></p>
+      </form>
+    </div>
+  </Container>
+</section>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+  import '../../scripts/contact-form';
+</script>
+
+<style>
+  .contact {
+    background: var(--bg-2);
+  }
+
+  .contact :global(.contact__grid) {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (width >= 56rem) {
+    .contact :global(.contact__grid) {
+      grid-template-columns: 2fr 3fr;
+    }
+  }
+</style>

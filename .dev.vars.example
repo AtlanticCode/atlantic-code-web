@@ -1,0 +1,3 @@
+# Claves de prueba oficiales de Turnstile (siempre aprueban). Copia este archivo a .dev.vars.
+# En producción la clave real se guarda como secreto en Cloudflare.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA

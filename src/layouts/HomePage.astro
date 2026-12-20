@@ -1,0 +1,23 @@
+---
+import Contact from '../components/sections/Contact.astro';
+import Hero from '../components/sections/Hero.astro';
+import Process from '../components/sections/Process.astro';
+import Services from '../components/sections/Services.astro';
+import Stack from '../components/sections/Stack.astro';
+import { getDictionary, type Locale } from '../i18n';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+---
+
+<BaseLayout locale={locale} page="home" title={t.meta.title} description={t.meta.description}>
+  <Hero dictionary={t} />
+  <Services dictionary={t} />
+  <Process dictionary={t} />
+  <Stack dictionary={t} />
+  <Contact locale={locale} dictionary={t} />
+</BaseLayout>

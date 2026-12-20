@@ -1,0 +1,32 @@
+---
+import Button from '../components/ui/Button.astro';
+import Container from '../components/ui/Container.astro';
+import Heading from '../components/ui/Heading.astro';
+import { SITE } from '../config/site';
+import { getDictionary, LOCALES, PAGE_PATHS } from '../i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const t = getDictionary('es');
+---
+
+<BaseLayout
+  locale="es"
+  page="home"
+  title={`${t.notFound.title} · ${SITE.name}`}
+  description={t.notFound.text}
+  noindex
+  errorPage
+>
+  {LOCALES.map((locale) => {
+    const { notFound } = getDictionary(locale);
+    return (
+      <Container class="section">
+        <div lang={locale}>
+          <Heading level={locale === 'es' ? 1 : 2}>{notFound.title}</Heading>
+          <p>{notFound.text}</p>
+          <Button href={PAGE_PATHS.home[locale]}>{notFound.cta}</Button>
+        </div>
+      </Container>
+    );
+  })}
+</BaseLayout>

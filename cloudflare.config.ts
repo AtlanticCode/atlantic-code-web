@@ -1,0 +1,18 @@
+import { bindings, defineConfig } from 'cf/config';
+import { SITE } from './src/config/site.ts';
+
+export default defineConfig({
+  worker: {
+    name: 'atlantic-code-web',
+    compatibilityDate: '2026-12-15',
+    env: {
+      ASSETS: bindings.assets(),
+      EMAIL: bindings.sendEmail({
+        destinationAddress: SITE.email,
+        allowedSenderAddresses: [SITE.senderEmail],
+      }),
+      TURNSTILE_SECRET_KEY: bindings.secret(),
+    },
+    observability: { enabled: true },
+  },
+});

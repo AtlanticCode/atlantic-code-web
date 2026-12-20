@@ -1,0 +1,93 @@
+# Pasos manuales en Cloudflare
+
+Nada de esto se ha hecho todavía. Sigue el orden. Los nombres de menú pueden cambiar.
+
+> **Regla de oro:** no actives Email Routing en `atlanticcode.dev` y no toques sus registros MX (`smtp.google.com`). Si alguna pantalla lo pide, **para**.
+
+## 1. DMARC, antes que nada
+
+Hoy el dominio tiene MX de Google, SPF y DKIM, pero **no DMARC**. Si das de alta el envío sin él, Cloudflare crea uno con `p=reject` que afecta a todo tu correo.
+
+DNS → Records → Add record:
+
+- Tipo `TXT`, nombre `_dmarc`
+- Contenido `v=DMARC1; p=none; rua=mailto:info@atlanticcode.dev`
+
+Cuando lleves unas semanas con informes correctos, puedes subir a `p=quarantine`.
+
+## 2. Buzón de destino
+
+1. En Google Workspace, comprueba que `info@atlanticcode.dev` existe (buzón o alias).
+2. Panel de Cloudflare → Compute → Email Service → Email Routing → **Destination Addresses** (es a nivel de cuenta). Añade `info@atlanticcode.dev` y pulsa el enlace del correo que recibas.
+
+## 3. Alta del dominio de envío
+
+Compute → Email Service → **Email Sending** → Onboard domain → `atlanticcode.dev`.
+
+Antes de confirmar, comprueba que los registros propuestos son solo estos:
+
+| Tipo           | Nombre                 |
+| -------------- | ---------------------- |
+| MX y TXT (SPF) | `cf-bounce`            |
+| TXT (DKIM)     | `cf-bounce._domainkey` |
+
+El SPF de la raíz (`v=spf1 include:_spf.google.com ~all`) **no cambia** y no hay que fusionar nada: el de Cloudflare vive en `cf-bounce`. Comprueba que sigue habiendo un solo SPF por nombre.
+
+## 4. Turnstile
+
+Turnstile → Add widget → dominio `atlanticcode.dev`, modo Managed. Guarda la **Site Key** (pública) y la **Secret Key**.
+
+## 5. Web Analytics
+
+Web Analytics → Add a site → `atlanticcode.dev` → instalación **manual**. Copia el token en `webAnalyticsToken` de `src/config/site.ts` y haz commit. No actives la inyección automática.
+
+## 6. Repositorio y despliegue
+
+1. Crea el repositorio en GitHub y sube `main`.
+2. Workers & Pages → Create → Import a repository. Nombre del Worker: `atlantic-code-web`.
+3. Ajustes de build:
+   - Build command: `npm run build`
+   - Deploy command: `npx cf deploy`
+   - Preview command: `npx cf previews deploy`
+   - Variables de build: `PUBLIC_TURNSTILE_SITE_KEY` = tu Site Key, `NODE_VERSION` = `24`
+4. Worker → Settings → Variables and Secrets → añade el **secreto** `TURNSTILE_SECRET_KEY`. El primer despliegue puede fallar si aún no existe: añádelo y relánzalo.
+5. Worker → Settings → Domains & Routes → Add → Custom domain → `atlanticcode.dev`.
+
+Si olvidas `PUBLIC_TURNSTILE_SITE_KEY`, la compilación en Workers Builds falla a propósito.
+
+No he podido probar estos comandos contra tu cuenta. En las previsualizaciones por rama el formulario rechaza el envío (origen distinto): es intencionado.
+
+## 7. Seguridad de la zona
+
+| Ajuste           | Dónde                       | Valor                                                        |
+| ---------------- | --------------------------- | ------------------------------------------------------------ |
+| Cifrado          | SSL/TLS → Overview          | Full (strict)                                                |
+| Always Use HTTPS | SSL/TLS → Edge Certificates | On                                                           |
+| TLS mínimo       | SSL/TLS → Edge Certificates | 1.2                                                          |
+| HSTS             | SSL/TLS → Edge Certificates | max-age 24 meses, includeSubDomains, sin preload             |
+| DNSSEC           | DNS → Settings              | Activar y añadir el DS en el registrador si no es Cloudflare |
+| Bot Fight Mode   | Security → Settings         | On                                                           |
+| Reglas WAF       | Security → Security rules   | Conjunto gratuito gestionado activado                        |
+
+HSTS con `includeSubDomains` obliga a HTTPS en **todos** los subdominios: comprueba que no tienes ninguno solo HTTP.
+
+## 8. Rate limiting (1 regla gratuita)
+
+Security → Security rules → Create rule → Rate limiting:
+
+- Si: URI Path **equals** `/api/contact`
+- Por IP, 3 peticiones cada 10 segundos
+- Acción: Block, 10 segundos
+
+El plan gratuito solo frena ráfagas; la defensa principal es Turnstile.
+
+## 9. Comprobación final
+
+1. Envía el formulario en ES y EN desde `https://atlanticcode.dev`.
+2. Comprueba que llega a `info@` (mira también spam), con el `Reply-To` del remitente.
+3. Envía un correo normal a tu buzón de Google Workspace: debe seguir llegando.
+4. En la consola del navegador no debe haber errores de Content-Security-Policy.
+
+## Plan B
+
+Si el paso 2 o 3 exigiera tocar el MX o un plan de pago, no sigas: se puede cambiar a Resend (plan gratuito) sustituyendo solo el `Mailer` de `src/server/contact/mailer.ts`.

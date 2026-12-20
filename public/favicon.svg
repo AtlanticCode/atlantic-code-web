@@ -1,0 +1,6 @@
+<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+  <style>.c{fill:#0B2A4A}@media(prefers-color-scheme:dark){.c{fill:#F6F1E8}}</style>
+  <path class="c" d="M20 84 L42 24 L54 24 L76 84 Z"/>
+  <path d="M32 64 l6 -7 l6 7 l6 -7 l6 7 l6 -7" fill="none" stroke="#3CC4BE" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <polygon points="54,11 51,16.2 45,16.2 42,11 45,5.8 51,5.8" fill="#F26A2E"/>
+</svg>

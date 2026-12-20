@@ -1,0 +1,66 @@
+---
+import { SITE } from '../../config/site';
+import { PAGE_PATHS, type Dictionary, type Locale } from '../../i18n';
+import Container from '../ui/Container.astro';
+import Logo from '../ui/Logo.astro';
+
+interface Props {
+  locale: Locale;
+  dictionary: Dictionary;
+}
+const { locale, dictionary: t } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <Container class="footer__row">
+    <Logo tagline={t.common.tagline} />
+    <nav aria-label={t.footer.legalNavLabel}>
+      <a href={PAGE_PATHS.legalNotice[locale]}>{t.footer.legalNotice}</a>
+      <a href={PAGE_PATHS.privacy[locale]}>{t.footer.privacy}</a>
+    </nav>
+    <p>
+      © {year} {SITE.name}
+    </p>
+  </Container>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--line);
+    color: var(--brand);
+    font-size: var(--text-small);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    footer {
+      color: var(--ink);
+    }
+  }
+
+  footer :global(.footer__row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-3);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+  }
+</style>

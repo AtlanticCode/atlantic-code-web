@@ -1,0 +1,12 @@
+dist
+.astro
+node_modules
+.cloudflare
+.wrangler
+test-results
+playwright-report
+package-lock.json
+docs/*.html
+.claude
+SPECS.md
+CLAUDE.md

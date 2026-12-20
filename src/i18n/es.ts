@@ -1,0 +1,100 @@
+import { legalEs } from './legal/es';
+
+export const es = {
+  meta: {
+    title: 'Atlantic Code · Apps y webs a medida en Canarias',
+    description:
+      'Apps móviles, webs y backends a medida para pymes y autónomos de Canarias. Trato directo y lenguaje claro.',
+  },
+  common: {
+    skipToContent: 'Saltar al contenido',
+    tagline: 'Software hecho en Canarias',
+    homeLink: 'Atlantic Code, ir al inicio',
+  },
+  nav: {
+    label: 'Principal',
+    services: 'Servicios',
+    process: 'Cómo trabajo',
+    stack: 'Tecnologías',
+    contact: 'Contacto',
+  },
+  languageSwitch: { label: 'Idioma' },
+  hero: {
+    eyebrow: 'Software hecho en Canarias',
+    title: 'Tu negocio, bien conectado.',
+    subtitle:
+      'Apps y webs a medida para pymes y autónomos de Canarias, con trato directo y lenguaje claro.',
+    cta: 'Cuéntame tu proyecto',
+  },
+  services: {
+    title: 'Servicios',
+    items: [
+      {
+        title: 'Apps móviles',
+        text: 'Android e iOS con Flutter, pensadas para que tu cliente las use a diario.',
+      },
+      {
+        title: 'Webs a medida',
+        text: 'Rápidas, seguras y fáciles de actualizar, sin depender de plantillas.',
+      },
+      {
+        title: 'Backends y APIs',
+        text: 'Cuando el proyecto necesita usuarios, datos o integraciones con otros sistemas.',
+      },
+    ],
+  },
+  process: {
+    title: 'Cómo trabajo',
+    steps: [
+      { title: 'Hablamos', text: 'Me cuentas qué necesitas, sin tecnicismos.' },
+      { title: 'Propuesta clara', text: 'Precio, plazo y alcance por escrito antes de empezar.' },
+      { title: 'Avances semanales', text: 'Ves lo que llevo hecho y ajustamos juntos.' },
+      {
+        title: 'Entrega y mantenimiento',
+        text: 'La dejo funcionando y me quedo por si me necesitas.',
+      },
+    ],
+  },
+  stack: { title: 'Tecnologías' },
+  contact: {
+    title: 'Cuéntame qué necesitas',
+    intro: 'Te respondo en 24 horas laborables.',
+    emailLead: 'Si lo prefieres, escríbeme a',
+    location: 'Islas Canarias',
+    form: {
+      name: 'Nombre',
+      email: 'Correo',
+      message: 'Mensaje',
+      messageHint: 'Entre 10 y 3000 caracteres.',
+      consent: 'He leído y acepto la',
+      consentLink: 'política de privacidad',
+      honeypot: 'No rellenes este campo',
+      submit: 'Enviar mensaje',
+      sending: 'Enviando…',
+      noscript: 'El formulario necesita JavaScript para comprobar que no eres un robot.',
+      errors: {
+        name: 'Escribe tu nombre (entre 2 y 80 caracteres).',
+        email: 'Escribe un correo válido, por ejemplo nombre@dominio.es.',
+        message: 'Escribe un mensaje de entre 10 y 3000 caracteres.',
+        consent: 'Marca la casilla para poder responderte.',
+        turnstile: 'No he podido comprobar que no eres un robot. Vuelve a intentarlo.',
+        server: 'No se ha podido enviar. Inténtalo de nuevo o escríbeme por correo.',
+      },
+      success: 'Gracias, te respondo en 24 horas laborables.',
+    },
+  },
+  footer: { legalNavLabel: 'Legal', legalNotice: 'Aviso legal', privacy: 'Política de privacidad' },
+  notFound: {
+    title: 'Esta página no existe',
+    text: 'Puede que el enlace esté mal escrito o que la página se haya movido.',
+    cta: 'Volver al inicio',
+  },
+  mail: {
+    subject: 'Consulta web de',
+    name: 'Nombre',
+    email: 'Correo',
+    language: 'Idioma de la página',
+    date: 'Enviado',
+  },
+  legal: legalEs,
+};

@@ -1,0 +1,12 @@
+---
+interface Props {
+  level: 1 | 2 | 3;
+  id?: string;
+}
+const { level, id } = Astro.props;
+const Tag = `h${level}` as const;
+---
+
+<Tag id={id}>
+  <slot />
+</Tag>

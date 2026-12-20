@@ -1,0 +1,46 @@
+---
+interface Props {
+  name: 'name' | 'email' | 'message';
+  label: string;
+  error: string;
+  hint?: string;
+  type?: 'text' | 'email' | 'textarea';
+  autocomplete?: 'name' | 'email' | 'off';
+  minlength: number;
+  maxlength: number;
+}
+const {
+  name,
+  label,
+  error,
+  hint,
+  type = 'text',
+  autocomplete = 'off',
+  minlength,
+  maxlength,
+} = Astro.props;
+const id = `field-${name}`;
+const describedBy = [hint && `${id}-hint`, `${id}-error`].filter(Boolean).join(' ');
+const shared = { id, name, minlength, maxlength, required: true, 'aria-describedby': describedBy };
+---
+
+<div class="field">
+  <label for={id}>{label}</label>
+  {hint && (
+    <p class="field__hint" id={`${id}-hint`}>
+      {hint}
+    </p>
+  )}
+  {type === 'textarea' ? (
+    <textarea {...shared} rows="6" />
+  ) : (
+    <input {...shared} type={type} autocomplete={autocomplete} />
+  )}
+  <p
+    class="field__error"
+    aria-live="polite"
+    id={`${id}-error`}
+    data-error-for={name}
+    data-message={error}
+  ></p>
+</div>

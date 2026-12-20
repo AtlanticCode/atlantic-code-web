@@ -1,0 +1,52 @@
+---
+import { LOCALES, PAGE_PATHS, type Locale, type PageId } from '../../i18n';
+
+interface Props {
+  locale: Locale;
+  page: PageId;
+  label: string;
+}
+const { locale, page, label } = Astro.props;
+---
+
+<nav aria-label={label}>
+  <ul>
+    {LOCALES.map((option) => (
+      <li>
+        <a
+          href={PAGE_PATHS[page][option]}
+          hreflang={option}
+          lang={option}
+          aria-current={option === locale ? 'page' : undefined}
+        >
+          {option.toUpperCase()}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    font: 600 var(--text-small) var(--font-mono);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a[aria-current] {
+    text-decoration: underline 2px var(--foam);
+    text-underline-offset: 0.5em;
+  }
+</style>

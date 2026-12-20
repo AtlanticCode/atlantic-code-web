@@ -1,0 +1,101 @@
+import { legalEn } from './legal/en';
+import type { Dictionary } from './types';
+
+export const en: Dictionary = {
+  meta: {
+    title: 'Atlantic Code · Custom apps and websites from the Canary Islands',
+    description:
+      'Custom mobile apps, websites and backends for small businesses and freelancers in the Canary Islands. You deal with me directly, in plain language.',
+  },
+  common: {
+    skipToContent: 'Skip to content',
+    tagline: 'Software made in the Canaries',
+    homeLink: 'Atlantic Code, go to the home page',
+  },
+  nav: {
+    label: 'Main',
+    services: 'Services',
+    process: 'How I work',
+    stack: 'Technologies',
+    contact: 'Contact',
+  },
+  languageSwitch: { label: 'Language' },
+  hero: {
+    eyebrow: 'Software made in the Canaries',
+    title: 'Your business, well connected.',
+    subtitle:
+      'Custom apps and websites for small businesses and freelancers in the Canary Islands. You deal with me directly, in plain language.',
+    cta: 'Tell me about your project',
+  },
+  services: {
+    title: 'Services',
+    items: [
+      {
+        title: 'Mobile apps',
+        text: 'Android and iOS with Flutter, built so your customers actually use them every day.',
+      },
+      {
+        title: 'Custom websites',
+        text: 'Fast, secure and easy to update, without leaning on templates.',
+      },
+      {
+        title: 'Backends and APIs',
+        text: 'For when your project needs users, data or connections to other systems.',
+      },
+    ],
+  },
+  process: {
+    title: 'How I work',
+    steps: [
+      { title: 'We talk', text: 'You tell me what you need, no tech talk required.' },
+      { title: 'A clear proposal', text: 'Price, timeline and scope in writing before we start.' },
+      { title: 'Weekly progress', text: 'You see what I have built and we adjust it together.' },
+      {
+        title: 'Delivery and upkeep',
+        text: 'I leave it up and running, and I stick around in case you need me.',
+      },
+    ],
+  },
+  stack: { title: 'Technologies' },
+  contact: {
+    title: 'Tell me what you need',
+    intro: 'I reply within 24 working hours.',
+    emailLead: 'If you prefer, email me at',
+    location: 'Canary Islands',
+    form: {
+      name: 'Name',
+      email: 'Email',
+      message: 'Message',
+      messageHint: 'Between 10 and 3000 characters.',
+      consent: 'I have read and accept the',
+      consentLink: 'privacy policy',
+      honeypot: 'Leave this field empty',
+      submit: 'Send message',
+      sending: 'Sending…',
+      noscript: 'The form needs JavaScript to check that you are not a robot.',
+      errors: {
+        name: 'Enter your name (2 to 80 characters).',
+        email: 'Enter a valid email address, such as name@domain.com.',
+        message: 'Write a message between 10 and 3000 characters.',
+        consent: 'Tick the box so I can reply to you.',
+        turnstile: 'I could not check that you are not a robot. Please try again.',
+        server: 'Your message was not sent. Try again or email me instead.',
+      },
+      success: 'Thanks, I will reply within 24 working hours.',
+    },
+  },
+  footer: { legalNavLabel: 'Legal', legalNotice: 'Legal notice', privacy: 'Privacy policy' },
+  notFound: {
+    title: 'This page does not exist',
+    text: 'The link may be mistyped, or the page may have moved.',
+    cta: 'Back to the home page',
+  },
+  mail: {
+    subject: 'Website enquiry from',
+    name: 'Name',
+    email: 'Email',
+    language: 'Page language',
+    date: 'Sent',
+  },
+  legal: legalEn,
+};

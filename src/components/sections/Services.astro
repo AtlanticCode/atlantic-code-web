@@ -1,0 +1,50 @@
+---
+import { SECTION_IDS, type Dictionary } from '../../i18n';
+import Container from '../ui/Container.astro';
+import Heading from '../ui/Heading.astro';
+
+interface Props {
+  dictionary: Dictionary;
+}
+const { dictionary: t } = Astro.props;
+---
+
+<section class="section" id={SECTION_IDS.services} aria-labelledby="services-title">
+  <Container>
+    <Heading level={2} id="services-title">
+      {t.services.title}
+    </Heading>
+    <ul class="services">
+      {t.services.items.map((item) => (
+        <li class="service">
+          <div>
+            <Heading level={3}>{item.title}</Heading>
+            <p>{item.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>
+
+<style>
+  .services {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .service {
+    display: grid;
+    align-items: center;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+
+  p {
+    max-width: 36ch;
+    margin-block: var(--space-1) 0;
+    font-size: 1.1875rem;
+  }
+</style>

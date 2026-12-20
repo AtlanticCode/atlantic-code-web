@@ -1,0 +1,127 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+async function seriousViolations(page: Page) {
+  const { violations } = await new AxeBuilder({ page }).exclude('.cf-turnstile').analyze();
+  return violations.filter(({ impact }) => impact === 'serious' || impact === 'critical');
+}
+
+function collectCspErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on('console', (message) => {
+    if (message.text().includes('Content Security Policy')) errors.push(message.text());
+  });
+  return errors;
+}
+
+for (const [path, lang, title] of [
+  ['/', 'es', 'Tu negocio, bien conectado.'],
+  ['/en/', 'en', 'Your business, well connected.'],
+] as const) {
+  test(`${path} loads in ${lang} without CSP errors or overflow`, async ({ page }) => {
+    const cspErrors = collectCspErrors(page);
+    const response = await page.goto(path);
+
+    expect(response?.headers()['content-security-policy']).toContain("default-src 'self'");
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+    expect(cspErrors).toEqual([]);
+  });
+
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`${path} has no serious accessibility violations (${colorScheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+      await page.goto(path);
+      expect(await seriousViolations(page)).toEqual([]);
+    });
+  }
+}
+
+for (const [width, menuRows] of [
+  [320, 2],
+  [390, 1],
+  [768, 1],
+  [1024, 1],
+  [1440, 1],
+] as const) {
+  test(`the landing fits a ${String(width)} px screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ['/', '/en/']) {
+      await page.goto(path);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBe(0);
+      const logo = await page.locator('header a').first().boundingBox();
+      const language = await page.getByRole('link', { name: 'EN', exact: true }).boundingBox();
+      expect(language?.y).toBeLessThan((logo?.y ?? 0) + (logo?.height ?? 0));
+      const tops = await page
+        .locator('header nav')
+        .last()
+        .getByRole('link')
+        .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().top));
+      expect(new Set(tops).size).toBe(menuRows);
+    }
+  });
+}
+
+test('legal pages and the 404 are accessible', async ({ page }) => {
+  for (const path of ['/aviso-legal/', '/en/privacy-policy/', '/does-not-exist']) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(path === '/does-not-exist' ? 404 : 200);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    expect(await seriousViolations(page)).toEqual([]);
+  }
+});
+
+test('the language switch keeps the current page', async ({ page }) => {
+  await page.goto('/politica-privacidad/');
+  await page.getByRole('navigation', { name: 'Idioma' }).getByRole('link', { name: 'EN' }).click();
+  await expect(page).toHaveURL('/en/privacy-policy/');
+});
+
+test('the form reports errors and focuses the first one', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Enviar mensaje' }).click();
+
+  await expect(page.getByLabel('Nombre')).toBeFocused();
+  await expect(page.getByLabel('Nombre')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.getByText('Marca la casilla para poder responderte.')).toBeVisible();
+});
+
+async function fillForm(page: Page) {
+  await page.getByLabel('Nombre').fill('Ana Pérez');
+  await page.getByLabel('Correo').fill('ana@example.com');
+  await page.getByLabel('Mensaje').fill('Necesito una web para mi tienda.');
+  await page.getByRole('checkbox').check();
+}
+
+test('the form confirms a sent message', async ({ page }) => {
+  // The mail service is simulated: the request never leaves the browser.
+  await page.route('**/api/contact', (route) => route.fulfill({ json: { ok: true } }));
+  await page.goto('/');
+  await fillForm(page);
+  await page.getByRole('button', { name: 'Enviar mensaje' }).click();
+
+  await expect(page.getByRole('status')).toHaveText('Gracias, te respondo en 24 horas laborables.');
+  await expect(page.getByLabel('Nombre')).toHaveValue('');
+});
+
+test('the endpoint validates on the server', async ({ request, baseURL }) => {
+  const response = await request.post('/api/contact', {
+    headers: { origin: baseURL ?? '', accept: 'application/json' },
+    form: { name: 'A', locale: 'es' },
+  });
+  expect(response.status()).toBe(400);
+  expect(response.headers()['cache-control']).toBe('no-store');
+  expect(await response.json()).toMatchObject({ ok: false, code: 'invalid' });
+});
+
+test('the endpoint rejects other methods', async ({ request }) => {
+  expect((await request.get('/api/contact')).status()).toBe(405);
+});

@@ -1,0 +1,102 @@
+// Progressive enhancement: without this script the form posts normally.
+export {};
+
+declare global {
+  interface Window {
+    turnstile?: { reset(): void };
+  }
+}
+
+type Field = HTMLInputElement | HTMLTextAreaElement;
+
+const FIELD_NAMES = ['name', 'email', 'message', 'consent'];
+
+function fieldsOf(form: HTMLFormElement): Field[] {
+  return FIELD_NAMES.map((name) => form.elements.namedItem(name) as Field);
+}
+
+function isValid(field: Field): boolean {
+  if (field instanceof HTMLInputElement && field.type === 'checkbox') return field.checked;
+  const { length } = field.value.trim();
+  return field.validity.valid && length >= field.minLength && length <= field.maxLength;
+}
+
+function showError(form: HTMLFormElement, field: Field, invalid: boolean): void {
+  const error = form.querySelector<HTMLElement>(`[data-error-for="${field.name}"]`);
+  if (error) error.textContent = invalid ? (error.dataset['message'] ?? '') : '';
+  field.setAttribute('aria-invalid', String(invalid));
+}
+
+function markInvalid(form: HTMLFormElement, isInvalid: (field: Field) => boolean): boolean {
+  const invalid = fieldsOf(form).filter((field) => {
+    const bad = isInvalid(field);
+    showError(form, field, bad);
+    return bad;
+  });
+  invalid[0]?.focus();
+  return invalid.length > 0;
+}
+
+interface Reply {
+  ok: boolean;
+  code?: string;
+  fields?: string[];
+}
+
+async function post(form: HTMLFormElement): Promise<Reply> {
+  const data = new URLSearchParams();
+  new FormData(form).forEach((value, key) => {
+    if (typeof value === 'string') data.set(key, value);
+  });
+  data.set('elapsedMs', String(Math.round(performance.now())));
+  const response = await fetch(form.action, {
+    method: 'POST',
+    headers: { Accept: 'application/json' },
+    body: data,
+  });
+  return (await response.json()) as Reply;
+}
+
+function handleReply(form: HTMLFormElement, reply: Reply, status: HTMLElement): void {
+  if (reply.ok) {
+    form.reset();
+    status.textContent = form.dataset['success'] ?? '';
+    status.focus();
+    return;
+  }
+  if (reply.code === 'invalid') {
+    status.textContent = '';
+    markInvalid(form, (field) => reply.fields?.includes(field.name) ?? false);
+    return;
+  }
+  const message = reply.code === 'turnstile' ? 'turnstileError' : 'serverError';
+  status.textContent = form.dataset[message] ?? '';
+  status.focus();
+}
+
+async function submit(form: HTMLFormElement): Promise<void> {
+  const status = form.querySelector<HTMLElement>('[data-status]');
+  const button = form.querySelector('button');
+  if (!status || !button || markInvalid(form, (field) => !isValid(field))) return;
+
+  button.disabled = true;
+  status.textContent = form.dataset['sending'] ?? '';
+  try {
+    handleReply(form, await post(form), status);
+  } catch {
+    handleReply(form, { ok: false }, status);
+  } finally {
+    button.disabled = false;
+    // A Turnstile token is single use.
+    window.turnstile?.reset();
+  }
+}
+
+const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+if (form) {
+  form.noValidate = true;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    void submit(form);
+  });
+}
