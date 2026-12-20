@@ -11,9 +11,9 @@ export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'Site owner',
         paragraphs: [
-          'Owner: [[NOMBRE_COMPLETO]], tax ID [[NIF]], trading as Atlantic Code.',
-          'Address: [[DOMICILIO]].',
-          'Contact: [[CORREO_LEGAL]].',
+          'Owner: Mario Monzón Delgado, tax ID 42210834S, trading as Atlantic Code.',
+          'Address: CALLE TAMADABA 9.',
+          'Contact: info@atlanticcode.dev.',
         ],
       },
       {
@@ -47,7 +47,7 @@ export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'Data controller',
         paragraphs: [
-          '[[NOMBRE_COMPLETO]], tax ID [[NIF]], address [[DOMICILIO]]. Contact: [[CORREO_LEGAL]].',
+          'Mario Monzón Delgado, tax ID 42210834S, address CALLE TAMADABA 9. Contact: info@atlanticcode.dev.',
         ],
       },
       {

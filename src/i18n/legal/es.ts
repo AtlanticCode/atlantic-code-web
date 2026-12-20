@@ -11,9 +11,9 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'Titular del sitio',
         paragraphs: [
-          'Titular: [[NOMBRE_COMPLETO]], con NIF [[NIF]], que opera con la marca Atlantic Code.',
-          'Domicilio: [[DOMICILIO]].',
-          'Contacto: [[CORREO_LEGAL]].',
+          'Titular: Mario Monzón Delgado, con NIF 42210834S, que opera con la marca Atlantic Code.',
+          'Domicilio: CALLE TAMADABA 9.',
+          'Contacto: info@atlanticcode.dev.',
         ],
       },
       {
@@ -47,7 +47,7 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'Responsable del tratamiento',
         paragraphs: [
-          '[[NOMBRE_COMPLETO]], con NIF [[NIF]] y domicilio en [[DOMICILIO]]. Contacto: [[CORREO_LEGAL]].',
+          'Mario Monzón Delgado, con NIF 42210834S y domicilio en CALLE TAMADABA 9. Contacto: info@atlanticcode.dev.',
         ],
       },
       {
