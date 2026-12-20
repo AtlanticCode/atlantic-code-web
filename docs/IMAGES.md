@@ -12,7 +12,7 @@ Prompts de todas las ilustraciones de la web. Destino: `src/assets/images/*.webp
 | `service-backend.webp` | Servicio «Backends y APIs»             | 4:3        | 800 px  | ~150 KB   | Generada |
 | `og-background.webp`   | Fondo de la imagen para redes sociales | 1.91:1     | 1024 px | ~150 KB   | Generada |
 
-Las cinco ilustraciones se colocaron en `image-sources/` el 2026-12-20. Se generaron fuera de este proyecto y la herramienta no quedó registrada; los WebP se recortaron y convirtieron con `sharp`.
+Las cinco ilustraciones se generaron con el CLI de Codex (`codex exec`, sesión de ChatGPT) el 2026-12-20, con los prompts de este documento, y sustituyen a una primera versión generada fuera del proyecto (copia en `image-sources/previous/`, fuera de Git). Los WebP se recortaron y convirtieron con `sharp`.
 
 `public/og-image.png` se compone con `node scripts/build-og-image.mjs` (usa `og-background.webp`); vuelve a ejecutarlo si cambias ese fondo o el titular.
 
