@@ -4,11 +4,13 @@ export interface TurnstileCheck {
   token: string;
   secret: string;
   ip: string | null;
+  /** Host the widget must have been solved on. Leave out where it varies (local tests). */
+  hostname?: string;
 }
 
 /** Fails closed: any network or format problem counts as not verified. */
 export async function verifyTurnstile(
-  { token, secret, ip }: TurnstileCheck,
+  { token, secret, ip, hostname }: TurnstileCheck,
   fetcher: typeof fetch,
 ): Promise<boolean> {
   if (!token || token.length > 2048 || !secret) return false;
@@ -28,7 +30,8 @@ export async function verifyTurnstile(
       typeof result === 'object' &&
       result !== null &&
       'success' in result &&
-      result.success === true
+      result.success === true &&
+      (hostname === undefined || ('hostname' in result && result.hostname === hostname))
     );
   } catch {
     return false;

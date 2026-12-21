@@ -42,6 +42,11 @@ function isAllowedOrigin(request: Request): boolean {
   return origin === SITE.url || (url.hostname === 'localhost' && origin === url.origin);
 }
 
+// Turnstile's test keys answer with a made-up host, so local runs skip the host check.
+function expectedTurnstileHostname(request: Request): string | undefined {
+  return new URL(request.url).hostname === 'localhost' ? undefined : new URL(SITE.url).hostname;
+}
+
 function rejectRequest(request: Request): Failure | null {
   if (request.method !== 'POST') return failure(405);
   const type = request.headers.get('content-type') ?? '';
@@ -99,6 +104,7 @@ export async function handleContact(
       token: fields['cf-turnstile-response'] ?? '',
       secret: dependencies.turnstileSecret,
       ip: request.headers.get('cf-connecting-ip'),
+      hostname: expectedTurnstileHostname(request),
     },
     dependencies.fetch,
   );

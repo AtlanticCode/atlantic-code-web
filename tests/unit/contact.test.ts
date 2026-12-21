@@ -32,7 +32,9 @@ function request(fields: Record<string, string> = VALID, headers: Record<string,
 function dependencies(success = true) {
   return {
     turnstileSecret: 'secret',
-    fetch: vi.fn<typeof fetch>(async () => Response.json({ success })),
+    fetch: vi.fn<typeof fetch>(async () =>
+      Response.json({ success, hostname: 'atlanticcode.dev' }),
+    ),
     mailer: { send: vi.fn(async () => undefined) },
     now: () => SENT_AT,
   } satisfies ContactDependencies;
@@ -67,6 +69,19 @@ describe('turnstile', () => {
     expect(String(fetch.mock.calls[0]?.[1]?.body)).toBe(
       'secret=secret&response=token&remoteip=203.0.113.1',
     );
+  });
+
+  it('checks the hostname only when one is expected', async () => {
+    const other = vi.fn<typeof fetch>(async () =>
+      Response.json({ success: true, hostname: 'evil.example' }),
+    );
+    await expect(verifyTurnstile(check, other)).resolves.toBe(true);
+    await expect(verifyTurnstile({ ...check, hostname: 'atlanticcode.dev' }, other)).resolves.toBe(
+      false,
+    );
+    await expect(
+      verifyTurnstile({ ...check, hostname: 'atlanticcode.dev' }, dependencies().fetch),
+    ).resolves.toBe(true);
   });
 
   it('fails closed', async () => {
