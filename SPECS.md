@@ -62,7 +62,7 @@ Los textos viven solo en `src/i18n`. El inglés es una traducción natural, no l
 - **Contacto:** "Cuéntame qué necesitas"; nombre, correo, mensaje, aceptación de privacidad; debajo, el correo en texto y "Islas Canarias".
 - **Pie:** logo pequeño, lema, Aviso legal, Política de privacidad, año.
 - **Datos** (`src/config/site.ts`): `info@atlanticcode.dev`, `https://atlanticcode.dev`; teléfono no se muestra.
-- **Microtextos** claros y amables ("Gracias, te respondo en 24 horas laborables").
+- **Microtextos** claros y amables ("Gracias, te respondo en un día laborable").
 
 ## 5. Arquitectura
 ```

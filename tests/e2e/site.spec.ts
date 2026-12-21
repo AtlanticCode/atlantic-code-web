@@ -131,7 +131,7 @@ test('the form confirms a sent message', async ({ page }) => {
   await fillForm(page);
   await page.getByRole('button', { name: 'Enviar mensaje' }).click();
 
-  await expect(page.getByRole('status')).toHaveText('Gracias, te respondo en 24 horas laborables.');
+  await expect(page.getByRole('status')).toHaveText('Gracias, te respondo en un día laborable.');
   await expect(page.getByLabel('Nombre')).toHaveValue('');
 });
 

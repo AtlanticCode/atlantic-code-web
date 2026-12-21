@@ -63,7 +63,7 @@ export const en: Dictionary = {
   stack: { title: 'Technologies' },
   contact: {
     title: 'Tell me what you need',
-    intro: 'I reply within 24 working hours.',
+    intro: 'I reply within one working day.',
     emailLead: 'If you prefer, email me at',
     location: 'Canary Islands',
     form: {
@@ -85,7 +85,7 @@ export const en: Dictionary = {
         turnstile: 'I could not check that you are not a robot. Please try again.',
         server: 'Your message was not sent. Try again or email me instead.',
       },
-      success: 'Thanks, I will reply within 24 working hours.',
+      success: 'Thanks, I will reply within one working day.',
     },
   },
   footer: { legalNavLabel: 'Legal', legalNotice: 'Legal notice', privacy: 'Privacy policy' },

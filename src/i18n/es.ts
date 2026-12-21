@@ -62,7 +62,7 @@ export const es = {
   stack: { title: 'Tecnologías' },
   contact: {
     title: 'Cuéntame qué necesitas',
-    intro: 'Te respondo en 24 horas laborables.',
+    intro: 'Te respondo en un día laborable.',
     emailLead: 'Si lo prefieres, escríbeme a',
     location: 'Islas Canarias',
     form: {
@@ -84,7 +84,7 @@ export const es = {
         turnstile: 'No he podido comprobar que no eres un robot. Vuelve a intentarlo.',
         server: 'No se ha podido enviar. Inténtalo de nuevo o escríbeme por correo.',
       },
-      success: 'Gracias, te respondo en 24 horas laborables.',
+      success: 'Gracias, te respondo en un día laborable.',
     },
   },
   footer: { legalNavLabel: 'Legal', legalNotice: 'Aviso legal', privacy: 'Política de privacidad' },
