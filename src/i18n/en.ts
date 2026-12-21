@@ -33,7 +33,7 @@ export const en: Dictionary = {
     items: [
       {
         title: 'Mobile apps',
-        text: 'Android and iOS with Flutter, from a single codebase.',
+        text: 'Your app for Android and iPhone, built with Flutter: one project for both.',
         imageAlt: 'Two phones joined by a zigzag line',
       },
       {

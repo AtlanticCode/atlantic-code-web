@@ -32,7 +32,7 @@ export const es = {
     items: [
       {
         title: 'Apps móviles',
-        text: 'Android e iOS con Flutter y una sola base de código.',
+        text: 'Tu app para Android y iPhone, hecha con Flutter: un solo proyecto para los dos.',
         imageAlt: 'Dos móviles unidos por una línea en zigzag',
       },
       {

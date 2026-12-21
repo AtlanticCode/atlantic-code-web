@@ -50,7 +50,7 @@ Los textos viven solo en `src/i18n`. El inglés es una traducción natural, no l
 - **Cabecera:** logo, anclas (Servicios, Cómo trabajo, Tecnologías, Contacto), selector ES/EN.
 - **Portada:** etiqueta `SOFTWARE HECHO EN CANARIAS`; titular "Tu negocio, bien conectado."; subtítulo "Apps y webs a medida para pymes y autónomos de Canarias, con trato directo y lenguaje claro."; botón "Cuéntame tu proyecto" → formulario.
 - **Servicios:**
-  - Apps móviles: "Android e iOS con Flutter, pensadas para que tu cliente las use a diario."
+  - Apps móviles: "Tu app para Android y iPhone, hecha con Flutter: un solo proyecto para los dos."
   - Webs a medida: "Rápidas, seguras y fáciles de actualizar, sin depender de plantillas."
   - Backends y APIs: "Cuando el proyecto necesita usuarios, datos o integraciones con otros sistemas."
 - **Cómo trabajo:**
