@@ -3,7 +3,7 @@ import type { Dictionary } from './types';
 
 export const en: Dictionary = {
   meta: {
-    title: 'Atlantic Code · Custom apps and websites from the Canary Islands',
+    title: 'Atlantic Code · Custom apps and websites in the Canaries',
     description:
       'Custom mobile apps, websites and backends for small businesses and freelancers in the Canary Islands. You deal with me directly, in plain language.',
   },
