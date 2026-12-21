@@ -19,7 +19,7 @@ export const en: Dictionary = {
     stack: 'Technologies',
     contact: 'Contact',
   },
-  languageSwitch: { label: 'Language' },
+  languageSwitch: { label: 'Language', names: { es: 'Español', en: 'English' } },
   hero: {
     eyebrow: 'Software made in the Canaries',
     title: 'Your business, well connected.',

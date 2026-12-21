@@ -22,7 +22,12 @@ const links = (['services', 'process', 'stack', 'contact'] as const).map((key) =
     <a class="header__home" href={home} aria-label={t.common.homeLink}>
       <Logo />
     </a>
-    <LanguageSwitch locale={locale} page={page} label={t.languageSwitch.label} />
+    <LanguageSwitch
+      locale={locale}
+      page={page}
+      label={t.languageSwitch.label}
+      names={t.languageSwitch.names}
+    />
     <nav class="header__nav" aria-label={t.nav.label}>
       <ul>
         {links.map(({ href, label }) => (

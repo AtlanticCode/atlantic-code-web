@@ -18,7 +18,7 @@ export const es = {
     stack: 'Tecnologías',
     contact: 'Contacto',
   },
-  languageSwitch: { label: 'Idioma' },
+  languageSwitch: { label: 'Idioma', names: { es: 'Español', en: 'English' } },
   hero: {
     eyebrow: 'Software hecho en Canarias',
     title: 'Tu negocio, bien conectado.',

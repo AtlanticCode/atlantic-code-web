@@ -5,8 +5,9 @@ interface Props {
   locale: Locale;
   page: PageId;
   label: string;
+  names: Record<Locale, string>;
 }
-const { locale, page, label } = Astro.props;
+const { locale, page, label, names } = Astro.props;
 ---
 
 <nav aria-label={label}>
@@ -17,6 +18,7 @@ const { locale, page, label } = Astro.props;
           href={PAGE_PATHS[page][option]}
           hreflang={option}
           lang={option}
+          aria-label={names[option]}
           aria-current={option === locale ? 'page' : undefined}
         >
           {option.toUpperCase()}
