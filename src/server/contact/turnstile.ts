@@ -5,7 +5,7 @@ export interface TurnstileCheck {
   secret: string;
   ip: string | null;
   /** Host the widget must have been solved on. Leave out where it varies (local tests). */
-  hostname?: string;
+  hostname?: string | undefined;
 }
 
 /** Fails closed: any network or format problem counts as not verified. */
