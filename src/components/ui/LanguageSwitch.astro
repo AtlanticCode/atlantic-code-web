@@ -18,7 +18,7 @@ const { locale, page, label, names } = Astro.props;
           href={PAGE_PATHS[page][option]}
           hreflang={option}
           lang={option}
-          aria-label={names[option]}
+          aria-label={`${option.toUpperCase()}, ${names[option]}`}
           aria-current={option === locale ? 'page' : undefined}
         >
           {option.toUpperCase()}
