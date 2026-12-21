@@ -84,6 +84,8 @@ export const en: Dictionary = {
         message: 'Write a message between 10 and 3000 characters.',
         consent: 'Tick the box to accept the privacy policy.',
         turnstile: `I could not check that you are not a robot. Please try again or email me at ${SITE.email}.`,
+        pending: `I am still checking that you are not a robot. Wait a few seconds and send it again, or email me at ${SITE.email}.`,
+        timeout: `I could not confirm that your message was sent. If you do not hear back, email me at ${SITE.email}.`,
         server: 'Your message was not sent. Try again or email me instead.',
       },
       success: 'Thanks, I will reply within one working day.',

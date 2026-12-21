@@ -85,8 +85,8 @@ function handleReply(form: HTMLFormElement, reply: Reply, status: HTMLElement): 
     markInvalid(form, (field) => reply.fields?.includes(field.name) ?? false);
     return;
   }
-  const message = reply.code === 'turnstile' ? 'turnstileError' : 'serverError';
-  status.textContent = form.dataset[message] ?? '';
+  const keys: Record<string, string> = { turnstile: 'turnstileError', timeout: 'timeoutError' };
+  status.textContent = form.dataset[keys[reply.code ?? ''] ?? 'serverError'] ?? '';
   status.focus();
 }
 
@@ -94,13 +94,21 @@ async function submit(form: HTMLFormElement): Promise<void> {
   const status = form.querySelector<HTMLElement>('[data-status]');
   const button = form.querySelector('button');
   if (!status || !button || markInvalid(form, (field) => !isValid(field))) return;
+  // Sending without a token would only be rejected, and resetting would restart the check.
+  if (!new FormData(form).get('cf-turnstile-response')) {
+    status.textContent = form.dataset['pending'] ?? '';
+    status.focus();
+    return;
+  }
 
   button.disabled = true;
   status.textContent = form.dataset['sending'] ?? '';
   try {
     handleReply(form, await post(form), status);
-  } catch {
-    handleReply(form, { ok: false }, status);
+  } catch (error) {
+    // After a timeout the message may still have gone out.
+    const timedOut = error instanceof DOMException && error.name === 'AbortError';
+    handleReply(form, { ok: false, code: timedOut ? 'timeout' : 'server' }, status);
   } finally {
     button.disabled = false;
     // A Turnstile token is single use.

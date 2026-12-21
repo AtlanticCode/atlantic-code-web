@@ -122,6 +122,7 @@ async function fillForm(page: Page) {
   await page.getByLabel('Correo').fill('ana@example.com');
   await page.getByLabel('Mensaje').fill('Necesito una web para mi tienda.');
   await page.getByRole('checkbox').check();
+  await expect(page.locator('input[name="cf-turnstile-response"]')).toHaveValue(/.+/);
 }
 
 test('the form confirms a sent message', async ({ page }) => {
@@ -156,8 +157,26 @@ test('the form gives up on a request that never answers', async ({ page }) => {
   await expect(page.getByRole('status')).toHaveText('Enviando…');
 
   await page.clock.fastForward(20_000);
-  await expect(page.getByRole('status')).toContainText('No se ha podido enviar.');
+  await expect(page.getByRole('status')).toContainText('No he podido confirmar');
   await expect(button).toBeEnabled();
+});
+
+test('the form does not send before the robot check is ready', async ({ page }) => {
+  let sent = 0;
+  await page.route('**/turnstile/v0/api.js*', (route) => route.abort());
+  await page.route('**/api/contact', (route) => {
+    sent += 1;
+    return route.abort();
+  });
+  await page.goto('/');
+  await page.getByLabel('Nombre').fill('Ana Pérez');
+  await page.getByLabel('Correo').fill('ana@example.com');
+  await page.getByLabel('Mensaje').fill('Necesito una web para mi tienda.');
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Enviar mensaje' }).click();
+
+  await expect(page.getByRole('status')).toContainText('info@atlanticcode.dev');
+  expect(sent).toBe(0);
 });
 
 test('Turnstile loads only when the form is near', async ({ page }) => {
