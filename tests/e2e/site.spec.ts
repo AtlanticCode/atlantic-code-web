@@ -135,6 +135,17 @@ test('the form confirms a sent message', async ({ page }) => {
   await expect(page.getByLabel('Nombre')).toHaveValue('');
 });
 
+test('a failed robot check offers the email address', async ({ page }) => {
+  await page.route('**/api/contact', (route) =>
+    route.fulfill({ status: 403, json: { ok: false, code: 'turnstile' } }),
+  );
+  await page.goto('/');
+  await fillForm(page);
+  await page.getByRole('button', { name: 'Enviar mensaje' }).click();
+
+  await expect(page.getByRole('status')).toContainText('info@atlanticcode.dev');
+});
+
 test('the endpoint validates on the server', async ({ request, baseURL }) => {
   const response = await request.post('/api/contact', {
     headers: { origin: baseURL ?? '', accept: 'application/json' },

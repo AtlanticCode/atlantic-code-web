@@ -1,3 +1,4 @@
+import { SITE } from '../config/site';
 import { legalEn } from './legal/en';
 import type { Dictionary } from './types';
 
@@ -82,7 +83,7 @@ export const en: Dictionary = {
         email: 'Enter a valid email address, such as name@domain.com.',
         message: 'Write a message between 10 and 3000 characters.',
         consent: 'Tick the box to accept the privacy policy.',
-        turnstile: 'I could not check that you are not a robot. Please try again.',
+        turnstile: `I could not check that you are not a robot. Please try again or email me at ${SITE.email}.`,
         server: 'Your message was not sent. Try again or email me instead.',
       },
       success: 'Thanks, I will reply within one working day.',

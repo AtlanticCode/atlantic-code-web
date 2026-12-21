@@ -1,3 +1,4 @@
+import { SITE } from '../config/site';
 import { legalEs } from './legal/es';
 
 export const es = {
@@ -81,7 +82,7 @@ export const es = {
         email: 'Escribe un correo válido, por ejemplo nombre@dominio.es.',
         message: 'Escribe un mensaje de entre 10 y 3000 caracteres.',
         consent: 'Marca la casilla para aceptar la política de privacidad.',
-        turnstile: 'No he podido comprobar que no eres un robot. Vuelve a intentarlo.',
+        turnstile: `No he podido comprobar que no eres un robot. Vuelve a intentarlo o escríbeme a ${SITE.email}.`,
         server: 'No se ha podido enviar. Inténtalo de nuevo o escríbeme por correo.',
       },
       success: 'Gracias, te respondo en un día laborable.',
