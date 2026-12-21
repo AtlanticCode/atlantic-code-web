@@ -80,7 +80,7 @@ export const es = {
         name: 'Escribe tu nombre (entre 2 y 80 caracteres).',
         email: 'Escribe un correo válido, por ejemplo nombre@dominio.es.',
         message: 'Escribe un mensaje de entre 10 y 3000 caracteres.',
-        consent: 'Marca la casilla para poder responderte.',
+        consent: 'Marca la casilla para aceptar la política de privacidad.',
         turnstile: 'No he podido comprobar que no eres un robot. Vuelve a intentarlo.',
         server: 'No se ha podido enviar. Inténtalo de nuevo o escríbeme por correo.',
       },

@@ -81,7 +81,7 @@ export const en: Dictionary = {
         name: 'Enter your name (2 to 80 characters).',
         email: 'Enter a valid email address, such as name@domain.com.',
         message: 'Write a message between 10 and 3000 characters.',
-        consent: 'Tick the box so I can reply to you.',
+        consent: 'Tick the box to accept the privacy policy.',
         turnstile: 'I could not check that you are not a robot. Please try again.',
         server: 'Your message was not sent. Try again or email me instead.',
       },
