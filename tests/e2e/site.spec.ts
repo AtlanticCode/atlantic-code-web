@@ -58,7 +58,7 @@ for (const [width, menuRows] of [
       );
       expect(overflow).toBe(0);
       const logo = await page.locator('header a').first().boundingBox();
-      const language = await page.getByRole('link', { name: 'EN', exact: true }).boundingBox();
+      const language = await page.getByRole('link', { name: 'EN, English' }).boundingBox();
       expect(language?.y).toBeLessThan((logo?.y ?? 0) + (logo?.height ?? 0));
       const tops = await page
         .locator('header nav')
@@ -99,7 +99,10 @@ test('legal pages and the 404 are accessible', async ({ page }) => {
 
 test('the language switch keeps the current page', async ({ page }) => {
   await page.goto('/politica-privacidad/');
-  await page.getByRole('navigation', { name: 'Idioma' }).getByRole('link', { name: 'EN' }).click();
+  await page
+    .getByRole('navigation', { name: 'Idioma' })
+    .getByRole('link', { name: 'EN, English' })
+    .click();
   await expect(page).toHaveURL('/en/privacy-policy/');
 });
 
@@ -109,7 +112,9 @@ test('the form reports errors and focuses the first one', async ({ page }) => {
 
   await expect(page.getByLabel('Nombre')).toBeFocused();
   await expect(page.getByLabel('Nombre')).toHaveAttribute('aria-invalid', 'true');
-  await expect(page.getByText('Marca la casilla para poder responderte.')).toBeVisible();
+  await expect(
+    page.getByText('Marca la casilla para aceptar la política de privacidad.'),
+  ).toBeVisible();
 });
 
 async function fillForm(page: Page) {
