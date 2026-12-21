@@ -10,6 +10,8 @@ declare global {
   }
 }
 
+// Longer than the server's own limit for the robot check, plus the mail delivery.
+const SEND_TIMEOUT_MS = 20_000;
 const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
@@ -54,12 +56,21 @@ async function post(form: HTMLFormElement): Promise<Reply> {
     if (typeof value === 'string') data.set(key, value);
   });
   data.set('elapsedMs', String(Math.round(performance.now())));
-  const response = await fetch(form.action, {
-    method: 'POST',
-    headers: { Accept: 'application/json' },
-    body: data,
-  });
-  return (await response.json()) as Reply;
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => {
+    controller.abort();
+  }, SEND_TIMEOUT_MS);
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: data,
+      signal: controller.signal,
+    });
+    return (await response.json()) as Reply;
+  } finally {
+    window.clearTimeout(timer);
+  }
 }
 
 function handleReply(form: HTMLFormElement, reply: Reply, status: HTMLElement): void {

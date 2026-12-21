@@ -146,6 +146,20 @@ test('a failed robot check offers the email address', async ({ page }) => {
   await expect(page.getByRole('status')).toContainText('info@atlanticcode.dev');
 });
 
+test('the form gives up on a request that never answers', async ({ page }) => {
+  await page.clock.install();
+  await page.route('**/api/contact', () => undefined);
+  await page.goto('/');
+  await fillForm(page);
+  const button = page.getByRole('button', { name: 'Enviar mensaje' });
+  await button.click();
+  await expect(page.getByRole('status')).toHaveText('Enviando…');
+
+  await page.clock.fastForward(20_000);
+  await expect(page.getByRole('status')).toContainText('No se ha podido enviar.');
+  await expect(button).toBeEnabled();
+});
+
 test('Turnstile loads only when the form is near', async ({ page }) => {
   const cspErrors = collectCspErrors(page);
   const requests: string[] = [];
