@@ -84,6 +84,19 @@ Security → Security rules → Create rule → Rate limiting:
 
 El plan gratuito solo frena ráfagas; la defensa principal es Turnstile.
 
+Para comprobar que la regla funciona, lanza 5 peticiones seguidas desde tu terminal. No envían ningún correo: sin un token de Turnstile válido, el endpoint las rechaza con 400 o 403, pero Cloudflare las cuenta igualmente.
+
+```sh
+for i in 1 2 3 4 5; do
+  curl -s -o /dev/null -w "%{http_code}\n" -X POST https://atlanticcode.dev/api/contact \
+    -H "Origin: https://atlanticcode.dev" \
+    -H "Content-Type: application/x-www-form-urlencoded" \
+    --data "name=Prueba"
+done
+```
+
+Las primeras 3 respuestas deben ser `400` o `403` (las rechaza el endpoint) y las siguientes `429` (las bloquea Cloudflare). Espera 10 segundos antes de repetir la prueba; pasado ese tiempo, el formulario vuelve a responder con normalidad. Si ninguna sale `429`, revisa que la regla esté activa y que la condición sea `URI Path` igual a `/api/contact`.
+
 ## 9. Comprobación final
 
 1. Envía el formulario en ES y EN desde `https://atlanticcode.dev`.
