@@ -86,7 +86,8 @@ Componentes sin textos propios. JavaScript en cliente solo para el formulario (m
 - Contenido del usuario escapado en el correo. Errores genéricos. Sin datos personales en logs.
 - El correo incluye nombre, correo (como `Reply-To`), mensaje, idioma, fecha y hora. Remitente `web@atlanticcode.dev`.
 - Claves de prueba oficiales de Turnstile en desarrollo.
-- Sin nuestro JS: envío normal y redirección 303 a `#contacto-enviado` / `#contacto-error`. Sin JS en absoluto no hay Turnstile: se ofrece el correo.
+- Turnstile lo carga nuestro script cuando el formulario se acerca a la pantalla o recibe el foco.
+- Sin nuestro JS no hay Turnstile: el envío normal redirige (303) a `#contacto-error`, que ofrece el correo. Sin JS en absoluto, el aviso `noscript` también lo indica.
 - El tiempo mínimo solo se comprueba si el script rellenó la marca de tiempo.
 - Etiquetas visibles, errores con `aria-live`, foco gestionado, estados de envío.
 

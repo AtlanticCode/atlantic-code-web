@@ -3,9 +3,14 @@ export {};
 
 declare global {
   interface Window {
-    turnstile?: { reset(): void };
+    turnstile?: {
+      render(container: HTMLElement, options: Record<string, string>): unknown;
+      reset(): void;
+    };
   }
 }
+
+const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
 
@@ -92,9 +97,46 @@ async function submit(form: HTMLFormElement): Promise<void> {
   }
 }
 
+/** The widget weighs more than the rest of the page, so it waits until the form is close. */
+function loadTurnstileWhenNeeded(form: HTMLFormElement): void {
+  const container = form.querySelector<HTMLElement>('.cf-turnstile');
+  if (!container) return;
+  let requested = false;
+
+  const load = (): void => {
+    if (requested) return;
+    requested = true;
+    const script = document.createElement('script');
+    script.src = TURNSTILE_SRC;
+    script.async = true;
+    script.addEventListener('load', () => {
+      const { sitekey = '', language = 'auto', theme = 'auto' } = container.dataset;
+      window.turnstile?.render(container, { sitekey, language, theme });
+    });
+    // The next focus on the form tries again.
+    script.addEventListener('error', () => {
+      script.remove();
+      requested = false;
+    });
+    document.head.append(script);
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      load();
+    },
+    { rootMargin: '600px' },
+  );
+  observer.observe(form);
+  form.addEventListener('focusin', load);
+}
+
 const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 if (form) {
   form.noValidate = true;
+  loadTurnstileWhenNeeded(form);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     void submit(form);

@@ -146,6 +146,21 @@ test('a failed robot check offers the email address', async ({ page }) => {
   await expect(page.getByRole('status')).toContainText('info@atlanticcode.dev');
 });
 
+test('Turnstile loads only when the form is near', async ({ page }) => {
+  const cspErrors = collectCspErrors(page);
+  const requests: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/turnstile/v0/api.js')) requests.push(request.url());
+  });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  expect(requests).toEqual([]);
+
+  await page.locator('#contacto').scrollIntoViewIfNeeded();
+  await expect(page.locator('.cf-turnstile input[name="cf-turnstile-response"]')).toBeAttached();
+  expect(requests).toHaveLength(1);
+  expect(cspErrors).toEqual([]);
+});
+
 test('the endpoint validates on the server', async ({ request, baseURL }) => {
   const response = await request.post('/api/contact', {
     headers: { origin: baseURL ?? '', accept: 'application/json' },
