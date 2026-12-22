@@ -1,4 +1,11 @@
 ---
+import AstroLogo from '../../assets/icons/astro.svg';
+import Cloudflare from '../../assets/icons/cloudflare.svg';
+import Dart from '../../assets/icons/dart.svg';
+import Flutter from '../../assets/icons/flutter.svg';
+import Kotlin from '../../assets/icons/kotlin.svg';
+import NextJs from '../../assets/icons/nextdotjs.svg';
+import SpringBoot from '../../assets/icons/springboot.svg';
 import { TECHNOLOGIES } from '../../config/site';
 import { SECTION_IDS, type Dictionary } from '../../i18n';
 import Container from '../ui/Container.astro';
@@ -8,6 +15,17 @@ interface Props {
   dictionary: Dictionary;
 }
 const { dictionary: t } = Astro.props;
+
+// Typed by name, so a new technology without an icon fails the type check.
+const ICONS: Record<(typeof TECHNOLOGIES)[number], typeof Flutter> = {
+  Flutter,
+  Dart,
+  Kotlin,
+  'Spring Boot': SpringBoot,
+  Astro: AstroLogo,
+  'Next.js': NextJs,
+  Cloudflare,
+};
 ---
 
 <section class="section" id={SECTION_IDS.stack} aria-labelledby="stack-title">
@@ -16,9 +34,15 @@ const { dictionary: t } = Astro.props;
       {t.stack.title}
     </Heading>
     <ul>
-      {TECHNOLOGIES.map((name) => (
-        <li>{name}</li>
-      ))}
+      {TECHNOLOGIES.map((name) => {
+        const Icon = ICONS[name];
+        return (
+          <li>
+            <Icon width="24" height="24" fill="currentColor" aria-hidden="true" class="icon" />
+            {name}
+          </li>
+        );
+      })}
     </ul>
   </Container>
 </section>
@@ -40,11 +64,10 @@ const { dictionary: t } = Astro.props;
     gap: 0.75rem;
   }
 
-  li::before {
-    width: 0.625rem;
-    height: 0.55rem;
-    background: var(--ocean);
-    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
-    content: '';
+  li :global(.icon) {
+    flex: none;
+    width: 0.875em;
+    height: 0.875em;
+    color: var(--ocean);
   }
 </style>
