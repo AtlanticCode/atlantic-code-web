@@ -9,6 +9,10 @@ export default defineConfig({
     domains: [new URL(SITE.url).hostname],
     env: {
       ASSETS: bindings.assets(),
+      DB: bindings.d1({
+        name: 'atlantic-code-audits',
+        ...(SITE.audits.databaseId && { id: SITE.audits.databaseId }),
+      }),
       EMAIL: bindings.sendEmail({
         destinationAddress: SITE.email,
         allowedSenderAddresses: [SITE.senderEmail],

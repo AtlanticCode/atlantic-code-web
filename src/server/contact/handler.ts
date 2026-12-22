@@ -1,8 +1,11 @@
+import type { z } from 'zod';
 import { SITE } from '../../config/site';
+import { reserveSlot } from '../audits/queue';
+import type { AuditRepository } from '../audits/queue';
 import { PAGE_PATHS, SECTION_IDS } from '../../i18n';
 import type { Locale } from '../../i18n';
-import type { Mailer } from './mailer';
-import { contactSchema } from './schema';
+import type { ContactMessage, Mailer } from './mailer';
+import { auditSchema, contactSchema } from './schema';
 import { verifyTurnstile } from './turnstile';
 
 const MAX_BODY_BYTES = 40_000;
@@ -13,14 +16,16 @@ export interface ContactDependencies {
   fetch: typeof fetch;
   mailer: Mailer;
   now: () => Date;
+  /** Absent while the campaign is off. */
+  audits?: AuditRepository | undefined;
 }
 
 export type ContactResult =
-  | { ok: true; status: 200; locale: Locale }
+  | { ok: true; status: 200; locale: Locale; month?: string }
   | {
       ok: false;
-      status: 400 | 403 | 405 | 413 | 415 | 502;
-      code: 'invalid' | 'turnstile' | 'server';
+      status: 400 | 403 | 405 | 409 | 413 | 415 | 502;
+      code: 'invalid' | 'turnstile' | 'server' | 'duplicate' | 'full';
       locale: Locale;
       fields?: string[];
     };
@@ -89,7 +94,11 @@ export async function handleContact(
   const fields = Object.fromEntries(new URLSearchParams(body));
   const locale: Locale = fields['locale'] === 'en' ? 'en' : 'es';
 
-  const parsed = contactSchema.safeParse(fields);
+  const isAudit = fields['audit'] === 'on';
+  const audits = isAudit ? dependencies.audits : undefined;
+  if (isAudit && !audits) return { ...failure(400, 'invalid', locale), fields: ['audit'] };
+
+  const parsed = (isAudit ? auditSchema : contactSchema).safeParse(fields);
   if (!parsed.success) {
     const invalid = parsed.error.issues.map((issue) => String(issue.path[0]));
     return { ...failure(400, 'invalid', locale), fields: [...new Set(invalid)] };
@@ -111,19 +120,64 @@ export async function handleContact(
   if (!human) return failure(403, 'turnstile', locale);
 
   const { name, email, message } = parsed.data;
-  try {
-    await dependencies.mailer.send({ name, email, message, locale, sentAt: dependencies.now() });
-  } catch (error) {
-    // Only the provider's error code: the message itself holds personal data.
-    const code = error instanceof Error && 'code' in error ? String(error.code) : 'unknown';
-    console.error(`contact: mail delivery failed (${code})`);
-    return failure(502, 'server', locale);
+  const contact = { name, email, message, locale, sentAt: dependencies.now() };
+  if (!audits) {
+    return (await deliver(dependencies.mailer, contact))
+      ? { ok: true, status: 200, locale }
+      : failure(502, 'server', locale);
   }
-  return { ok: true, status: 200, locale };
+  return requestAudit(auditSchema.parse(fields), contact, audits, dependencies.mailer);
+}
+
+async function deliver(mailer: Mailer, message: ContactMessage): Promise<boolean> {
+  try {
+    await mailer.send(message);
+    return true;
+  } catch (error) {
+    logFailure('mail delivery', error);
+    return false;
+  }
+}
+
+// Only the provider's error code: the message itself holds personal data.
+function logFailure(step: string, error: unknown): void {
+  const code = error instanceof Error && 'code' in error ? String(error.code) : 'unknown';
+  console.error(`contact: ${step} failed (${code})`);
+}
+
+async function requestAudit(
+  data: z.infer<typeof auditSchema>,
+  contact: ContactMessage,
+  audits: AuditRepository,
+  mailer: Mailer,
+): Promise<ContactResult> {
+  const { locale, sentAt } = contact;
+  const { company, siteUrl } = data;
+  const marketing = data.marketing === 'on';
+  try {
+    const reservation = await reserveSlot(
+      audits,
+      { host: siteUrl.host, name: data.name, company, email: data.email, locale, marketing },
+      SITE.audits,
+      sentAt,
+    );
+    if (reservation.status !== 'reserved') return failure(409, reservation.status, locale);
+
+    const { month } = reservation;
+    const audit = { company, siteUrl: siteUrl.href, month, marketing };
+    if (await deliver(mailer, { ...contact, audit })) {
+      return { ok: true, status: 200, locale, month };
+    }
+    // Without the notice nobody would know about the request, so the slot is released.
+    await audits.remove(siteUrl.host);
+  } catch (error) {
+    logFailure('audit request', error);
+  }
+  return failure(502, 'server', locale);
 }
 
 // public/_headers does not apply to Worker responses, so they are set here.
-const SECURITY_HEADERS = {
+export const SECURITY_HEADERS = {
   'Cache-Control': 'no-store',
   'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -139,7 +193,9 @@ export function toResponse(request: Request, result: ContactResult): Response {
   const wantsJson = request.headers.get('accept')?.includes('application/json');
   if (wantsJson || result.status === 405) {
     const { ok } = result;
-    const body = ok ? { ok } : { ok, code: result.code, fields: result.fields };
+    const body = ok
+      ? { ok, month: result.month }
+      : { ok, code: result.code, fields: result.fields };
     return Response.json(body, { status: result.status, headers });
   }
 

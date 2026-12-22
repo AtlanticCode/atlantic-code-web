@@ -11,6 +11,8 @@ export const SITE = {
   themeColor: '#0b2a4a',
   /** Public token from Cloudflare Web Analytics. The beacon is omitted while empty. */
   webAnalyticsToken: '',
+  /** Free website audits. `databaseId` is the D1 database created by hand (docs/CLOUDFLARE_SETUP.md). */
+  audits: { enabled: true as boolean, perMonth: 5, queueMonths: 6, databaseId: '' as string },
 } as const;
 
 /** Proper names, identical in every language. */

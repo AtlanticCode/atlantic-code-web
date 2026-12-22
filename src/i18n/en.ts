@@ -99,6 +99,13 @@ export const en: Dictionary = {
     cta: 'Back to the home page',
   },
   mail: {
+    auditSubject: 'Website audit for',
+    company: 'Company',
+    website: 'Website',
+    auditMonth: 'Assigned month',
+    marketing: 'Wants news',
+    yes: 'yes',
+    no: 'no',
     subject: 'Website enquiry from',
     name: 'Name',
     email: 'Email',

@@ -8,6 +8,11 @@ if (process.env['WORKERS_CI'] && !process.env['PUBLIC_TURNSTILE_SITE_KEY']) {
   throw new Error('Set the PUBLIC_TURNSTILE_SITE_KEY build variable (docs/CLOUDFLARE_SETUP.md).');
 }
 
+// Deploying without the ID would create a database outside the EU jurisdiction.
+if (process.env['WORKERS_CI'] && SITE.audits.enabled && !SITE.audits.databaseId) {
+  throw new Error('Set SITE.audits.databaseId (docs/CLOUDFLARE_SETUP.md).');
+}
+
 export default defineConfig({
   site: SITE.url,
   output: 'static',

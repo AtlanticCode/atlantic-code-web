@@ -4,6 +4,9 @@ import type { ContactDependencies } from '../../src/server/contact/handler';
 import { buildEmail, createCloudflareMailer } from '../../src/server/contact/mailer';
 import { contactSchema } from '../../src/server/contact/schema';
 import { verifyTurnstile } from '../../src/server/contact/turnstile';
+import { parseSiteUrl } from '../../src/server/contact/schema';
+import { createAuditRepository } from '../../src/server/audits/repository';
+import { createTestDatabase } from './audit-database';
 
 const URL_ = 'https://atlanticcode.dev/api/contact';
 const VALID = {
@@ -184,5 +187,75 @@ describe('response', () => {
     });
     expect(response.status).toBe(303);
     expect(response.headers.get('location')).toBe('/en/#contacto-error');
+  });
+});
+
+describe('audit requests', () => {
+  const fields = {
+    ...VALID,
+    message: '',
+    audit: 'on',
+    company: 'Tienda Ana',
+    siteUrl: 'www.tienda.es/inicio',
+    owner: 'on',
+  };
+  const withAudits = () => ({
+    ...dependencies(),
+    audits: createAuditRepository(createTestDatabase()),
+  });
+
+  it.each(['javascript:alert(1)', 'mailto:a@b.es', 'localhost', '192.168.1.1', 'sin punto'])(
+    'rejects %s as a website',
+    (value) => {
+      expect(parseSiteUrl(value)).toBeNull();
+    },
+  );
+
+  it('normalises the domain', () => {
+    expect(parseSiteUrl('HTTPS://WWW.Tienda.es/a')?.host).toBe('tienda.es');
+  });
+
+  it('reserves a month, sends the notice and rejects the same website', async () => {
+    const deps = withAudits();
+    await expect(handleContact(request(fields), deps)).resolves.toMatchObject({
+      ok: true,
+      month: '2026-12',
+    });
+    expect(deps.mailer.send).toHaveBeenCalledWith(
+      expect.objectContaining({
+        audit: {
+          company: 'Tienda Ana',
+          siteUrl: 'https://www.tienda.es/inicio',
+          month: '2026-12',
+          marketing: false,
+        },
+      }),
+    );
+    await expect(handleContact(request(fields), deps)).resolves.toMatchObject({
+      status: 409,
+      code: 'duplicate',
+    });
+  });
+
+  it('requires the authorisation box and the website', async () => {
+    const result = await handleContact(
+      request({ ...fields, owner: '', siteUrl: '' }),
+      withAudits(),
+    );
+    expect(result).toMatchObject({ code: 'invalid', fields: ['siteUrl', 'owner'] });
+  });
+
+  it('frees the slot when the mail fails', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const deps = withAudits();
+    deps.mailer.send.mockRejectedValueOnce(new Error('down'));
+    await expect(handleContact(request(fields), deps)).resolves.toMatchObject({ status: 502 });
+    await expect(handleContact(request(fields), deps)).resolves.toMatchObject({ ok: true });
+  });
+
+  it('is refused while the campaign is off', async () => {
+    await expect(handleContact(request(fields), dependencies())).resolves.toMatchObject({
+      code: 'invalid',
+    });
   });
 });

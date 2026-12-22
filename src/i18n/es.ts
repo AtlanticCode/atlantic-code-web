@@ -98,6 +98,13 @@ export const es = {
     cta: 'Volver al inicio',
   },
   mail: {
+    auditSubject: 'Auditoría web de',
+    company: 'Empresa',
+    website: 'Web',
+    auditMonth: 'Mes asignado',
+    marketing: 'Quiere novedades',
+    yes: 'sí',
+    no: 'no',
     subject: 'Consulta web de',
     name: 'Nombre',
     email: 'Correo',

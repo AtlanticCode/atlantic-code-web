@@ -14,3 +14,37 @@ export const contactSchema = z.object({
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;
+
+/** The public domain of a web address, without "www.", or null if it is not one. */
+export function parseSiteUrl(value: string): { host: string; href: string } | null {
+  try {
+    const url = new URL(/^[a-z][a-z\d+.-]*:\/\//i.test(value) ? value : `https://${value}`);
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return null;
+    const host = url.hostname.replace(/\.$/, '').replace(/^www\./, '');
+    const isDomain = /^(?:[a-z\d-]+\.)+(?:[a-z]{2,}|xn--[a-z\d-]+)$/.test(host);
+    return isDomain ? { host, href: url.href } : null;
+  } catch {
+    return null;
+  }
+}
+
+export const auditSchema = contactSchema.extend({
+  message: z
+    .string()
+    .default('')
+    .transform((value) => value.replace(/\r\n?/g, '\n').trim())
+    .pipe(z.string().max(3000)),
+  company: z.string().trim().min(2).max(80).regex(SINGLE_LINE),
+  siteUrl: z
+    .string()
+    .trim()
+    .max(200)
+    .transform((value, context) => {
+      const site = parseSiteUrl(value);
+      if (site) return site;
+      context.addIssue({ code: 'custom' });
+      return z.NEVER;
+    }),
+  owner: z.literal('on'),
+  marketing: z.literal('on').optional(),
+});
