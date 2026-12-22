@@ -36,7 +36,7 @@ export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
         heading: 'Free website audits',
         paragraphs: [
           'There are at most 5 free audits a month, first come, first served. Requests beyond that move to the following months, within 6 months including the current one.',
-          'Each website can request it once, and the request must come from its owner or someone authorised. Only public pages are reviewed, with no intrusive testing.',
+          'You can only have one pending request per email address. Each website can request it once, and the request must come from its owner or someone authorised. Only public pages are reviewed, with no intrusive testing.',
           'You get a PDF report within 72 working hours of your turn starting. It does not commit you to buying anything.',
           'I may refuse requests that do not come from a business or whose website has unlawful content.',
         ],

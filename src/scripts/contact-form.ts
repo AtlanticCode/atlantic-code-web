@@ -133,6 +133,7 @@ function handleReply(form: HTMLFormElement, reply: Reply, status: HTMLElement): 
     timeout: 'timeoutError',
     duplicate: 'duplicateError',
     full: 'fullError',
+    pending: 'pendingAuditError',
   };
   status.textContent = form.dataset[keys[reply.code ?? ''] ?? 'serverError'] ?? '';
   status.focus();

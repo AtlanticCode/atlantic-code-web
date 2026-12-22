@@ -100,6 +100,7 @@ export const en: Dictionary = {
         company: 'Enter the company name (2 to 80 characters).',
         siteUrl: 'Enter your website address, such as myshop.com.',
         owner: 'Tick the box to confirm you can request the audit.',
+        pendingAudit: 'You already have an audit pending with that email.',
         duplicate: 'An audit has already been requested for that website.',
         full: 'The audit queue is full. Please try again in a month.',
         name: 'Enter your name (2 to 80 characters).',

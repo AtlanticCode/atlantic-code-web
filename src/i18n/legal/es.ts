@@ -36,7 +36,7 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
         heading: 'Auditorías web gratuitas',
         paragraphs: [
           'Hay un máximo de 5 auditorías gratuitas al mes, por orden de llegada. Las solicitudes que superen el cupo pasan a los meses siguientes, en un plazo de 6 meses contando el actual.',
-          'Cada web puede pedirla una sola vez, y debe solicitarla su titular o alguien autorizado. Solo se revisan páginas públicas, sin pruebas intrusivas.',
+          'Solo puedes tener una solicitud pendiente por correo. Cada web puede pedirla una sola vez, y debe solicitarla su titular o alguien autorizado. Solo se revisan páginas públicas, sin pruebas intrusivas.',
           'El informe se entrega en PDF en un máximo de 72 horas laborables desde que empieza tu turno. No te obliga a contratar nada.',
           'Puedo rechazar solicitudes que no sean de un negocio o cuya web tenga contenido ilícito.',
         ],

@@ -21,6 +21,15 @@ export function createAuditRepository(database: Database): AuditRepository {
         .all();
       return results.length > 0;
     },
+    async hasPending(email, fromMonth) {
+      const { results } = await database
+        .prepare(
+          'SELECT 1 AS found FROM audit_requests WHERE lower(email) = lower(?) AND month >= ?',
+        )
+        .bind(email, fromMonth)
+        .all();
+      return results.length > 0;
+    },
     async takenSlots(month) {
       const { results } = await database
         .prepare('SELECT slot FROM audit_requests WHERE month = ?')
@@ -28,12 +37,15 @@ export function createAuditRepository(database: Database): AuditRepository {
         .all<{ slot: number }>();
       return results.map(({ slot }) => slot);
     },
-    async insert(row) {
+    async insert(row, fromMonth) {
       const { meta } = await database
         .prepare(
           `INSERT INTO audit_requests
              (host, month, slot, name, company, email, locale, marketing, created_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+           SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?
+           WHERE NOT EXISTS (
+             SELECT 1 FROM audit_requests WHERE lower(email) = lower(?) AND month >= ?
+           )
            ON CONFLICT DO NOTHING`,
         )
         .bind(
@@ -46,6 +58,8 @@ export function createAuditRepository(database: Database): AuditRepository {
           row.locale,
           Number(row.marketing),
           row.createdAt.toISOString(),
+          row.email,
+          fromMonth,
         )
         .run();
       return meta.changes === 1;

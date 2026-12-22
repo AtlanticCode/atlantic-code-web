@@ -13,9 +13,11 @@ export type AuditRow = AuditDetails & { month: string; slot: number; createdAt: 
 
 export interface AuditRepository {
   hasHost(host: string): Promise<boolean>;
+  /** A request is pending while its month has not passed. */
+  hasPending(email: string, fromMonth: string): Promise<boolean>;
   takenSlots(month: string): Promise<number[]>;
-  /** False when the host or the slot is already taken. */
-  insert(row: AuditRow): Promise<boolean>;
+  /** False when the host or slot is taken, or the email has a request from `fromMonth` on. */
+  insert(row: AuditRow, fromMonth: string): Promise<boolean>;
   remove(host: string): Promise<void>;
 }
 
@@ -24,7 +26,8 @@ export interface AuditLimits {
   queueMonths: number;
 }
 
-export type Reservation = { status: 'reserved'; month: string } | { status: 'duplicate' | 'full' };
+export type Reservation =
+  { status: 'reserved'; month: string } | { status: 'duplicate' | 'pending' | 'full' };
 
 /** "YYYY-MM" in the site's time zone, `offset` months ahead. */
 export function monthKey(date: Date, offset = 0): string {
@@ -59,7 +62,14 @@ export async function reserveSlot(
   { perMonth, queueMonths }: AuditLimits,
   now: Date,
 ): Promise<Reservation> {
-  if (await repository.hasHost(details.host)) return { status: 'duplicate' };
+  const current = monthKey(now);
+  const refusal = async (): Promise<Reservation | null> => {
+    if (await repository.hasHost(details.host)) return { status: 'duplicate' };
+    if (await repository.hasPending(details.email, current)) return { status: 'pending' };
+    return null;
+  };
+  const refused = await refusal();
+  if (refused) return refused;
 
   for (let offset = 0; offset < queueMonths; offset += 1) {
     const month = monthKey(now, offset);
@@ -67,10 +77,11 @@ export async function reserveSlot(
     for (let attempt = 0; attempt <= perMonth; attempt += 1) {
       const slot = firstFree(await repository.takenSlots(month), perMonth);
       if (slot === undefined) break;
-      if (await repository.insert({ ...details, month, slot, createdAt: now })) {
+      if (await repository.insert({ ...details, month, slot, createdAt: now }, current)) {
         return { status: 'reserved', month };
       }
-      if (await repository.hasHost(details.host)) return { status: 'duplicate' };
+      const lost = await refusal();
+      if (lost) return lost;
     }
   }
   return { status: 'full' };

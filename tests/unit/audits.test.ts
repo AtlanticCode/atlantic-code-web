@@ -9,7 +9,7 @@ const details = (host: string) => ({
   host,
   name: 'Ana',
   company: 'Tienda',
-  email: 'ana@example.com',
+  email: `ana@${host}`,
   locale: 'es',
   marketing: false,
 });
@@ -49,6 +49,19 @@ describe('audit queue', () => {
     );
     expect(results.filter((r) => 'month' in r && r.month === '2026-12')).toHaveLength(5);
     expect(results.filter((r) => 'month' in r && r.month === '2027-01')).toHaveLength(2);
+  });
+
+  it('allows one pending request per email, even when sent at once', async () => {
+    const store = repository();
+    const same = (host: string) => ({ ...details(host), email: 'Ana@example.com' });
+    const results = await Promise.all(
+      ['a.es', 'b.es'].map((host) => reserveSlot(store, same(host), LIMITS, NOW)),
+    );
+    expect(results.map(({ status }) => status).sort()).toEqual(['pending', 'reserved']);
+    const later = new Date('2027-01-15T12:00:00Z');
+    await expect(reserveSlot(store, same('c.es'), LIMITS, later)).resolves.toMatchObject({
+      status: 'reserved',
+    });
   });
 
   it('says the queue is full and frees a removed slot', async () => {

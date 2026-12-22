@@ -9,7 +9,7 @@ Sección para darte a conocer y crear una lista de contactos: 5 auditorías web 
 **Oferta**
 
 - R1. 5 auditorías por mes natural (hora de Canarias), por orden de llegada; las siguientes pasan en cola a los meses posteriores.
-- R2. Abierta a cualquier zona, en ES y EN; una vez por web.
+- R2. Abierta a cualquier zona, en ES y EN; una vez por web y una solicitud pendiente por correo.
 - R3. Contenido: velocidad y móvil; SEO y presencia local; accesibilidad y seguridad.
 - R4. Informe PDF en el idioma del solicitante, en 72 horas como máximo desde que empieza su turno.
 
