@@ -16,8 +16,8 @@ function collectCspErrors(page: Page): string[] {
 }
 
 for (const [path, lang, title] of [
-  ['/', 'es', 'Tu negocio, bien conectado.'],
-  ['/en/', 'en', 'Your business, well connected.'],
+  ['/', 'es', 'Tecnología a medida. Trato directo.'],
+  ['/en/', 'en', 'Custom software. Direct contact.'],
 ] as const) {
   test(`${path} loads in ${lang} without CSP errors or overflow`, async ({ page }) => {
     const cspErrors = collectCspErrors(page);
@@ -100,12 +100,12 @@ test('legal pages and the 404 are accessible', async ({ page }) => {
 for (const [path, cta, toggle, site, slots] of [
   [
     '/',
-    'Pedir mi auditoría',
-    'auditorías web gratuitas',
+    'Solicitar una auditoría',
+    'auditoría web gratuita',
     'Dirección de tu web',
     'este mes: 3 de 5',
   ],
-  ['/en/', 'Request my audit', 'free website audits', 'Your website address', '3 of 5 audits'],
+  ['/en/', 'Request an audit', 'free website audit', 'Your website address', '3 of 5 audits'],
 ] as const) {
   test(`${path} offers the audit and shows the free slots`, async ({ page }) => {
     await page.route('**/api/audit-slots', (route) =>
@@ -134,8 +134,8 @@ test('an audit request reports the assigned month', async ({ page }) => {
     return route.fulfill({ json: { ok: true, month: '2027-01' } });
   });
   await page.goto('/');
-  await page.getByRole('link', { name: 'Pedir mi auditoría' }).click();
-  await page.getByRole('button', { name: 'Enviar mensaje' }).click();
+  await page.getByRole('link', { name: 'Solicitar una auditoría' }).click();
+  await page.getByRole('button', { name: 'Enviar consulta' }).click();
   await expect(page.getByLabel('Nombre de la empresa')).toBeFocused();
 
   await page.getByLabel('Nombre de la empresa').fill('Tienda Ana');
@@ -146,7 +146,7 @@ test('an audit request reports the assigned month', async ({ page }) => {
   await page.getByRole('checkbox', { name: /tengo autorización/ }).check();
   await page.getByRole('checkbox', { name: /He leído y acepto/ }).check();
   await expect(page.locator('input[name="cf-turnstile-response"]')).toHaveValue(/.+/);
-  await page.getByRole('button', { name: 'Enviar mensaje' }).click();
+  await page.getByRole('button', { name: 'Enviar consulta' }).click();
 
   await expect(page.getByRole('status')).toContainText('enero de 2027');
   expect(body).toContain('audit=on');
@@ -174,7 +174,7 @@ test('the language switch keeps the current page', async ({ page }) => {
 
 test('the form reports errors and focuses the first one', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Enviar mensaje' }).click();
+  await page.getByRole('button', { name: 'Enviar consulta' }).click();
 
   await expect(page.getByLabel('Nombre', { exact: true })).toBeFocused();
   await expect(page.getByLabel('Nombre', { exact: true })).toHaveAttribute('aria-invalid', 'true');
@@ -196,7 +196,7 @@ test('the form confirms a sent message', async ({ page }) => {
   await page.route('**/api/contact', (route) => route.fulfill({ json: { ok: true } }));
   await page.goto('/');
   await fillForm(page);
-  await page.getByRole('button', { name: 'Enviar mensaje' }).click();
+  await page.getByRole('button', { name: 'Enviar consulta' }).click();
 
   await expect(page.getByRole('status')).toHaveText('Gracias, te respondo en un día laborable.');
   await expect(page.getByLabel('Nombre', { exact: true })).toHaveValue('');
@@ -208,7 +208,7 @@ test('a failed robot check offers the email address', async ({ page }) => {
   );
   await page.goto('/');
   await fillForm(page);
-  await page.getByRole('button', { name: 'Enviar mensaje' }).click();
+  await page.getByRole('button', { name: 'Enviar consulta' }).click();
 
   await expect(page.getByRole('status')).toContainText('info@atlanticcode.dev');
 });
@@ -218,7 +218,7 @@ test('the form gives up on a request that never answers', async ({ page }) => {
   await page.route('**/api/contact', () => undefined);
   await page.goto('/');
   await fillForm(page);
-  const button = page.getByRole('button', { name: 'Enviar mensaje' });
+  const button = page.getByRole('button', { name: 'Enviar consulta' });
   await button.click();
   await expect(page.getByRole('status')).toHaveText('Enviando…');
 
@@ -239,7 +239,7 @@ test('the form does not send before the robot check is ready', async ({ page }) 
   await page.getByRole('textbox', { name: 'Correo' }).fill('ana@example.com');
   await page.getByLabel('Mensaje').fill('Necesito una web para mi tienda.');
   await page.getByRole('checkbox', { name: /He leído y acepto/ }).check();
-  await page.getByRole('button', { name: 'Enviar mensaje' }).click();
+  await page.getByRole('button', { name: 'Enviar consulta' }).click();
 
   await expect(page.getByRole('status')).toContainText('info@atlanticcode.dev');
   expect(sent).toBe(0);

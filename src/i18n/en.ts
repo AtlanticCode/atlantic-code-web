@@ -6,7 +6,7 @@ export const en: Dictionary = {
   meta: {
     title: 'Atlantic Code · Custom apps and websites in the Canaries',
     description:
-      'Custom mobile apps, websites and backends for small businesses and freelancers in the Canary Islands. You deal with me directly, in plain language.',
+      'I build custom apps, websites and backends for small businesses and freelancers in the Canary Islands. Work directly with me, with clear pricing and timelines.',
   },
   common: {
     skipToContent: 'Skip to content',
@@ -23,10 +23,10 @@ export const en: Dictionary = {
   languageSwitch: { label: 'Language', names: { es: 'Español', en: 'English' } },
   hero: {
     eyebrow: 'Software made in the Canaries',
-    title: 'Your business, well connected.',
+    title: 'Custom software. Direct contact.',
     subtitle:
-      'Custom apps and websites for small businesses and freelancers in the Canary Islands. You deal with me directly, in plain language.',
-    cta: 'Tell me about your project',
+      'I build apps, websites and systems for small businesses and freelancers in the Canary Islands. We agree on the price and timeline upfront, and you see progress every week.',
+    cta: 'Let’s talk about your project',
     imageAlt: 'Geometric volcano rising from the ocean, with an orange ember above the summit',
   },
   services: {
@@ -34,17 +34,17 @@ export const en: Dictionary = {
     items: [
       {
         title: 'Mobile apps',
-        text: 'Your app for Android and iPhone, built with Flutter: one project for both.',
+        text: 'Reach customers on Android and iPhone with one app, built in Flutter for both platforms.',
         imageAlt: 'Two phones joined by a zigzag line',
       },
       {
         title: 'Custom websites',
-        text: 'Fast, secure and easy to update, without leaning on templates.',
+        text: 'A fast, secure website designed for your business and easy to update, without templates that hold you back.',
         imageAlt: 'Browser windows made of geometric blocks',
       },
       {
         title: 'Backends and APIs',
-        text: 'For when your project needs users, data or connections to other systems.',
+        text: 'Connect your website or app to users, data and other systems so your business tools work together.',
         imageAlt: 'Network of connected hexagons',
       },
     ],
@@ -52,40 +52,49 @@ export const en: Dictionary = {
   process: {
     title: 'How I work',
     steps: [
-      { title: 'We talk', text: 'You tell me what you need, no tech talk required.' },
-      { title: 'A clear proposal', text: 'Price, timeline and scope in writing before we start.' },
-      { title: 'Weekly progress', text: 'You see what I have built and we adjust it together.' },
+      {
+        title: 'I learn what you need',
+        text: 'Tell me how your business works and what you want to solve. No tech talk required.',
+      },
+      {
+        title: 'We agree on a plan',
+        text: 'You get the price, timeline and scope in writing before we start.',
+      },
+      {
+        title: 'We review progress',
+        text: 'Each week, you see what I have built and we agree on the next steps.',
+      },
       {
         title: 'Delivery and upkeep',
-        text: 'I leave it up and running, and I stick around in case you need me.',
+        text: 'I get your project up and running, and can help with maintenance when you need it.',
       },
     ],
   },
   stack: { title: 'Technologies' },
   auditBanner: {
     title: 'Free website audit',
-    text: 'Every month I review 5 websites for free: speed and mobile, local SEO, accessibility and security. You get a PDF report.',
-    cta: 'Request my audit',
+    text: 'Each month, I review up to 5 websites for free: speed, mobile experience, local SEO, accessibility and security. You get a PDF report with the findings.',
+    cta: 'Request an audit',
   },
   contact: {
-    title: 'Tell me what you need',
-    intro: 'I reply within one working day.',
+    title: 'Tell me what you want to improve',
+    intro: 'Tell me what your business needs. I will reply within one working day.',
     emailLead: 'If you prefer, email me at',
     location: 'Canary Islands',
     form: {
       name: 'Name',
       email: 'Email',
       message: 'Message',
-      messageHint: 'Between 10 and 3000 characters.',
+      messageHint: 'Briefly tell me what you need (10 to 3000 characters).',
       consent: 'I have read and accept the',
       privacySummary: `Data controller: ${SITE.owner}. I use your data to answer your enquiry or carry out your audit, and to send you news only if you tick that box. You can exercise your rights at ${SITE.email}.`,
       consentLink: 'privacy policy',
       honeypot: 'Leave this field empty',
-      submit: 'Send message',
+      submit: 'Send enquiry',
       sending: 'Sending…',
       noscript: 'The form needs JavaScript to check that you are not a robot.',
       audit: {
-        toggle: 'I want one of the free website audits',
+        toggle: 'I want to request a free website audit',
         company: 'Company name',
         siteUrl: 'Your website address',
         owner: 'The website is mine or I am authorised to request its audit.',

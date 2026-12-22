@@ -5,7 +5,7 @@ export const es = {
   meta: {
     title: 'Atlantic Code · Apps y webs a medida en Canarias',
     description:
-      'Apps móviles, webs y backends a medida para pymes y autónomos de Canarias. Trato directo y lenguaje claro.',
+      'Desarrollo apps móviles, webs y backends a medida para pymes y autónomos de Canarias. Hablas directamente conmigo, con precio y plazo claros.',
   },
   common: {
     skipToContent: 'Saltar al contenido',
@@ -22,10 +22,10 @@ export const es = {
   languageSwitch: { label: 'Idioma', names: { es: 'Español', en: 'English' } },
   hero: {
     eyebrow: 'Software hecho en Canarias',
-    title: 'Tu negocio, bien conectado.',
+    title: 'Tecnología a medida. Trato directo.',
     subtitle:
-      'Apps y webs a medida para pymes y autónomos de Canarias, con trato directo y lenguaje claro.',
-    cta: 'Cuéntame tu proyecto',
+      'Desarrollo apps, webs y sistemas para pymes y autónomos de Canarias. Hablamos claro, acordamos precio y plazo antes de empezar, y ves los avances cada semana.',
+    cta: 'Hablemos de tu proyecto',
     imageAlt: 'Volcán geométrico que sale del océano, con una brasa naranja sobre la cima',
   },
   services: {
@@ -33,17 +33,17 @@ export const es = {
     items: [
       {
         title: 'Apps móviles',
-        text: 'Tu app para Android y iPhone, hecha con Flutter: un solo proyecto para los dos.',
+        text: 'Llega a clientes con Android y iPhone con una sola app. La desarrollo con Flutter para ambas plataformas.',
         imageAlt: 'Dos móviles unidos por una línea en zigzag',
       },
       {
         title: 'Webs a medida',
-        text: 'Rápidas, seguras y fáciles de actualizar, sin depender de plantillas.',
+        text: 'Una web rápida y segura, pensada para tu negocio y fácil de actualizar. Sin plantillas que te limiten.',
         imageAlt: 'Ventanas de navegador formadas por bloques geométricos',
       },
       {
         title: 'Backends y APIs',
-        text: 'Cuando el proyecto necesita usuarios, datos o integraciones con otros sistemas.',
+        text: 'Conecta tu web o app con usuarios, datos y otros sistemas para que las herramientas de tu negocio trabajen juntas.',
         imageAlt: 'Red de hexágonos conectados',
       },
     ],
@@ -51,40 +51,49 @@ export const es = {
   process: {
     title: 'Cómo trabajo',
     steps: [
-      { title: 'Hablamos', text: 'Me cuentas qué necesitas, sin tecnicismos.' },
-      { title: 'Propuesta clara', text: 'Precio, plazo y alcance por escrito antes de empezar.' },
-      { title: 'Avances semanales', text: 'Ves lo que llevo hecho y ajustamos juntos.' },
+      {
+        title: 'Entiendo lo que necesitas',
+        text: 'Me cuentas cómo funciona tu negocio y qué quieres resolver. Sin tecnicismos.',
+      },
+      {
+        title: 'Acordamos el plan',
+        text: 'Recibes precio, plazo y alcance por escrito antes de empezar.',
+      },
+      {
+        title: 'Revisamos avances',
+        text: 'Cada semana ves lo que llevo hecho y decidimos juntos los siguientes pasos.',
+      },
       {
         title: 'Entrega y mantenimiento',
-        text: 'La dejo funcionando y me quedo por si me necesitas.',
+        text: 'Pongo el proyecto en marcha y puedo ayudarte con el mantenimiento cuando lo necesites.',
       },
     ],
   },
   stack: { title: 'Tecnologías' },
   auditBanner: {
     title: 'Auditoría web gratuita',
-    text: 'Cada mes reviso gratis 5 webs: velocidad y móvil, SEO local, accesibilidad y seguridad. Recibes un informe en PDF.',
-    cta: 'Pedir mi auditoría',
+    text: 'Cada mes reviso gratis hasta 5 webs: velocidad, versión móvil, SEO local, accesibilidad y seguridad. Recibes un informe PDF con los hallazgos.',
+    cta: 'Solicitar una auditoría',
   },
   contact: {
-    title: 'Cuéntame qué necesitas',
-    intro: 'Te respondo en un día laborable.',
+    title: 'Cuéntame qué quieres mejorar',
+    intro: 'Explícame qué necesita tu negocio. Te responderé en un día laborable.',
     emailLead: 'Si lo prefieres, escríbeme a',
     location: 'Islas Canarias',
     form: {
       name: 'Nombre',
       email: 'Correo',
       message: 'Mensaje',
-      messageHint: 'Entre 10 y 3000 caracteres.',
+      messageHint: 'Cuéntame brevemente qué necesitas (entre 10 y 3000 caracteres).',
       consent: 'He leído y acepto la',
       privacySummary: `Responsable: ${SITE.owner}. Uso tus datos para responder a tu consulta o hacer tu auditoría, y para enviarte novedades solo si lo marcas. Puedes ejercer tus derechos en ${SITE.email}.`,
       consentLink: 'política de privacidad',
       honeypot: 'No rellenes este campo',
-      submit: 'Enviar mensaje',
+      submit: 'Enviar consulta',
       sending: 'Enviando…',
       noscript: 'El formulario necesita JavaScript para comprobar que no eres un robot.',
       audit: {
-        toggle: 'Quiero una de las auditorías web gratuitas',
+        toggle: 'Quiero solicitar una auditoría web gratuita',
         company: 'Nombre de la empresa',
         siteUrl: 'Dirección de tu web',
         owner: 'La web es mía o tengo autorización para pedir su auditoría.',
