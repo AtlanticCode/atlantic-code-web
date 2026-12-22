@@ -41,8 +41,8 @@ export function createAuditRepository(database: Database): AuditRepository {
       const { meta } = await database
         .prepare(
           `INSERT INTO audit_requests
-             (host, month, slot, name, company, email, locale, marketing, created_at)
-           SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?
+             (host, month, slot, company, email, locale, marketing, created_at)
+           SELECT ?, ?, ?, ?, ?, ?, ?, ?
            WHERE NOT EXISTS (
              SELECT 1 FROM audit_requests WHERE lower(email) = lower(?) AND month >= ?
            )
@@ -52,7 +52,6 @@ export function createAuditRepository(database: Database): AuditRepository {
           row.host,
           row.month,
           row.slot,
-          row.name,
           row.company,
           row.email,
           row.locale,

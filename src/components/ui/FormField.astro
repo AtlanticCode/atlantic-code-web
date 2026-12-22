@@ -4,8 +4,6 @@ interface Props {
   label: string;
   error: string;
   hint?: string;
-  /** Replaces the hint while the audit box is ticked. */
-  auditHint?: string;
   inputmode?: 'url';
   required?: boolean;
   type?: 'text' | 'email' | 'textarea';
@@ -18,7 +16,6 @@ const {
   label,
   error,
   hint,
-  auditHint,
   inputmode,
   required = true,
   type = 'text',
@@ -35,8 +32,7 @@ const shared = { id, name, minlength, maxlength, required, 'aria-describedby': d
   <label for={id}>{label}</label>
   {hint && (
     <p class="field__hint" id={`${id}-hint`}>
-      <span class:list={[auditHint && 'contact-only']}>{hint}</span>
-      {auditHint && <span class="audit-only">{auditHint}</span>}
+      {hint}
     </p>
   )}
   {type === 'textarea' ? (

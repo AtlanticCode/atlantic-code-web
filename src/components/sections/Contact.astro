@@ -94,14 +94,16 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
             </div>
           </>
         )}
-        <FormField
-          name="name"
-          label={f.name}
-          error={f.errors.name}
-          autocomplete="name"
-          minlength={2}
-          maxlength={80}
-        />
+        <div class="contact-only">
+          <FormField
+            name="name"
+            label={f.name}
+            error={f.errors.name}
+            autocomplete="name"
+            minlength={2}
+            maxlength={80}
+          />
+        </div>
         <FormField
           name="email"
           type="email"
@@ -111,16 +113,17 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
           minlength={6}
           maxlength={254}
         />
-        <FormField
-          name="message"
-          type="textarea"
-          label={f.message}
-          hint={f.messageHint}
-          auditHint={f.audit.messageHint}
-          error={f.errors.message}
-          minlength={10}
-          maxlength={3000}
-        />
+        <div class="contact-only">
+          <FormField
+            name="message"
+            type="textarea"
+            label={f.message}
+            hint={f.messageHint}
+            error={f.errors.message}
+            minlength={10}
+            maxlength={3000}
+          />
+        </div>
 
         <div class="field">
           <p class="field__hint">{f.privacySummary}</p>

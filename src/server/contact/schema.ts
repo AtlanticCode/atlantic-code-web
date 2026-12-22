@@ -28,12 +28,7 @@ export function parseSiteUrl(value: string): { host: string; href: string } | nu
   }
 }
 
-export const auditSchema = contactSchema.extend({
-  message: z
-    .string()
-    .default('')
-    .transform((value) => value.replace(/\r\n?/g, '\n').trim())
-    .pipe(z.string().max(3000)),
+export const auditSchema = contactSchema.omit({ name: true, message: true }).extend({
   company: z.string().trim().min(2).max(80).regex(SINGLE_LINE),
   siteUrl: z
     .string()

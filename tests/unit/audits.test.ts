@@ -7,7 +7,6 @@ const NOW = new Date('2026-12-20T12:00:00Z');
 const LIMITS = { perMonth: 5, queueMonths: 6 };
 const details = (host: string) => ({
   host,
-  name: 'Ana',
   company: 'Tienda',
   email: `ana@${host}`,
   locale: 'es',

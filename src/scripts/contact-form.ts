@@ -17,7 +17,7 @@ const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?ren
 type Field = HTMLInputElement | HTMLTextAreaElement;
 
 const FIELD_NAMES = ['name', 'email', 'message', 'consent'];
-const AUDIT_FIELD_NAMES = ['company', 'siteUrl', 'name', 'email', 'message', 'consent', 'owner'];
+const AUDIT_FIELD_NAMES = ['company', 'siteUrl', 'email', 'consent', 'owner'];
 
 function auditBox(form: HTMLFormElement): HTMLInputElement | null {
   return form.querySelector<HTMLInputElement>('[name="audit"]');
@@ -30,9 +30,9 @@ function isAudit(form: HTMLFormElement): boolean {
 /** Keeps what screen readers announce as required in step with the audit box. */
 function syncAuditFields(form: HTMLFormElement): void {
   const audit = isAudit(form);
-  for (const name of ['company', 'siteUrl', 'owner', 'message']) {
+  for (const name of ['company', 'siteUrl', 'owner', 'name', 'message']) {
     const field = form.elements.namedItem(name) as Field | null;
-    if (field) field.required = name === 'message' ? !audit : audit;
+    if (field) field.required = name === 'name' || name === 'message' ? !audit : audit;
   }
   for (const field of form.querySelectorAll('[aria-invalid]'))
     field.removeAttribute('aria-invalid');
@@ -47,10 +47,6 @@ function fieldsOf(form: HTMLFormElement): Field[] {
 function isValid(field: Field): boolean {
   if (field instanceof HTMLInputElement && field.type === 'checkbox') return field.checked;
   const { length } = field.value.trim();
-  // With an audit the message is optional.
-  if (field.name === 'message' && field.form && isAudit(field.form)) {
-    return length <= field.maxLength;
-  }
   return field.validity.valid && length >= field.minLength && length <= field.maxLength;
 }
 

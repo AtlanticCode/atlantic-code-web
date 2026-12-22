@@ -193,6 +193,7 @@ describe('response', () => {
 describe('audit requests', () => {
   const fields = {
     ...VALID,
+    name: '',
     message: '',
     audit: 'on',
     company: 'Tienda Ana',

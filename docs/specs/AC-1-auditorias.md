@@ -16,7 +16,7 @@ Sección para darte a conocer y crear una lista de contactos: 5 auditorías web 
 **Web**
 
 - R5. Banda en la portada que lleva al formulario actual con la opción de auditoría marcada.
-- R6. Con la opción marcada se piden además: dirección de la web y nombre de la empresa; el correo es el de la empresa. El mensaje pasa a ser opcional.
+- R6. Con la opción marcada se piden solo el nombre de la empresa, su correo y la dirección de la web; no hay nombre de persona ni mensaje.
 - R7. Casillas: privacidad (obligatoria), «soy titular de la web o tengo autorización» (obligatoria) y «quiero recibir novedades» (opcional, sin premarcar).
 - R8. Se muestran las plazas libres del mes y, al enviar, el mes asignado. Confirmación solo en pantalla.
 
@@ -29,7 +29,7 @@ Sección para darte a conocer y crear una lista de contactos: 5 auditorías web 
 ## Especificación
 
 - **Formulario:** se amplía `POST /api/contact` (mismo Turnstile, honeypot y `Origin`). `schema.ts` valida según el tipo; URL solo `http(s)`, guardando el dominio normalizado. El servidor no visita esa URL.
-- **Cola:** lógica pura en `src/server/audits/`, con el repositorio inyectado. Tabla `audit_requests` (mes, plaza 1–5, dominio único, nombre, empresa, correo, idioma, fecha, consentimiento comercial). Unicidad de mes y plaza para que dos envíos simultáneos no ocupen la misma.
+- **Cola:** lógica pura en `src/server/audits/`, con el repositorio inyectado. Tabla `audit_requests` (mes, plaza 1–5, dominio único, empresa, correo, idioma, fecha, consentimiento comercial). Unicidad de mes y plaza para que dos envíos simultáneos no ocupen la misma.
 - **Fallo del correo:** se libera la plaza y se muestra el error actual.
 - **Plazas libres:** `GET /api/audit-slots` devuelve solo un número; lo pide `contact-form.ts` al acercarse al formulario. Si falla, no se muestra contador.
 - **Configuración:** `src/config/site.ts` con campaña activa y cupo mensual.

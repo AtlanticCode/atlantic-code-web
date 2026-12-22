@@ -3,7 +3,6 @@ CREATE TABLE audit_requests (
   host TEXT PRIMARY KEY,
   month TEXT NOT NULL,
   slot INTEGER NOT NULL,
-  name TEXT NOT NULL,
   company TEXT NOT NULL,
   email TEXT NOT NULL,
   locale TEXT NOT NULL,

@@ -90,7 +90,6 @@ export const en: Dictionary = {
         siteUrl: 'Your website address',
         owner: 'The website is mine or I am authorised to request its audit.',
         marketing: 'I want to receive Atlantic Code news by email (optional).',
-        messageHint: 'Optional for the audit: tell me what worries you.',
         slots: '{free} of {total} audits left this month.',
         slotsFull: 'This month is full: your request will join the queue.',
         success:

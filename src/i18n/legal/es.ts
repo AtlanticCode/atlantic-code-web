@@ -71,10 +71,10 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
         heading: 'Qué datos trato y para qué',
         paragraphs: [
           `Si me escribes desde el formulario, trato tu nombre, tu correo, tu mensaje, el idioma de la página y la fecha de envío. Si me escribes directamente a ${SITE.email}, trato los datos que incluyas en tu correo. En los dos casos los uso solo para responder a tu consulta.`,
-          'El nombre, el correo y el mensaje son necesarios para responderte: sin ellos no puedo atender tu consulta. En una auditoría son necesarios el nombre, el correo, la empresa y la web; el mensaje es opcional.',
+          'El nombre, el correo y el mensaje son necesarios para responderte: sin ellos no puedo atender tu consulta. En una auditoría son necesarios el nombre de la empresa, el correo y la web.',
           'Para evitar envíos automáticos, al acercarte al formulario se carga Cloudflare Turnstile, que trata tu dirección IP y datos técnicos de tu navegador y de tu conexión. Cloudflare lo hace por encargo mío para proteger este sitio, y como responsable propio cuando usa esas señales para mejorar su detección de robots. Más información en cloudflare.com/turnstile-privacy-policy.',
           'El servidor guarda registros técnicos de las peticiones al formulario, incluida tu dirección IP, para detectar errores y abusos.',
-          'Si pides una auditoría gratuita, trato además el nombre de tu empresa y la dirección de tu web. La solicitud se guarda en una base de datos para ordenar la cola por meses. Si marcas que quieres novedades, uso tu correo para enviártelas.',
+          'Si pides una auditoría gratuita, trato el nombre de tu empresa, tu correo y la dirección de tu web. La solicitud se guarda en una base de datos para ordenar la cola por meses. Si marcas que quieres novedades, uso tu correo para enviártelas.',
         ],
       },
       {
@@ -93,7 +93,7 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
           'Las consultas que no acaban en un encargo las borro un año después del último mensaje.',
           'Si trabajamos juntos, conservo los datos mientras dure la relación y, después, durante los plazos que exija la ley.',
           'Los registros técnicos del formulario se borran en un máximo de 7 días.',
-          'Los datos de una auditoría los borro un año después de entregar el informe. Si aceptaste recibir novedades, conservo tu nombre, tu correo y la web auditada hasta que retires el consentimiento.',
+          'Los datos de una auditoría los borro un año después de entregar el informe. Si aceptaste recibir novedades, conservo el nombre de tu empresa, tu correo y la web auditada hasta que retires el consentimiento.',
         ],
       },
       {

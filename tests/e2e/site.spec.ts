@@ -140,7 +140,8 @@ test('an audit request reports the assigned month', async ({ page }) => {
 
   await page.getByLabel('Nombre de la empresa').fill('Tienda Ana');
   await page.getByLabel('Dirección de tu web').fill('tienda.es');
-  await page.getByLabel('Nombre', { exact: true }).fill('Ana Pérez');
+  await expect(page.getByLabel('Nombre', { exact: true })).toBeHidden();
+  await expect(page.getByLabel('Mensaje')).toBeHidden();
   await page.getByRole('textbox', { name: 'Correo' }).fill('ana@example.com');
   await page.getByRole('checkbox', { name: /tengo autorización/ }).check();
   await page.getByRole('checkbox', { name: /He leído y acepto/ }).check();

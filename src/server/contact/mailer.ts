@@ -45,7 +45,7 @@ export function buildEmail(contact: ContactMessage): Email {
     timeZone: SITE.timeZone,
   }).format(sentAt);
   const details = [
-    `${labels.name}: ${name}`,
+    ...(audit ? [] : [`${labels.name}: ${name}`]),
     `${labels.email}: ${email}`,
     `${labels.language}: ${locale}`,
     `${labels.date}: ${date}`,

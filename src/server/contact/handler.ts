@@ -119,14 +119,14 @@ export async function handleContact(
   );
   if (!human) return failure(403, 'turnstile', locale);
 
-  const { name, email, message } = parsed.data;
-  const contact = { name, email, message, locale, sentAt: dependencies.now() };
-  if (!audits) {
-    return (await deliver(dependencies.mailer, contact))
-      ? { ok: true, status: 200, locale }
-      : failure(502, 'server', locale);
+  const sentAt = dependencies.now();
+  if (audits) {
+    return requestAudit(auditSchema.parse(fields), sentAt, audits, dependencies.mailer);
   }
-  return requestAudit(auditSchema.parse(fields), contact, audits, dependencies.mailer);
+  const { name, email, message } = contactSchema.parse(fields);
+  return (await deliver(dependencies.mailer, { name, email, message, locale, sentAt }))
+    ? { ok: true, status: 200, locale }
+    : failure(502, 'server', locale);
 }
 
 async function deliver(mailer: Mailer, message: ContactMessage): Promise<boolean> {
@@ -147,17 +147,16 @@ function logFailure(step: string, error: unknown): void {
 
 async function requestAudit(
   data: z.infer<typeof auditSchema>,
-  contact: ContactMessage,
+  sentAt: Date,
   audits: AuditRepository,
   mailer: Mailer,
 ): Promise<ContactResult> {
-  const { locale, sentAt } = contact;
-  const { company, siteUrl } = data;
+  const { company, email, locale, siteUrl } = data;
   const marketing = data.marketing === 'on';
   try {
     const reservation = await reserveSlot(
       audits,
-      { host: siteUrl.host, name: data.name, company, email: data.email, locale, marketing },
+      { host: siteUrl.host, company, email, locale, marketing },
       SITE.audits,
       sentAt,
     );
@@ -165,7 +164,8 @@ async function requestAudit(
 
     const { month } = reservation;
     const audit = { company, siteUrl: `https://${siteUrl.host}`, month, marketing };
-    if (await deliver(mailer, { ...contact, audit })) {
+    // The company stands in for the sender's name; an audit carries no message.
+    if (await deliver(mailer, { name: company, email, message: '', locale, sentAt, audit })) {
       return { ok: true, status: 200, locale, month };
     }
     // Without the notice nobody would know about the request, so the slot is released.

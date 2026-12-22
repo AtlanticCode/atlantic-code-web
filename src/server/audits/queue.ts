@@ -2,7 +2,6 @@ import { SITE } from '../../config/site';
 
 export interface AuditDetails {
   host: string;
-  name: string;
   company: string;
   email: string;
   locale: string;
