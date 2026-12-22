@@ -3,7 +3,7 @@
 Requisitos del sitio `https://atlanticcode.dev`. La marca sale de `docs/Atlantic Code, branding book.html`; si algo choca con la marca, gana la marca.
 
 ## 1. Objetivo y alcance
-Landing de una página para Atlantic Code (Mario Monzón Delgado, desarrollador freelance en Canarias): portada, servicios, cómo trabajo, tecnologías y contacto, más aviso legal, política de privacidad y 404. Sin "Sobre mí" ni "Proyectos". Español en `/` (por defecto) e inglés en `/en/`, con selector de idioma y `hreflang`. Rápida, accesible, segura y mantenible por una persona. Solo opciones **gratuitas** de Cloudflare.
+Landing de una página para Atlantic Code (desarrollador freelance en Canarias): portada, servicios, cómo trabajo, tecnologías y contacto, más aviso legal, política de privacidad y 404. Sin "Sobre mí" ni "Proyectos". Español en `/` (por defecto) e inglés en `/en/`, con selector de idioma y `hreflang`. Rápida, accesible, segura y mantenible por una persona. Solo opciones **gratuitas** de Cloudflare.
 
 ## 2. Plataforma
 | Tema | Decisión |

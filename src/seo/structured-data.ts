@@ -9,7 +9,6 @@ export function structuredData(description: string): string {
     url: SITE.url,
     email: SITE.email,
     image: `${SITE.url}/og-image.png`,
-    founder: { '@type': 'Person', name: SITE.owner },
     address: { '@type': 'PostalAddress', addressRegion: SITE.region, addressCountry: SITE.country },
     areaServed: SITE.region,
   };

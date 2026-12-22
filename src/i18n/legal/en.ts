@@ -19,7 +19,7 @@ export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'Site owner',
         paragraphs: [
-          'Owner: Mario Monzón Delgado, tax ID 42210834S, trading as Atlantic Code.',
+          'Owner: Atlantic Code, tax ID 42210834S.',
           'Address: Calle Diego de Alcalá, 49, Local, 35110 Vecindario, Las Palmas (Gran Canaria).',
           `Contact: ${SITE.email}.`,
         ],
@@ -64,7 +64,7 @@ export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'Data controller',
         paragraphs: [
-          `Mario Monzón Delgado, tax ID 42210834S, address Calle Diego de Alcalá, 49, Local, 35110 Vecindario, Las Palmas (Gran Canaria). Contact: ${SITE.email}.`,
+          `Atlantic Code, tax ID 42210834S, address Calle Diego de Alcalá, 49, Local, 35110 Vecindario, Las Palmas (Gran Canaria). Contact: ${SITE.email}.`,
         ],
       },
       {

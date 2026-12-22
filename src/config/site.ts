@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'Atlantic Code',
-  owner: 'Mario Monzón Delgado',
+  owner: 'Atlantic Code',
   url: 'https://atlanticcode.dev',
   email: 'info@atlanticcode.dev',
   senderEmail: 'web@atlanticcode.dev',
