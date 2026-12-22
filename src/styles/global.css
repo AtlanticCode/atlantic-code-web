@@ -150,6 +150,15 @@ a {
   accent-color: var(--ocean);
 }
 
+.audit-only,
+form:has([name='audit']:checked) .contact-only {
+  display: none;
+}
+
+form:has([name='audit']:checked) .audit-only {
+  display: block;
+}
+
 .trap {
   position: absolute;
   left: -200vw;

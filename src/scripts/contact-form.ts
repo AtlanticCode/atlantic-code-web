@@ -17,14 +17,28 @@ const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?ren
 type Field = HTMLInputElement | HTMLTextAreaElement;
 
 const FIELD_NAMES = ['name', 'email', 'message', 'consent'];
+const AUDIT_FIELD_NAMES = ['company', 'siteUrl', 'name', 'email', 'message', 'owner', 'consent'];
+
+function auditBox(form: HTMLFormElement): HTMLInputElement | null {
+  return form.querySelector<HTMLInputElement>('[name="audit"]');
+}
+
+function isAudit(form: HTMLFormElement): boolean {
+  return auditBox(form)?.checked ?? false;
+}
 
 function fieldsOf(form: HTMLFormElement): Field[] {
-  return FIELD_NAMES.map((name) => form.elements.namedItem(name) as Field);
+  const names = isAudit(form) ? AUDIT_FIELD_NAMES : FIELD_NAMES;
+  return names.map((name) => form.elements.namedItem(name) as Field);
 }
 
 function isValid(field: Field): boolean {
   if (field instanceof HTMLInputElement && field.type === 'checkbox') return field.checked;
   const { length } = field.value.trim();
+  // With an audit the message is optional.
+  if (field.name === 'message' && field.form && isAudit(field.form)) {
+    return length <= field.maxLength;
+  }
   return field.validity.valid && length >= field.minLength && length <= field.maxLength;
 }
 
@@ -48,6 +62,7 @@ interface Reply {
   ok: boolean;
   code?: string;
   fields?: string[];
+  month?: string;
 }
 
 async function post(form: HTMLFormElement): Promise<Reply> {
@@ -73,10 +88,25 @@ async function post(form: HTMLFormElement): Promise<Reply> {
   }
 }
 
+/** "2027-01" as "enero de 2027", in the page language. */
+function monthName(month: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${month}-01T00:00:00Z`));
+}
+
+function successText(form: HTMLFormElement, { month }: Reply): string {
+  if (!month) return form.dataset['success'] ?? '';
+  const template = form.dataset['auditSuccess'] ?? '';
+  return template.replace('{month}', monthName(month, form.dataset['locale'] ?? 'es'));
+}
+
 function handleReply(form: HTMLFormElement, reply: Reply, status: HTMLElement): void {
   if (reply.ok) {
     form.reset();
-    status.textContent = form.dataset['success'] ?? '';
+    status.textContent = successText(form, reply);
     status.focus();
     return;
   }
@@ -85,7 +115,12 @@ function handleReply(form: HTMLFormElement, reply: Reply, status: HTMLElement): 
     markInvalid(form, (field) => reply.fields?.includes(field.name) ?? false);
     return;
   }
-  const keys: Record<string, string> = { turnstile: 'turnstileError', timeout: 'timeoutError' };
+  const keys: Record<string, string> = {
+    turnstile: 'turnstileError',
+    timeout: 'timeoutError',
+    duplicate: 'duplicateError',
+    full: 'fullError',
+  };
   status.textContent = form.dataset[keys[reply.code ?? ''] ?? 'serverError'] ?? '';
   status.focus();
 }
@@ -113,6 +148,20 @@ async function submit(form: HTMLFormElement): Promise<void> {
     button.disabled = false;
     // A Turnstile token is single use.
     window.turnstile?.reset();
+  }
+}
+
+async function showSlots(form: HTMLFormElement): Promise<void> {
+  const target = form.querySelector<HTMLElement>('[data-slots]');
+  if (!target) return;
+  try {
+    const response = await fetch('/api/audit-slots');
+    if (!response.ok) return;
+    const { free, total } = (await response.json()) as { free: number; total: number };
+    const template = target.dataset[free > 0 ? 'message' : 'full'] ?? '';
+    target.textContent = template.replace('{free}', String(free)).replace('{total}', String(total));
+  } catch {
+    // The counter is extra information: without it the form works the same.
   }
 }
 
@@ -145,6 +194,7 @@ function loadTurnstileWhenNeeded(form: HTMLFormElement): void {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       observer.disconnect();
       load();
+      void showSlots(form);
     },
     { rootMargin: '600px' },
   );
@@ -156,6 +206,10 @@ const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 if (form) {
   form.noValidate = true;
   loadTurnstileWhenNeeded(form);
+  document.querySelector('[data-audit-link]')?.addEventListener('click', () => {
+    const box = auditBox(form);
+    if (box) box.checked = true;
+  });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     void submit(form);

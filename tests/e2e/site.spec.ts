@@ -97,6 +97,54 @@ test('legal pages and the 404 are accessible', async ({ page }) => {
   }
 });
 
+for (const [path, cta, toggle, site, slots] of [
+  ['/', 'Pedir mi auditoría', 'auditorías web gratuitas', 'Dirección de tu web', 'Quedan 3 de 5'],
+  ['/en/', 'Request my audit', 'free website audits', 'Your website address', '3 of 5 audits'],
+] as const) {
+  test(`${path} offers the audit and shows the free slots`, async ({ page }) => {
+    await page.route('**/api/audit-slots', (route) =>
+      route.fulfill({ json: { free: 3, total: 5 } }),
+    );
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(path);
+    await expect(page.getByLabel(site)).toBeHidden();
+
+    await page.getByRole('link', { name: cta }).click();
+    await expect(page.getByRole('checkbox', { name: new RegExp(toggle) })).toBeChecked();
+    await expect(page.getByLabel(site)).toBeVisible();
+    await expect(page.getByText(slots)).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+    expect(await seriousViolations(page)).toEqual([]);
+  });
+}
+
+test('an audit request reports the assigned month', async ({ page }) => {
+  let body = '';
+  await page.route('**/api/contact', (route) => {
+    body = route.request().postData() ?? '';
+    return route.fulfill({ json: { ok: true, month: '2027-01' } });
+  });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Pedir mi auditoría' }).click();
+  await page.getByRole('button', { name: 'Enviar mensaje' }).click();
+  await expect(page.getByLabel('Nombre de la empresa')).toBeFocused();
+
+  await page.getByLabel('Nombre de la empresa').fill('Tienda Ana');
+  await page.getByLabel('Dirección de tu web').fill('tienda.es');
+  await page.getByLabel('Nombre', { exact: true }).fill('Ana Pérez');
+  await page.getByRole('textbox', { name: 'Correo' }).fill('ana@example.com');
+  await page.getByRole('checkbox', { name: /tengo autorización/ }).check();
+  await page.getByRole('checkbox', { name: /He leído y acepto/ }).check();
+  await expect(page.locator('input[name="cf-turnstile-response"]')).toHaveValue(/.+/);
+  await page.getByRole('button', { name: 'Enviar mensaje' }).click();
+
+  await expect(page.getByRole('status')).toContainText('enero de 2027');
+  expect(body).toContain('audit=on');
+});
+
 test('the legal pages fit a 320 px screen', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   for (const path of ['/politica-privacidad/', '/en/privacy-policy/']) {
@@ -121,18 +169,18 @@ test('the form reports errors and focuses the first one', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Enviar mensaje' }).click();
 
-  await expect(page.getByLabel('Nombre')).toBeFocused();
-  await expect(page.getByLabel('Nombre')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.getByLabel('Nombre', { exact: true })).toBeFocused();
+  await expect(page.getByLabel('Nombre', { exact: true })).toHaveAttribute('aria-invalid', 'true');
   await expect(
     page.getByText('Marca la casilla para aceptar la política de privacidad.'),
   ).toBeVisible();
 });
 
 async function fillForm(page: Page) {
-  await page.getByLabel('Nombre').fill('Ana Pérez');
-  await page.getByLabel('Correo').fill('ana@example.com');
+  await page.getByLabel('Nombre', { exact: true }).fill('Ana Pérez');
+  await page.getByRole('textbox', { name: 'Correo' }).fill('ana@example.com');
   await page.getByLabel('Mensaje').fill('Necesito una web para mi tienda.');
-  await page.getByRole('checkbox').check();
+  await page.getByRole('checkbox', { name: /He leído y acepto/ }).check();
   await expect(page.locator('input[name="cf-turnstile-response"]')).toHaveValue(/.+/);
 }
 
@@ -144,7 +192,7 @@ test('the form confirms a sent message', async ({ page }) => {
   await page.getByRole('button', { name: 'Enviar mensaje' }).click();
 
   await expect(page.getByRole('status')).toHaveText('Gracias, te respondo en un día laborable.');
-  await expect(page.getByLabel('Nombre')).toHaveValue('');
+  await expect(page.getByLabel('Nombre', { exact: true })).toHaveValue('');
 });
 
 test('a failed robot check offers the email address', async ({ page }) => {
@@ -180,10 +228,10 @@ test('the form does not send before the robot check is ready', async ({ page }) 
     return route.abort();
   });
   await page.goto('/');
-  await page.getByLabel('Nombre').fill('Ana Pérez');
-  await page.getByLabel('Correo').fill('ana@example.com');
+  await page.getByLabel('Nombre', { exact: true }).fill('Ana Pérez');
+  await page.getByRole('textbox', { name: 'Correo' }).fill('ana@example.com');
   await page.getByLabel('Mensaje').fill('Necesito una web para mi tienda.');
-  await page.getByRole('checkbox').check();
+  await page.getByRole('checkbox', { name: /He leído y acepto/ }).check();
   await page.getByRole('button', { name: 'Enviar mensaje' }).click();
 
   await expect(page.getByRole('status')).toContainText('info@atlanticcode.dev');

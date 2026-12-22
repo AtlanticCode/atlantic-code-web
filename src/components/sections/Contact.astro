@@ -51,7 +51,48 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
         data-server-error={f.errors.server}
         data-timeout-error={f.errors.timeout}
         data-pending={f.errors.pending}
+        data-locale={locale}
+        data-audit-success={f.audit.success}
+        data-duplicate-error={f.errors.duplicate}
+        data-full-error={f.errors.full}
       >
+        {SITE.audits.enabled && (
+          <>
+            <div class="field">
+              <label class="consent">
+                <input type="checkbox" name="audit" />
+                <span>{f.audit.toggle}</span>
+              </label>
+            </div>
+            <p
+              class="field__hint audit-only"
+              data-slots
+              data-message={f.audit.slots}
+              data-full={f.audit.slotsFull}
+            />
+            <div class="audit-only">
+              <FormField
+                name="company"
+                label={f.audit.company}
+                error={f.errors.company}
+                autocomplete="organization"
+                minlength={2}
+                maxlength={80}
+                required={false}
+              />
+              <FormField
+                name="siteUrl"
+                label={f.audit.siteUrl}
+                error={f.errors.siteUrl}
+                autocomplete="url"
+                inputmode="url"
+                minlength={4}
+                maxlength={200}
+                required={false}
+              />
+            </div>
+          </>
+        )}
         <FormField
           name="name"
           label={f.name}
@@ -74,6 +115,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
           type="textarea"
           label={f.message}
           hint={f.messageHint}
+          auditHint={f.audit.messageHint}
           error={f.errors.message}
           minlength={10}
           maxlength={3000}
@@ -94,6 +136,28 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
             data-error-for="consent"
             data-message={f.errors.consent}
           ></p>
+        </div>
+
+        <div class="audit-only">
+          <div class="field">
+            <label class="consent">
+              <input type="checkbox" name="owner" aria-describedby="field-owner-error" />
+              <span>{f.audit.owner}</span>
+            </label>
+            <p
+              class="field__error"
+              aria-live="polite"
+              id="field-owner-error"
+              data-error-for="owner"
+              data-message={f.errors.owner}
+            />
+          </div>
+          <div class="field">
+            <label class="consent">
+              <input type="checkbox" name="marketing" />
+              <span>{f.audit.marketing}</span>
+            </label>
+          </div>
         </div>
 
         <div class="trap" aria-hidden="true">

@@ -1,11 +1,15 @@
 ---
 interface Props {
-  name: 'name' | 'email' | 'message';
+  name: 'name' | 'email' | 'message' | 'company' | 'siteUrl';
   label: string;
   error: string;
   hint?: string;
+  /** Replaces the hint while the audit box is ticked. */
+  auditHint?: string;
+  inputmode?: 'url';
+  required?: boolean;
   type?: 'text' | 'email' | 'textarea';
-  autocomplete?: 'name' | 'email' | 'off';
+  autocomplete?: 'name' | 'email' | 'organization' | 'url' | 'off';
   minlength: number;
   maxlength: number;
 }
@@ -14,6 +18,9 @@ const {
   label,
   error,
   hint,
+  auditHint,
+  inputmode,
+  required = true,
   type = 'text',
   autocomplete = 'off',
   minlength,
@@ -21,20 +28,21 @@ const {
 } = Astro.props;
 const id = `field-${name}`;
 const describedBy = [hint && `${id}-hint`, `${id}-error`].filter(Boolean).join(' ');
-const shared = { id, name, minlength, maxlength, required: true, 'aria-describedby': describedBy };
+const shared = { id, name, minlength, maxlength, required, 'aria-describedby': describedBy };
 ---
 
 <div class="field">
   <label for={id}>{label}</label>
   {hint && (
     <p class="field__hint" id={`${id}-hint`}>
-      {hint}
+      <span class:list={[auditHint && 'contact-only']}>{hint}</span>
+      {auditHint && <span class="audit-only">{auditHint}</span>}
     </p>
   )}
   {type === 'textarea' ? (
     <textarea {...shared} rows="6" />
   ) : (
-    <input {...shared} type={type} autocomplete={autocomplete} />
+    <input {...shared} type={type} autocomplete={autocomplete} inputmode={inputmode} />
   )}
   <p
     class="field__error"
