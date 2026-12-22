@@ -133,6 +133,8 @@ test('an audit request reports the assigned month', async ({ page }) => {
     body = route.request().postData() ?? '';
     return route.fulfill({ json: { ok: true, month: '2027-01' } });
   });
+  // A click made while the page is still scrolling smoothly to the form gets lost.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.getByRole('link', { name: 'Solicitar una auditoría' }).click();
   await page.getByRole('button', { name: 'Enviar consulta' }).click();
