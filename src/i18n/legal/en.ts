@@ -1,6 +1,13 @@
 import { SITE } from '../../config/site';
 import type { LegalDocument } from '../types';
 
+// The analytics paragraph only appears once the beacon is actually installed.
+const analytics =
+  String(SITE.webAnalyticsToken) === ''
+    ? []
+    : [
+        'To measure visits I use Cloudflare Web Analytics, which sets no cookies and does not follow you across sites. The basis is my legitimate interest in knowing how the site is used.',
+      ];
 const updated = 'Last updated: December 2026';
 
 export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
@@ -54,27 +61,34 @@ export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'What I process and why',
         paragraphs: [
-          'If you write to me through the form, I process your name, your email, your message, the page language and the date it was sent. I only use them to answer your enquiry.',
-          'To block automated submissions, Cloudflare Turnstile analyses technical data from your browser and your IP address.',
+          `If you write to me through the form, I process your name, your email, your message, the page language and the date it was sent. If you write straight to ${SITE.email}, I process whatever you include in your email. In both cases I only use it to answer your enquiry.`,
+          'Your name, email and message are needed to reply: without them I cannot deal with your enquiry.',
+          'To block automated submissions, Cloudflare Turnstile loads when you get close to the form and processes your IP address and technical data about your browser and connection. Cloudflare does this on my behalf to protect this site, and as a controller in its own right when it uses those signals to improve its bot detection. More at cloudflare.com/turnstile-privacy-policy.',
+          'The server keeps technical logs of requests to the form, including your IP address, to detect errors and abuse.',
         ],
       },
       {
         heading: 'Legal basis',
         paragraphs: [
-          'Your consent, given by ticking the box before sending. You can withdraw it at any time, without affecting what was processed before.',
+          'Enquiries sent through the form: your consent, given by ticking the box. You can withdraw it at any time, without affecting what was processed before.',
+          'Enquiries sent by email: steps you ask me to take before entering into a contract or, where no job is involved, my legitimate interest in replying to you.',
+          'Bot protection and technical logs: my legitimate interest in keeping the site secure and working.',
+          'If we end up working together: performance of the contract and compliance with legal obligations.',
         ],
       },
       {
         heading: 'How long I keep it',
         paragraphs: [
-          'I keep your data while I deal with your enquiry and afterwards only as long as needed to meet legal obligations.',
+          'I delete enquiries that do not lead to a job one year after the last message.',
+          'If we work together, I keep the data for as long as the relationship lasts and then for the periods the law requires.',
+          'Technical logs of the form are deleted after 7 days at most.',
         ],
       },
       {
         heading: 'Who else has access',
         paragraphs: [
-          'I do not sell or share your data. It is processed on my behalf by Cloudflare (hosting, form delivery, bot protection and analytics) and Google Workspace (my email provider).',
-          'These providers may process data outside the European Economic Area. In that case the safeguards required by the General Data Protection Regulation apply.',
+          'I do not sell or share your data. It is processed on my behalf by Cloudflare (hosting, form delivery and bot protection) and Google Workspace (my email provider).',
+          `Cloudflare, Inc. and Google LLC are based in the United States and rely on the EU-US Data Privacy Framework. Their data processing terms also provide for the European Commission's standard contractual clauses. You can ask me about these safeguards at ${SITE.email}.`,
         ],
       },
       {
@@ -86,9 +100,7 @@ export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
       },
       {
         heading: 'Cookies and analytics',
-        paragraphs: [
-          'To measure visits I use Cloudflare Web Analytics, which sets no cookies and does not follow you across sites. This website installs no advertising or tracking cookies.',
-        ],
+        paragraphs: ['This website installs no advertising or tracking cookies.', ...analytics],
       },
     ],
   },

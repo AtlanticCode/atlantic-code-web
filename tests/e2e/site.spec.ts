@@ -97,6 +97,17 @@ test('legal pages and the 404 are accessible', async ({ page }) => {
   }
 });
 
+test('the legal pages fit a 320 px screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const path of ['/politica-privacidad/', '/en/privacy-policy/']) {
+    await page.goto(path);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBe(0);
+  }
+});
+
 test('the language switch keeps the current page', async ({ page }) => {
   await page.goto('/politica-privacidad/');
   await page

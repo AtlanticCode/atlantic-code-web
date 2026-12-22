@@ -73,6 +73,7 @@ export const en: Dictionary = {
       message: 'Message',
       messageHint: 'Between 10 and 3000 characters.',
       consent: 'I have read and accept the',
+      privacySummary: `Data controller: ${SITE.owner}. I only use your data to answer your enquiry. You can exercise your rights at ${SITE.email}.`,
       consentLink: 'privacy policy',
       honeypot: 'Leave this field empty',
       submit: 'Send message',

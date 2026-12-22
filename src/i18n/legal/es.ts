@@ -1,6 +1,13 @@
 import { SITE } from '../../config/site';
 import type { LegalDocument } from '../types';
 
+// The analytics paragraph only appears once the beacon is actually installed.
+const analytics =
+  String(SITE.webAnalyticsToken) === ''
+    ? []
+    : [
+        'Para medir las visitas uso Cloudflare Web Analytics, que no usa cookies ni te sigue por otros sitios. La base es mi interés legítimo en saber cómo se usa la web.',
+      ];
 const updated = 'Última actualización: diciembre de 2026';
 
 export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
@@ -54,27 +61,34 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'Qué datos trato y para qué',
         paragraphs: [
-          'Si me escribes desde el formulario, trato tu nombre, tu correo, tu mensaje, el idioma de la página y la fecha de envío. Los uso solo para responder a tu consulta.',
-          'Para evitar envíos automáticos, Cloudflare Turnstile analiza datos técnicos de tu navegador y tu dirección IP.',
+          `Si me escribes desde el formulario, trato tu nombre, tu correo, tu mensaje, el idioma de la página y la fecha de envío. Si me escribes directamente a ${SITE.email}, trato los datos que incluyas en tu correo. En los dos casos los uso solo para responder a tu consulta.`,
+          'El nombre, el correo y el mensaje son necesarios para responderte: sin ellos no puedo atender tu consulta.',
+          'Para evitar envíos automáticos, al acercarte al formulario se carga Cloudflare Turnstile, que trata tu dirección IP y datos técnicos de tu navegador y de tu conexión. Cloudflare lo hace por encargo mío para proteger este sitio, y como responsable propio cuando usa esas señales para mejorar su detección de robots. Más información en cloudflare.com/turnstile-privacy-policy.',
+          'El servidor guarda registros técnicos de las peticiones al formulario, incluida tu dirección IP, para detectar errores y abusos.',
         ],
       },
       {
         heading: 'Base jurídica',
         paragraphs: [
-          'Tu consentimiento, que das al marcar la casilla antes de enviar. Puedes retirarlo cuando quieras, sin que afecte a lo ya tratado.',
+          'Consultas enviadas desde el formulario: tu consentimiento, que das al marcar la casilla. Puedes retirarlo cuando quieras, sin que afecte a lo ya tratado.',
+          'Consultas enviadas por correo: la aplicación de medidas previas a un contrato que me pides o, si no se trata de un encargo, mi interés legítimo en responderte.',
+          'Protección contra robots y registros técnicos: mi interés legítimo en mantener el sitio seguro y en funcionamiento.',
+          'Si llegamos a trabajar juntos: la ejecución del contrato y el cumplimiento de las obligaciones legales.',
         ],
       },
       {
         heading: 'Conservación',
         paragraphs: [
-          'Conservo tus datos mientras atiendo la consulta y, después, solo el tiempo necesario para cumplir obligaciones legales.',
+          'Las consultas que no acaban en un encargo las borro un año después del último mensaje.',
+          'Si trabajamos juntos, conservo los datos mientras dure la relación y, después, durante los plazos que exija la ley.',
+          'Los registros técnicos del formulario se borran en un máximo de 7 días.',
         ],
       },
       {
         heading: 'Quién más puede acceder',
         paragraphs: [
-          'No vendo ni cedo tus datos. Los tratan por encargo mío Cloudflare (alojamiento, envío del formulario, protección contra robots y analítica) y Google Workspace (mi proveedor de correo).',
-          'Estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. En ese caso se aplican las garantías que prevé el Reglamento General de Protección de Datos.',
+          'No vendo ni cedo tus datos. Los tratan por encargo mío Cloudflare (alojamiento, envío del formulario y protección contra robots) y Google Workspace (mi proveedor de correo).',
+          `Cloudflare, Inc. y Google LLC están en Estados Unidos y se acogen al Marco de Privacidad de Datos UE-EE. UU. Sus condiciones de tratamiento prevén además las cláusulas contractuales tipo de la Comisión Europea. Puedes pedirme más información sobre estas garantías en ${SITE.email}.`,
         ],
       },
       {
@@ -86,9 +100,7 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
       },
       {
         heading: 'Cookies y analítica',
-        paragraphs: [
-          'Para medir las visitas uso Cloudflare Web Analytics, que no usa cookies ni te sigue por otros sitios. Esta web no instala cookies publicitarias ni de seguimiento.',
-        ],
+        paragraphs: ['Esta web no instala cookies publicitarias ni de seguimiento.', ...analytics],
       },
     ],
   },

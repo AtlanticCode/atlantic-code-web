@@ -72,6 +72,7 @@ export const es = {
       message: 'Mensaje',
       messageHint: 'Entre 10 y 3000 caracteres.',
       consent: 'He leído y acepto la',
+      privacySummary: `Responsable: ${SITE.owner}. Uso tus datos solo para responder a tu consulta. Puedes ejercer tus derechos en ${SITE.email}.`,
       consentLink: 'política de privacidad',
       honeypot: 'No rellenes este campo',
       submit: 'Enviar mensaje',

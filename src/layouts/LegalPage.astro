@@ -41,6 +41,10 @@ const PLACEHOLDER = /(\[\[[A-Z_]+\]\])/;
 </BaseLayout>
 
 <style>
+  :global(.legal p) {
+    overflow-wrap: anywhere;
+  }
+
   :global(.legal h2) {
     margin: var(--space-4) 0 var(--space-2);
     font-size: var(--text-h3);
