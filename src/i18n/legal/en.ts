@@ -35,7 +35,7 @@ export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'Free website audits',
         paragraphs: [
-          'There are at most 5 free audits a month, first come, first served. Requests beyond that move to the following months, up to 6 months ahead.',
+          'There are at most 5 free audits a month, first come, first served. Requests beyond that move to the following months, within 6 months including the current one.',
           'Each website can request it once, and the request must come from its owner or someone authorised. Only public pages are reviewed, with no intrusive testing.',
           'You get a PDF report within 72 working hours of your turn starting. It does not commit you to buying anything.',
           'I may refuse requests that do not come from a business or whose website has unlawful content.',
@@ -71,7 +71,7 @@ export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
         heading: 'What I process and why',
         paragraphs: [
           `If you write to me through the form, I process your name, your email, your message, the page language and the date it was sent. If you write straight to ${SITE.email}, I process whatever you include in your email. In both cases I only use it to answer your enquiry.`,
-          'Your name, email and message are needed to reply: without them I cannot deal with your enquiry.',
+          'Your name, email and message are needed to reply: without them I cannot deal with your enquiry. An audit needs your name, email, company and website; the message is optional.',
           'To block automated submissions, Cloudflare Turnstile loads when you get close to the form and processes your IP address and technical data about your browser and connection. Cloudflare does this on my behalf to protect this site, and as a controller in its own right when it uses those signals to improve its bot detection. More at cloudflare.com/turnstile-privacy-policy.',
           'The server keeps technical logs of requests to the form, including your IP address, to detect errors and abuse.',
           'If you request a free audit, I also process your company name and website address. The request is stored in a database to order the monthly queue. If you ask for news, I use your email to send them.',
@@ -93,7 +93,7 @@ export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
           'I delete enquiries that do not lead to a job one year after the last message.',
           'If we work together, I keep the data for as long as the relationship lasts and then for the periods the law requires.',
           'Technical logs of the form are deleted after 7 days at most.',
-          'I delete audit data one year after delivering the report. If you agreed to receive news, I keep your name and email until you withdraw your consent.',
+          'I delete audit data one year after delivering the report. If you agreed to receive news, I keep your name, email and audited website until you withdraw your consent.',
         ],
       },
       {

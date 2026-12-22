@@ -90,7 +90,7 @@ export const es = {
         owner: 'La web es mía o tengo autorización para pedir su auditoría.',
         marketing: 'Quiero recibir novedades de Atlantic Code por correo (opcional).',
         messageHint: 'Opcional en la auditoría: cuéntame qué te preocupa.',
-        slots: 'Quedan {free} de {total} auditorías este mes.',
+        slots: 'Auditorías libres este mes: {free} de {total}.',
         slotsFull: 'Este mes está completo: tu solicitud entra en la cola.',
         success:
           'Solicitud recibida. Tu auditoría es para {month}: recibirás el informe en un máximo de 72 horas laborables desde que empiece tu turno.',

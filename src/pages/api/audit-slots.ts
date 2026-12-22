@@ -13,7 +13,10 @@ export const GET: APIRoute = async () => {
   try {
     const { perMonth } = SITE.audits;
     const free = await freeSlots(createAuditRepository(env.DB), perMonth, new Date());
-    return Response.json({ free, total: perMonth }, { headers });
+    return Response.json(
+      { free, total: perMonth },
+      { headers: { ...headers, 'Cache-Control': 'public, max-age=60' } },
+    );
   } catch {
     console.error('audit-slots: database unavailable');
     return new Response(null, { status: 503, headers });

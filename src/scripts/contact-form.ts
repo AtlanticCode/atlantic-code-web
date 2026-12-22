@@ -17,7 +17,7 @@ const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?ren
 type Field = HTMLInputElement | HTMLTextAreaElement;
 
 const FIELD_NAMES = ['name', 'email', 'message', 'consent'];
-const AUDIT_FIELD_NAMES = ['company', 'siteUrl', 'name', 'email', 'message', 'owner', 'consent'];
+const AUDIT_FIELD_NAMES = ['company', 'siteUrl', 'name', 'email', 'message', 'consent', 'owner'];
 
 function auditBox(form: HTMLFormElement): HTMLInputElement | null {
   return form.querySelector<HTMLInputElement>('[name="audit"]');
@@ -25,6 +25,18 @@ function auditBox(form: HTMLFormElement): HTMLInputElement | null {
 
 function isAudit(form: HTMLFormElement): boolean {
   return auditBox(form)?.checked ?? false;
+}
+
+/** Keeps what screen readers announce as required in step with the audit box. */
+function syncAuditFields(form: HTMLFormElement): void {
+  const audit = isAudit(form);
+  for (const name of ['company', 'siteUrl', 'owner', 'message']) {
+    const field = form.elements.namedItem(name) as Field | null;
+    if (field) field.required = name === 'message' ? !audit : audit;
+  }
+  for (const field of form.querySelectorAll('[aria-invalid]'))
+    field.removeAttribute('aria-invalid');
+  for (const error of form.querySelectorAll('[data-error-for]')) error.textContent = '';
 }
 
 function fieldsOf(form: HTMLFormElement): Field[] {
@@ -106,14 +118,15 @@ function successText(form: HTMLFormElement, { month }: Reply): string {
 function handleReply(form: HTMLFormElement, reply: Reply, status: HTMLElement): void {
   if (reply.ok) {
     form.reset();
+    syncAuditFields(form);
+    void showSlots(form);
     status.textContent = successText(form, reply);
     status.focus();
     return;
   }
   if (reply.code === 'invalid') {
     status.textContent = '';
-    markInvalid(form, (field) => reply.fields?.includes(field.name) ?? false);
-    return;
+    if (markInvalid(form, (field) => reply.fields?.includes(field.name) ?? false)) return;
   }
   const keys: Record<string, string> = {
     turnstile: 'turnstileError',
@@ -206,9 +219,15 @@ const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 if (form) {
   form.noValidate = true;
   loadTurnstileWhenNeeded(form);
+  syncAuditFields(form);
+  auditBox(form)?.addEventListener('change', () => {
+    syncAuditFields(form);
+  });
   document.querySelector('[data-audit-link]')?.addEventListener('click', () => {
     const box = auditBox(form);
-    if (box) box.checked = true;
+    if (!box) return;
+    box.checked = true;
+    syncAuditFields(form);
   });
   form.addEventListener('submit', (event) => {
     event.preventDefault();

@@ -118,9 +118,11 @@ Para pausar la campaña, pon `SITE.audits.enabled` en `false`.
 Limpieza mensual (la política promete borrar al año). Ejecútala en la consola de D1:
 
 ```sql
-DELETE FROM audit_requests WHERE marketing = 0 AND month < strftime('%Y-%m', 'now', '-13 months');
-UPDATE audit_requests SET company = '' WHERE marketing = 1 AND month < strftime('%Y-%m', 'now', '-13 months');
+DELETE FROM audit_requests WHERE marketing = 0 AND month < strftime('%Y-%m', 'now', '-12 months');
+UPDATE audit_requests SET company = '' WHERE marketing = 1 AND month < strftime('%Y-%m', 'now', '-12 months');
 ```
+
+Si alguien llena la cola con webs ajenas o inventadas, o usa subdominios para repetir, borra esas filas: `DELETE FROM audit_requests WHERE email = '...'`. Antes de enviar novedades por primera vez, confirma que el correo es de quien lo pidió.
 
 Para retirar un consentimiento: `UPDATE audit_requests SET marketing = 0 WHERE email = '...'`
 

@@ -35,7 +35,7 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'Auditorías web gratuitas',
         paragraphs: [
-          'Hay un máximo de 5 auditorías gratuitas al mes, por orden de llegada. Las solicitudes que superen el cupo pasan a los meses siguientes, hasta un máximo de 6 meses.',
+          'Hay un máximo de 5 auditorías gratuitas al mes, por orden de llegada. Las solicitudes que superen el cupo pasan a los meses siguientes, en un plazo de 6 meses contando el actual.',
           'Cada web puede pedirla una sola vez, y debe solicitarla su titular o alguien autorizado. Solo se revisan páginas públicas, sin pruebas intrusivas.',
           'El informe se entrega en PDF en un máximo de 72 horas laborables desde que empieza tu turno. No te obliga a contratar nada.',
           'Puedo rechazar solicitudes que no sean de un negocio o cuya web tenga contenido ilícito.',
@@ -71,7 +71,7 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
         heading: 'Qué datos trato y para qué',
         paragraphs: [
           `Si me escribes desde el formulario, trato tu nombre, tu correo, tu mensaje, el idioma de la página y la fecha de envío. Si me escribes directamente a ${SITE.email}, trato los datos que incluyas en tu correo. En los dos casos los uso solo para responder a tu consulta.`,
-          'El nombre, el correo y el mensaje son necesarios para responderte: sin ellos no puedo atender tu consulta.',
+          'El nombre, el correo y el mensaje son necesarios para responderte: sin ellos no puedo atender tu consulta. En una auditoría son necesarios el nombre, el correo, la empresa y la web; el mensaje es opcional.',
           'Para evitar envíos automáticos, al acercarte al formulario se carga Cloudflare Turnstile, que trata tu dirección IP y datos técnicos de tu navegador y de tu conexión. Cloudflare lo hace por encargo mío para proteger este sitio, y como responsable propio cuando usa esas señales para mejorar su detección de robots. Más información en cloudflare.com/turnstile-privacy-policy.',
           'El servidor guarda registros técnicos de las peticiones al formulario, incluida tu dirección IP, para detectar errores y abusos.',
           'Si pides una auditoría gratuita, trato además el nombre de tu empresa y la dirección de tu web. La solicitud se guarda en una base de datos para ordenar la cola por meses. Si marcas que quieres novedades, uso tu correo para enviártelas.',
@@ -93,7 +93,7 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
           'Las consultas que no acaban en un encargo las borro un año después del último mensaje.',
           'Si trabajamos juntos, conservo los datos mientras dure la relación y, después, durante los plazos que exija la ley.',
           'Los registros técnicos del formulario se borran en un máximo de 7 días.',
-          'Los datos de una auditoría los borro un año después de entregar el informe. Si aceptaste recibir novedades, conservo tu nombre y correo hasta que retires el consentimiento.',
+          'Los datos de una auditoría los borro un año después de entregar el informe. Si aceptaste recibir novedades, conservo tu nombre, tu correo y la web auditada hasta que retires el consentimiento.',
         ],
       },
       {

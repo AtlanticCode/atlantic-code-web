@@ -98,7 +98,13 @@ test('legal pages and the 404 are accessible', async ({ page }) => {
 });
 
 for (const [path, cta, toggle, site, slots] of [
-  ['/', 'Pedir mi auditoría', 'auditorías web gratuitas', 'Dirección de tu web', 'Quedan 3 de 5'],
+  [
+    '/',
+    'Pedir mi auditoría',
+    'auditorías web gratuitas',
+    'Dirección de tu web',
+    'este mes: 3 de 5',
+  ],
   ['/en/', 'Request my audit', 'free website audits', 'Your website address', '3 of 5 audits'],
 ] as const) {
   test(`${path} offers the audit and shows the free slots`, async ({ page }) => {

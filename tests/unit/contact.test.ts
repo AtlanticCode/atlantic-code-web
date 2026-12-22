@@ -225,7 +225,7 @@ describe('audit requests', () => {
       expect.objectContaining({
         audit: {
           company: 'Tienda Ana',
-          siteUrl: 'https://www.tienda.es/inicio',
+          siteUrl: 'https://tienda.es',
           month: '2026-12',
           marketing: false,
         },

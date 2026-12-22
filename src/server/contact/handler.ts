@@ -164,12 +164,15 @@ async function requestAudit(
     if (reservation.status !== 'reserved') return failure(409, reservation.status, locale);
 
     const { month } = reservation;
-    const audit = { company, siteUrl: siteUrl.href, month, marketing };
+    const audit = { company, siteUrl: `https://${siteUrl.host}`, month, marketing };
     if (await deliver(mailer, { ...contact, audit })) {
       return { ok: true, status: 200, locale, month };
     }
     // Without the notice nobody would know about the request, so the slot is released.
-    await audits.remove(siteUrl.host);
+    // A failure here leaves the website taken: it has to be deleted by hand.
+    await audits.remove(siteUrl.host).catch((error: unknown) => {
+      logFailure('audit slot release', error);
+    });
   } catch (error) {
     logFailure('audit request', error);
   }
