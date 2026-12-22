@@ -33,6 +33,15 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
         ],
       },
       {
+        heading: 'Auditorías web gratuitas',
+        paragraphs: [
+          'Hay un máximo de 5 auditorías gratuitas al mes, por orden de llegada. Las solicitudes que superen el cupo pasan a los meses siguientes, hasta un máximo de 6 meses.',
+          'Cada web puede pedirla una sola vez, y debe solicitarla su titular o alguien autorizado. Solo se revisan páginas públicas, sin pruebas intrusivas.',
+          'El informe se entrega en PDF en un máximo de 72 horas laborables desde que empieza tu turno. No te obliga a contratar nada.',
+          'Puedo rechazar solicitudes que no sean de un negocio o cuya web tenga contenido ilícito.',
+        ],
+      },
+      {
         heading: 'Propiedad intelectual',
         paragraphs: [
           'Los textos, el diseño, el logotipo, las ilustraciones y el código de este sitio pertenecen a su titular o se usan con permiso. No puedes reproducirlos sin autorización.',
@@ -65,6 +74,7 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
           'El nombre, el correo y el mensaje son necesarios para responderte: sin ellos no puedo atender tu consulta.',
           'Para evitar envíos automáticos, al acercarte al formulario se carga Cloudflare Turnstile, que trata tu dirección IP y datos técnicos de tu navegador y de tu conexión. Cloudflare lo hace por encargo mío para proteger este sitio, y como responsable propio cuando usa esas señales para mejorar su detección de robots. Más información en cloudflare.com/turnstile-privacy-policy.',
           'El servidor guarda registros técnicos de las peticiones al formulario, incluida tu dirección IP, para detectar errores y abusos.',
+          'Si pides una auditoría gratuita, trato además el nombre de tu empresa y la dirección de tu web. La solicitud se guarda en una base de datos para ordenar la cola por meses. Si marcas que quieres novedades, uso tu correo para enviártelas.',
         ],
       },
       {
@@ -74,6 +84,7 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
           'Consultas enviadas por correo: la aplicación de medidas previas a un contrato que me pides o, si no se trata de un encargo, mi interés legítimo en responderte.',
           'Protección contra robots y registros técnicos: mi interés legítimo en mantener el sitio seguro y en funcionamiento.',
           'Si llegamos a trabajar juntos: la ejecución del contrato y el cumplimiento de las obligaciones legales.',
+          'Auditorías gratuitas: la aplicación de medidas que me pides antes de un posible contrato. Envío de novedades: tu consentimiento, que puedes retirar en cualquier momento escribiéndome.',
         ],
       },
       {
@@ -82,12 +93,13 @@ export const legalEs: { notice: LegalDocument; privacy: LegalDocument } = {
           'Las consultas que no acaban en un encargo las borro un año después del último mensaje.',
           'Si trabajamos juntos, conservo los datos mientras dure la relación y, después, durante los plazos que exija la ley.',
           'Los registros técnicos del formulario se borran en un máximo de 7 días.',
+          'Los datos de una auditoría los borro un año después de entregar el informe. Si aceptaste recibir novedades, conservo tu nombre y correo hasta que retires el consentimiento.',
         ],
       },
       {
         heading: 'Quién más puede acceder',
         paragraphs: [
-          'No vendo ni cedo tus datos. Los tratan por encargo mío Cloudflare (alojamiento, envío del formulario y protección contra robots) y Google Workspace (mi proveedor de correo).',
+          'No vendo ni cedo tus datos. Los tratan por encargo mío Cloudflare (alojamiento, base de datos, envío del formulario y protección contra robots) y Google Workspace (mi proveedor de correo).',
           `Cloudflare, Inc. y Google LLC están en Estados Unidos y se acogen al Marco de Privacidad de Datos UE-EE. UU. Sus condiciones de tratamiento prevén además las cláusulas contractuales tipo de la Comisión Europea. Puedes pedirme más información sobre estas garantías en ${SITE.email}.`,
         ],
       },

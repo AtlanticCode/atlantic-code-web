@@ -91,6 +91,9 @@ Componentes sin textos propios. JavaScript en cliente solo para el formulario (m
 - El tiempo mínimo solo se comprueba si el script rellenó la marca de tiempo.
 - Etiquetas visibles, errores con `aria-live`, foco gestionado, estados de envío.
 
+### Auditorías web gratuitas
+Requisitos en [docs/specs/AC-1-auditorias.md](docs/specs/AC-1-auditorias.md). Usan el mismo endpoint, guardan la cola en D1 y añaden `GET /api/audit-slots`.
+
 ## 7. Seguridad
 - `public/_headers`: CSP `default-src 'self'`; scripts de `self`, `challenges.cloudflare.com`, `static.cloudflareinsights.com`; `frame-src challenges.cloudflare.com`; `connect-src 'self' cloudflareinsights.com`; `img-src 'self' data:`; `object-src 'none'`; `base-uri 'self'`; `form-action 'self'`; `frame-ancestors 'none'`. Sin `unsafe-inline` ni `unsafe-eval`.
 - HSTS `max-age=63072000; includeSubDomains` (sin preload), `nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` restrictiva, COOP `same-origin`. Caché inmutable para archivos con hash; `no-store` en `/api/*` (en código: `_headers` no afecta al Worker).

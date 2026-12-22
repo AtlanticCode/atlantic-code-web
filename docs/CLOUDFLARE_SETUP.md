@@ -104,6 +104,26 @@ Las primeras 3 respuestas deben ser `400` o `403` (las rechaza el endpoint) y la
 3. Envía un correo normal a tu buzón de Google Workspace: debe seguir llegando.
 4. En la consola del navegador no debe haber errores de Content-Security-Policy.
 
+## 10. Auditorías gratuitas (antes de fusionar en `main`)
+
+La compilación en Cloudflare falla a propósito mientras falte el ID de la base.
+
+1. Crea la base **con jurisdicción UE** (no se puede cambiar después): `npx cf d1 create --name atlantic-code-audits --jurisdiction eu`
+2. Copia el ID en `SITE.audits.databaseId` (`src/config/site.ts`) y haz commit.
+3. Crea la tabla: `npx cf d1 migrations apply <ID>`
+4. Tras desplegar, comprueba que `https://atlanticcode.dev/api/audit-slots` devuelve `{"free":5,"total":5}` y haz una solicitud de prueba. Bórrala: `DELETE FROM audit_requests WHERE host = '...'`
+
+Para pausar la campaña, pon `SITE.audits.enabled` en `false`.
+
+Limpieza mensual (la política promete borrar al año). Ejecútala en la consola de D1:
+
+```sql
+DELETE FROM audit_requests WHERE marketing = 0 AND month < strftime('%Y-%m', 'now', '-13 months');
+UPDATE audit_requests SET company = '' WHERE marketing = 1 AND month < strftime('%Y-%m', 'now', '-13 months');
+```
+
+Para retirar un consentimiento: `UPDATE audit_requests SET marketing = 0 WHERE email = '...'`
+
 ## Plan B
 
 Si el paso 2 o 3 exigiera tocar el MX o un plan de pago, no sigas: se puede cambiar a Resend (plan gratuito) sustituyendo solo el `Mailer` de `src/server/contact/mailer.ts`.
