@@ -9,6 +9,7 @@ Landing de una página para Atlantic Code (desarrollador freelance en Canarias):
 | Tema | Decisión |
 |---|---|
 | Framework | Astro estable, TypeScript `strictest`, salida estática; único endpoint de servidor `/api/contact` |
+| Estilos | Tailwind CSS 4 con `@tailwindcss/vite`; componentes propios, sin librerías de interfaz. Navegadores: Chrome 111, Safari 16.4, Firefox 128 |
 | Hosting | Cloudflare Workers con static assets; `@astrojs/cloudflare` y CLI `cf` (`cloudflare.config.ts`) |
 | Adaptador | Sin sesiones (sin KV) y sin binding de Images |
 | Correo | Cloudflare Email Service (binding `send_email` con destino fijo), tras la interfaz `Mailer` |
@@ -33,22 +34,24 @@ Idea: el archipiélago nace de volcanes y vive del océano. Lema: "Software hech
 | `--lava-text` | `#A8340A` | `#FF9A68` | Texto de acento |
 | `--on-lava` | `#14181F` | igual | Texto sobre lava |
 
+Tonos derivados (superficie elevada, abismo, azul claro, laguna, roca, resplandor) y degradados en [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
+
 Fijos en ambos temas: azul atlántico `#0B2A4A` (portada) y arena `#F6F1E8` sobre él. Proporción orientativa: 40 % arena, 30 % azul, 15 % océano, 10 % espuma, 5 % lava. Modo claro/oscuro por `prefers-color-scheme`, sin botón. Texto con contraste WCAG 2.2 AA (4,5:1) en ambos.
 
 ### Tipografía (autoalojada con `@fontsource`)
-Sora 300/600/700 (titulares, logotipo), Source Sans 3 400/600/700 (texto), JetBrains Mono 400/600 (etiquetas, lema). H1 48/52, H2 32/38, H3 22/28, cuerpo 17/26, pequeño 14/20, etiqueta 13 en mayúsculas espaciadas. `text-wrap: balance` en titulares; líneas de unos 65 caracteres.
+Sora 300/600/700 (titulares, logotipo), Source Sans 3 400/600/700 (texto), JetBrains Mono 400/600 (etiquetas, lema). Portada de 40 a 64 px, H1 48/52, H2 32/38, H3 22/28, cuerpo 17/26, pequeño 14/20, etiqueta 13 en mayúsculas espaciadas. `text-wrap: balance` en titulares; líneas de unos 65 caracteres.
 
 ### Logotipo
 Volcán en forma de A, ola en zigzag y brasa hexagonal (SVG propio, `viewBox 0 0 96 96`). Sobre fondo oscuro el volcán va en arena. Completo: símbolo + "Atlantic" (Sora 700) + " Code" (Sora 300) + lema en mono. Respeto: el ancho del hexágono. Mínimo: 24 px símbolo, 120 px logotipo. No estirar, girar ni recolorear.
 
 ### Dirección visual
-Editorial y sobria. Portada sobre azul atlántico con zigzag muy sutil en espuma y color sólido de reserva; no ocupa el 100 % del alto. Resto sobre arena. Sin degradados morados, emojis decorativos ni tarjetas idénticas repetidas. Animación mínima, desactivada con `prefers-reduced-motion`.
+«Amanecer sobre el volcán». La portada es la protagonista: degradado oceánico y escena SVG animada que se detiene en menos de 5 s; no ocupa el 100 % del alto. El resto va sobre superficies tranquilas, con movimiento solo como respuesta a la persona o al desplazarse. El zigzag de la ola se reserva para la orilla y la línea de los pasos. Sin degradados morados, texto con degradado, emojis decorativos ni tarjetas idénticas repetidas. Todo aparece ya terminado con `prefers-reduced-motion`.
 
 ## 4. Contenido
 Los textos viven solo en `src/i18n`. El inglés es una traducción natural, no literal.
 
 - **Cabecera:** logo, anclas (Servicios, Cómo trabajo, Tecnologías, Contacto), selector ES/EN. Por debajo de 52rem las anclas van tras un botón "Menú" (`details`, sin JavaScript).
-- **Portada:** etiqueta `SOFTWARE HECHO EN CANARIAS`; titular "Apps y webs a medida para pymes y autónomos"; subtítulo "También sistemas a medida. Hablamos claro, acordamos precio y plazo antes de empezar, y ves los avances cada semana."; botón "Hablemos de tu proyecto" → formulario.
+- **Portada:** etiqueta `SOFTWARE HECHO EN CANARIAS`; titular "Apps y webs a medida para pymes y autónomos"; subtítulo "Hablas directamente conmigo, acordamos precio y plazo antes de empezar y ves los avances cada semana."; botón "Hablemos de tu proyecto" → formulario.
 - **Servicios:**
   - Apps móviles: "Tu app para Android y iPhone, hecha con Flutter: un solo proyecto para los dos."
   - Webs a medida: "Rápidas, seguras y fáciles de actualizar, sin depender de plantillas."
@@ -73,7 +76,8 @@ src/i18n/                 es.ts, en.ts, index.ts, types.ts
 src/pages/                index, en/index, aviso-legal, politica-privacidad,
                           en/legal-notice, en/privacy-policy, 404, api/contact.ts
 src/server/contact/       schema, turnstile, mailer, handler (sin depender de Astro)
-src/config/site.ts        src/styles/{tokens,global}.css
+src/config/site.ts        src/styles/{tokens,theme,global}.css
+src/design-system/        página de muestra, fuera de producción
 public/                   _headers, robots.txt, favicon.svg, og-image.png
 tests/{unit,e2e}/         docs/
 ```
@@ -111,7 +115,7 @@ Lighthouse móvil ≥95 en las cuatro. WCAG 2.2 AA: saltar al contenido, jerarqu
 Cuatro páginas con los datos del titular que ha facilitado (nombre, NIF, domicilio y correo); no inventar datos. `noindex` (sin valor de búsqueda). Aviso legal: titular, contacto, condiciones, propiedad intelectual, legislación española. Privacidad: responsable, finalidad, base jurídica (consentimiento), conservación (consultas sin encargo: un año desde el último mensaje), encargados (Cloudflare, proveedor de correo), derechos, AEPD, analítica sin cookies. Sin banner mientras no haya cookies no técnicas. Debe revisarlas una persona cualificada.
 
 ## 11. Imágenes
-Solo con la skill `agy-images`, WebP en `src/assets/images/`, originales en `image-sources/` (ignorada). `hero`, `service-apps`, `service-web`, `service-backend`, `og-background`. Ilustración geométrica plana, sin texto ni personas; `alt` ES/EN; ≤150 KB (portada ≤250 KB); registradas en `docs/IMAGES.md`. Logo e iconos son SVG propios.
+Ilustraciones de la interfaz (portada): SVG propio con los tokens. Mapas de bits: solo con la skill `agy-images`, WebP en `src/assets/images/`, originales en `image-sources/` (ignorada). `service-apps`, `service-web`, `service-backend`, `og-background`. Ilustración geométrica plana, sin texto ni personas; `alt` ES/EN; ≤150 KB; registradas en `docs/IMAGES.md`. Logo e iconos son SVG propios.
 
 ## 12. Aceptación
 - [ ] `build`, `lint`, `check` y tests en verde en local y CI.
