@@ -15,6 +15,7 @@ export const en: Dictionary = {
   },
   nav: {
     label: 'Main',
+    menu: 'Menu',
     services: 'Services',
     process: 'How I work',
     stack: 'Technologies',
@@ -23,9 +24,9 @@ export const en: Dictionary = {
   languageSwitch: { label: 'Language', names: { es: 'Español', en: 'English' } },
   hero: {
     eyebrow: 'Software made in the Canaries',
-    title: 'Custom software. Direct contact.',
+    title: 'Custom apps and websites for small businesses and freelancers',
     subtitle:
-      'I build apps, websites and systems for small businesses and freelancers in the Canary Islands. We agree on the price and timeline upfront, and you see progress every week.',
+      'I build back-end systems too. We agree on the price and timeline upfront, and you see progress every week.',
     cta: 'Let’s talk about your project',
     imageAlt: 'Geometric volcano rising from the ocean, with an orange ember above the summit',
   },

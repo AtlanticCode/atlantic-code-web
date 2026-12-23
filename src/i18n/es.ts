@@ -14,6 +14,7 @@ export const es = {
   },
   nav: {
     label: 'Principal',
+    menu: 'Menú',
     services: 'Servicios',
     process: 'Cómo trabajo',
     stack: 'Tecnologías',
@@ -22,9 +23,9 @@ export const es = {
   languageSwitch: { label: 'Idioma', names: { es: 'Español', en: 'English' } },
   hero: {
     eyebrow: 'Software hecho en Canarias',
-    title: 'Tecnología a medida. Trato directo.',
+    title: 'Apps y webs a medida para pymes y autónomos',
     subtitle:
-      'Desarrollo apps, webs y sistemas para pymes y autónomos de Canarias. Hablamos claro, acordamos precio y plazo antes de empezar, y ves los avances cada semana.',
+      'También sistemas a medida. Hablamos claro, acordamos precio y plazo antes de empezar, y ves los avances cada semana.',
     cta: 'Hablemos de tu proyecto',
     imageAlt: 'Volcán geométrico que sale del océano, con una brasa naranja sobre la cima',
   },

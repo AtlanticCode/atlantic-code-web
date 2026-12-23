@@ -16,8 +16,8 @@ function collectCspErrors(page: Page): string[] {
 }
 
 for (const [path, lang, title] of [
-  ['/', 'es', 'Tecnología a medida. Trato directo.'],
-  ['/en/', 'en', 'Custom software. Direct contact.'],
+  ['/', 'es', 'Apps y webs a medida para pymes y autónomos'],
+  ['/en/', 'en', 'Custom apps and websites for small businesses and freelancers'],
 ] as const) {
   test(`${path} loads in ${lang} without CSP errors or overflow`, async ({ page }) => {
     const cspErrors = collectCspErrors(page);
@@ -42,30 +42,39 @@ for (const [path, lang, title] of [
   }
 }
 
-for (const [width, menuRows] of [
-  [320, 2],
-  [390, 1],
-  [768, 1],
-  [1024, 1],
-  [1440, 1],
+for (const [width, collapsed] of [
+  [320, true],
+  [390, true],
+  [768, true],
+  [1024, false],
+  [1440, false],
 ] as const) {
   test(`the landing fits a ${String(width)} px screen`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     for (const path of ['/', '/en/']) {
       await page.goto(path);
+      const logo = await page.locator('header a').first().boundingBox();
+      const language = await page.getByRole('link', { name: 'EN, English' }).boundingBox();
+      expect(language?.y).toBeLessThan((logo?.y ?? 0) + (logo?.height ?? 0));
+      const menu = page.locator('header summary');
+      await expect(menu).toBeVisible({ visible: collapsed });
+      if (collapsed) {
+        // Same row as the logo, and it does not move when it opens.
+        const closed = await menu.boundingBox();
+        expect(closed?.y).toBeLessThan((logo?.y ?? 0) + (logo?.height ?? 0));
+        await menu.click();
+        expect(await menu.boundingBox()).toEqual(closed);
+      }
+      const nav = page.getByRole('navigation', { name: /^(Principal|Main)$/ });
+      await expect(nav.getByRole('link')).toHaveCount(4);
+      const tops = await nav
+        .getByRole('link')
+        .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().top));
+      expect(new Set(tops).size).toBe(collapsed ? 4 : 1);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
       expect(overflow).toBe(0);
-      const logo = await page.locator('header a').first().boundingBox();
-      const language = await page.getByRole('link', { name: 'EN, English' }).boundingBox();
-      expect(language?.y).toBeLessThan((logo?.y ?? 0) + (logo?.height ?? 0));
-      const tops = await page
-        .locator('header nav')
-        .last()
-        .getByRole('link')
-        .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().top));
-      expect(new Set(tops).size).toBe(menuRows);
     }
   });
 }

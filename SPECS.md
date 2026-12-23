@@ -47,8 +47,8 @@ Editorial y sobria. Portada sobre azul atlántico con zigzag muy sutil en espuma
 ## 4. Contenido
 Los textos viven solo en `src/i18n`. El inglés es una traducción natural, no literal.
 
-- **Cabecera:** logo, anclas (Servicios, Cómo trabajo, Tecnologías, Contacto), selector ES/EN.
-- **Portada:** etiqueta `SOFTWARE HECHO EN CANARIAS`; titular "Tu negocio, bien conectado."; subtítulo "Apps y webs a medida para pymes y autónomos de Canarias, con trato directo y lenguaje claro."; botón "Cuéntame tu proyecto" → formulario.
+- **Cabecera:** logo, anclas (Servicios, Cómo trabajo, Tecnologías, Contacto), selector ES/EN. Por debajo de 52rem las anclas van tras un botón "Menú" (`details`, sin JavaScript).
+- **Portada:** etiqueta `SOFTWARE HECHO EN CANARIAS`; titular "Apps y webs a medida para pymes y autónomos"; subtítulo "También sistemas a medida. Hablamos claro, acordamos precio y plazo antes de empezar, y ves los avances cada semana."; botón "Hablemos de tu proyecto" → formulario.
 - **Servicios:**
   - Apps móviles: "Tu app para Android y iPhone, hecha con Flutter: un solo proyecto para los dos."
   - Webs a medida: "Rápidas, seguras y fáciles de actualizar, sin depender de plantillas."

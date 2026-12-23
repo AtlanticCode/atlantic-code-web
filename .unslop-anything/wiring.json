@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "targets": ["src/components/sections/Process.astro"],
+  "items": [
+    {
+      "kind": "file",
+      "value": "src/components/sections/Process.astro",
+      "file": "src/components/sections/Process.astro",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "process-title",
+      "line": 14,
+      "file": "src/components/sections/Process.astro"
+    }
+  ]
+}

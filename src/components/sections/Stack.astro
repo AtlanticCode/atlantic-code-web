@@ -70,4 +70,11 @@ const ICONS: Record<(typeof TECHNOLOGIES)[number], typeof Flutter> = {
     height: 0.875em;
     color: var(--ocean);
   }
+
+  @media (width >= 56rem) {
+    ul {
+      display: grid;
+      grid-template-columns: repeat(4, max-content);
+    }
+  }
 </style>
