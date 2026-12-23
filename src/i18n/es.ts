@@ -25,7 +25,7 @@ export const es = {
     eyebrow: 'Software hecho en Canarias',
     title: 'Apps y webs a medida para pymes y autónomos',
     subtitle:
-      'También sistemas a medida. Hablamos claro, acordamos precio y plazo antes de empezar, y ves los avances cada semana.',
+      'Hablas directamente conmigo, acordamos precio y plazo antes de empezar y ves los avances cada semana.',
     cta: 'Hablemos de tu proyecto',
     imageAlt: 'Volcán geométrico que sale del océano, con una brasa naranja sobre la cima',
   },

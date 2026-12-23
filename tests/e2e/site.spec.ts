@@ -89,13 +89,40 @@ test('every illustration loads and has a description', async ({ page }) => {
     const images = await page.evaluate(() =>
       [...document.images].map((img) => ({ loaded: img.naturalWidth > 0, alt: img.alt })),
     );
-    expect(images).toHaveLength(4);
+    expect(images).toHaveLength(3);
     for (const { loaded, alt } of images) {
       expect(loaded).toBe(true);
       expect(alt.length).toBeGreaterThan(10);
     }
   }
 });
+
+test('the hero scene has a description and settles in under five seconds', async ({ page }) => {
+  const endTimes = () =>
+    page.evaluate(() =>
+      document
+        .getAnimations()
+        .map((animation) => Number(animation.effect?.getComputedTiming().endTime)),
+    );
+  await page.goto('/');
+  await expect(page.getByRole('img', { name: /Volcán geométrico/ })).toBeVisible();
+  const animated = await endTimes();
+  expect(animated.length).toBeGreaterThan(0);
+  // Longer automatic motion would need a pause button (WCAG 2.2.2).
+  expect(Math.max(...animated)).toBeLessThan(5000);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.reload();
+  expect(await endTimes()).toEqual([]);
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`the design system page is accessible (${colorScheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.goto('/design-system');
+    expect(await seriousViolations(page)).toEqual([]);
+  });
+}
 
 test('legal pages and the 404 are accessible', async ({ page }) => {
   for (const path of ['/aviso-legal/', '/en/privacy-policy/', '/does-not-exist']) {
