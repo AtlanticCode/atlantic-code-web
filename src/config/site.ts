@@ -1,6 +1,8 @@
 export const SITE = {
   name: 'Atlantic Code',
   owner: 'Atlantic Code',
+  /** Only for the legal notice and the privacy policy, never for the landing. */
+  legalName: 'Mario Alberto Monzón Delgado',
   url: 'https://atlanticcode.dev',
   email: 'info@atlanticcode.dev',
   senderEmail: 'web@atlanticcode.dev',
@@ -10,7 +12,7 @@ export const SITE = {
   /** Browser chrome colour; the meta tag cannot read the --deep CSS token. */
   themeColor: '#0b2a4a',
   /** Public token from Cloudflare Web Analytics. The beacon is omitted while empty. */
-  webAnalyticsToken: '',
+  webAnalyticsToken: 'ef57cb19cb554d70be54c9e24aca7dcd',
   /** Free website audits. `databaseId` is the D1 database created by hand (docs/CLOUDFLARE_SETUP.md). */
   audits: {
     enabled: true as boolean,

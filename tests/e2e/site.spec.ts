@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { SITE } from '../../src/config/site';
 
 async function seriousViolations(page: Page) {
   const { violations } = await new AxeBuilder({ page }).exclude('.cf-turnstile').analyze();
@@ -163,6 +164,20 @@ test('an audit request reports the assigned month', async ({ page }) => {
 
   await expect(page.getByRole('status')).toContainText('enero de 2027');
   expect(body).toContain('audit=on');
+});
+
+test('the full name of the owner appears only on the legal pages', async ({ request }) => {
+  for (const path of [
+    '/aviso-legal/',
+    '/politica-privacidad/',
+    '/en/legal-notice/',
+    '/en/privacy-policy/',
+  ]) {
+    expect(await (await request.get(path)).text()).toContain(SITE.legalName);
+  }
+  for (const path of ['/', '/en/']) {
+    expect(await (await request.get(path)).text()).not.toContain(SITE.legalName);
+  }
 });
 
 test('the legal pages fit a 320 px screen', async ({ page }) => {

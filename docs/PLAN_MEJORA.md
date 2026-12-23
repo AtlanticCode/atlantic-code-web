@@ -1,6 +1,6 @@
 # Plan de mejora (2026-12-23)
 
-Revisión de código, UX, UI, diseño, accesibilidad, SEO, seguridad y legal. **Hecho:** fase 2 (puntos 5 a 8 y los P3 de interfaz).
+Revisión de código, UX, UI, diseño, accesibilidad, SEO, seguridad y legal. **Hecho en código:** fase 1 (puntos 1 y 3) y fase 2 (puntos 5 a 8 y los P3 de interfaz). **Pendiente en el panel:** desactivar la inyección automática de Web Analytics antes de publicar en `main`, o las visitas se contarán dos veces.
 
 **Veredicto:** la base es buena y no hay ningún fallo que impida usar la web. Lo urgente está en la configuración de Cloudflare y en los textos legales, no en el código. Nota técnica (escala de `impeccable`): **18/20**.
 
