@@ -35,7 +35,8 @@ for (const [path, lang, title] of [
 
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`${path} has no serious accessibility violations (${colorScheme})`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme });
+      // Checked at rest: half-faded text has no meaningful contrast.
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
       await page.goto(path);
       expect(await seriousViolations(page)).toEqual([]);
     });
@@ -102,6 +103,8 @@ test('the hero scene has a description and settles in under five seconds', async
     page.evaluate(() =>
       document
         .getAnimations()
+        // Scroll-driven ones only move with the person.
+        .filter(({ timeline }) => timeline instanceof DocumentTimeline)
         .map((animation) => Number(animation.effect?.getComputedTiming().endTime)),
     );
   await page.goto('/');
@@ -113,7 +116,7 @@ test('the hero scene has a description and settles in under five seconds', async
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.reload();
-  expect(await endTimes()).toEqual([]);
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
 
 for (const colorScheme of ['light', 'dark'] as const) {

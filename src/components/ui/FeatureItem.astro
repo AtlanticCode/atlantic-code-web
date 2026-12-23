@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<li class="flex gap-3">
+  <Icon name="check" class="mt-1 text-ocean" />
+  <div>
+    <strong class="font-semibold">{title}</strong>
+    <p class="m-0 text-muted">
+      <slot />
+    </p>
+  </div>
+</li>

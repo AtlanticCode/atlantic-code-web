@@ -45,13 +45,13 @@ Sora 300/600/700 (titulares, logotipo), Source Sans 3 400/600/700 (texto), JetBr
 Volcán en forma de A, ola en zigzag y brasa hexagonal (SVG propio, `viewBox 0 0 96 96`). Sobre fondo oscuro el volcán va en arena. Completo: símbolo + "Atlantic" (Sora 700) + " Code" (Sora 300) + lema en mono. Respeto: el ancho del hexágono. Mínimo: 24 px símbolo, 120 px logotipo. No estirar, girar ni recolorear.
 
 ### Dirección visual
-«Amanecer sobre el volcán». La portada es la protagonista: degradado oceánico y escena SVG animada que se detiene en menos de 5 s; no ocupa el 100 % del alto. El resto va sobre superficies tranquilas, con movimiento solo como respuesta a la persona o al desplazarse. El zigzag de la ola se reserva para la orilla y la línea de los pasos. Sin degradados morados, texto con degradado, emojis decorativos ni tarjetas idénticas repetidas. Todo aparece ya terminado con `prefers-reduced-motion`.
+«Amanecer sobre el volcán». La portada es la protagonista: degradado oceánico y escena SVG animada que se detiene en menos de 5 s; no ocupa el 100 % del alto. El titular entra palabra a palabra en menos de 1 s, con «a medida» en naranja claro, y el volcán se hunde un poco al bajar. El resto va sobre superficies tranquilas; las tarjetas suben 16 px al entrar en pantalla y se elevan al pasar el ratón. Todo con CSS. El zigzag de la ola se reserva para la orilla y la línea de los pasos. Sin degradados morados, texto con degradado, emojis decorativos ni tarjetas idénticas repetidas. Todo aparece ya terminado con `prefers-reduced-motion`.
 
 ## 4. Contenido
 Los textos viven solo en `src/i18n`. El inglés es una traducción natural, no literal.
 
-- **Cabecera:** logo, anclas (Servicios, Cómo trabajo, Tecnologías, Contacto), selector ES/EN. Por debajo de 52rem las anclas van tras un botón "Menú" (`details`, sin JavaScript).
-- **Portada:** etiqueta `SOFTWARE HECHO EN CANARIAS`; titular "Apps y webs a medida para pymes y autónomos"; subtítulo "Hablas directamente conmigo, acordamos precio y plazo antes de empezar y ves los avances cada semana."; botón "Hablemos de tu proyecto" → formulario.
+- **Cabecera:** logo, anclas (Servicios, Cómo trabajo, Tecnologías, Contacto), selector ES/EN. Por debajo de 52rem las anclas van tras un botón "Menú" (`details`, sin JavaScript). Desde 52rem queda fija y Contacto tiene aspecto de botón.
+- **Portada:** etiqueta `SOFTWARE HECHO EN CANARIAS`; titular "Apps y webs a medida para pymes y autónomos"; subtítulo "Hablas directamente conmigo, acordamos precio y plazo antes de empezar y ves los avances cada semana."; botón "Hablemos de tu proyecto" → formulario y botón secundario "Ver servicios".
 - **Servicios:**
   - Apps móviles: "Tu app para Android y iPhone, hecha con Flutter: un solo proyecto para los dos."
   - Webs a medida: "Rápidas, seguras y fáciles de actualizar, sin depender de plantillas."

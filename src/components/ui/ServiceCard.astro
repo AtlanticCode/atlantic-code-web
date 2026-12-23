@@ -1,0 +1,30 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  icon: ComponentProps<typeof Icon>['name'];
+  /** The wide card on deep blue: one per group, so the cards are not all alike. */
+  featured?: boolean;
+  class?: string;
+}
+const { title, icon, featured = false, class: className } = Astro.props;
+---
+
+<li
+  class:list={[
+    'rounded-card border p-6 shadow-raised transition-transform motion-safe:hover:-translate-y-1 lg:p-8',
+    featured ? 'on-deep border-transparent bg-gradient-ocean' : 'border-line bg-raised',
+    className,
+  ]}
+>
+  <Icon name={icon} class={`mb-6 size-10 ${featured ? 'text-foam' : 'text-ocean'}`} />
+  <Heading level={3} class={featured ? 'text-on-deep' : ''}>
+    {title}
+  </Heading>
+  <p class:list={['mt-2 mb-0', featured ? 'text-on-deep-muted' : 'text-muted']}>
+    <slot />
+  </p>
+</li>

@@ -7,13 +7,18 @@ import Badge from '../components/ui/Badge.astro';
 import Button from '../components/ui/Button.astro';
 import Checkbox from '../components/ui/Checkbox.astro';
 import ChoiceGroup from '../components/ui/ChoiceGroup.astro';
+import FeatureItem from '../components/ui/FeatureItem.astro';
 import FormField from '../components/ui/FormField.astro';
 import Heading from '../components/ui/Heading.astro';
 import Icon from '../components/ui/Icon.astro';
 import Logo from '../components/ui/Logo.astro';
 import Section from '../components/ui/Section.astro';
+import ServiceCard from '../components/ui/ServiceCard.astro';
 import { TECHNOLOGIES } from '../config/site';
+import { es } from '../i18n/es';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const SERVICE_ICONS = ['mobile', 'browser', 'network'] as const;
 
 const THEMED = [
   ['Superficie', 'bg-surface'],
@@ -135,7 +140,30 @@ const GRADIENTS = [
     </div>
   </Section>
 
-  <Section labelledby="ds-form" class="grid gap-x-16 lg:grid-cols-2">
+  <Section labelledby="ds-cards">
+    <Heading level={2} id="ds-cards">
+      Tarjetas y lista de entrega
+    </Heading>
+    <ul class="m-0 mb-12 grid list-none gap-6 p-0 md:grid-cols-2">
+      {es.services.items.map(({ title, text }, index) => (
+        <ServiceCard
+          title={title}
+          icon={SERVICE_ICONS[index] ?? 'browser'}
+          featured={index === 2}
+          class={index === 2 ? 'reveal md:col-span-2' : 'reveal'}
+        >
+          {text}
+        </ServiceCard>
+      ))}
+    </ul>
+    <ul class="m-0 grid list-none gap-6 p-0 md:grid-cols-3">
+      <FeatureItem title="Trato directo">Hablas conmigo, sin intermediarios.</FeatureItem>
+      <FeatureItem title="Precio y plazo">Los acordamos antes de empezar.</FeatureItem>
+      <FeatureItem title="Avances cada semana">Ves lo que llevo hecho y ajustamos.</FeatureItem>
+    </ul>
+  </Section>
+
+  <Section labelledby="ds-form" tone="panel" class="grid gap-x-16 lg:grid-cols-2">
     <div>
       <Heading level={2} id="ds-form">
         Formulario
@@ -173,17 +201,18 @@ const GRADIENTS = [
     </div>
   </Section>
 
-  <Section labelledby="ds-motion" tone="panel">
+  <Section labelledby="ds-motion">
     <Heading level={2} id="ds-motion">
       Movimiento y firma
     </Heading>
     <p>
       La escena se anima una vez, en menos de 5 segundos, y se queda quieta. Con las animaciones
-      desactivadas aparece ya terminada. El zigzag solo se usa en la orilla y en los pasos.
+      desactivadas aparece ya terminada. Al bajar, el volcán se hunde un poco tras el mar y las
+      tarjetas suben 16 px. El zigzag solo se usa en la orilla y en los pasos.
     </p>
     <div class="relative isolate h-96 overflow-hidden rounded-panel bg-gradient-ocean">
       <HeroScene label="Volcán geométrico que sale del océano" />
-      <div class="zigzag-edge absolute inset-x-0 bottom-0 text-panel" aria-hidden="true"></div>
+      <div class="zigzag-edge absolute inset-x-0 bottom-0 text-surface" aria-hidden="true"></div>
     </div>
   </Section>
 </BaseLayout>

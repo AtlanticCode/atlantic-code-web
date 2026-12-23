@@ -37,7 +37,7 @@ const TEXT_PAIRS = [
   ['bg', 'brand'],
   // Both ends of the gradients that carry text.
   ['on-lava', 'lava-2'],
-  ...['on-deep', 'on-deep-muted', 'foam'].flatMap((text) => [
+  ...['on-deep', 'on-deep-muted', 'foam', 'lava-2'].flatMap((text) => [
     [text, 'abyss'],
     [text, 'deep-2'],
   ]),

@@ -25,9 +25,11 @@ export const en: Dictionary = {
   hero: {
     eyebrow: 'Software made in the Canaries',
     title: 'Custom apps and websites for small businesses and freelancers',
+    titleAccent: 'Custom',
     subtitle:
       'You work directly with me, we agree on the price and timeline upfront, and you see progress every week.',
     cta: 'Let’s talk about your project',
+    secondaryCta: 'See services',
     imageAlt: 'Geometric volcano rising from the ocean, with an orange ember above the summit',
   },
   services: {

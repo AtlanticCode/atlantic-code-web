@@ -46,47 +46,50 @@ function wave(y: number, height: number, length: number, thickness: number): str
     </linearGradient>
   </defs>
 
-  <circle
-    class="origin-center [transform-box:fill-box] motion-safe:animate-dawn"
-    cx="1098"
-    cy="250"
-    r="340"
-    fill="url(#scene-glow)"
-  ></circle>
+  {/* Everything behind the sea sinks a little while the page scrolls. */}
+  <g class="parallax">
+    <circle
+      class="origin-center [transform-box:fill-box] motion-safe:animate-dawn"
+      cx="1098"
+      cy="250"
+      r="340"
+      fill="url(#scene-glow)"
+    ></circle>
 
-  <polygon
-    class="fill-deep-2"
-    points="560,566 650,520 720,532 850,440 925,462 1010,392 1190,415 1300,452 1390,430 1440,452 2400,566"
-  ></polygon>
+    <polygon
+      class="fill-deep-2"
+      points="560,566 650,520 720,532 850,440 925,462 1010,392 1190,415 1300,452 1390,430 1440,452 2400,566"
+    ></polygon>
 
-  <polygon
-    class="fill-rock"
-    points="740,566 880,488 965,420 1045,252 1075,264 1105,255 1135,267 1150,256 1232,392 1328,466 1440,512 1560,566"
-  ></polygon>
-  <polygon
-    class="fill-rock-3"
-    points="740,566 880,488 965,420 1045,252 1066,336 1012,452 925,566"
-  ></polygon>
-  <polygon
-    class="fill-rock-2"
-    points="1150,256 1232,392 1328,466 1440,512 1560,566 1290,566 1212,460 1172,356"
-  ></polygon>
+    <polygon
+      class="fill-rock"
+      points="740,566 880,488 965,420 1045,252 1075,264 1105,255 1135,267 1150,256 1232,392 1328,466 1440,512 1560,566"
+    ></polygon>
+    <polygon
+      class="fill-rock-3"
+      points="740,566 880,488 965,420 1045,252 1066,336 1012,452 925,566"
+    ></polygon>
+    <polygon
+      class="fill-rock-2"
+      points="1150,256 1232,392 1328,466 1440,512 1560,566 1290,566 1212,460 1172,356"
+    ></polygon>
 
-  <polygon
-    class="origin-top [transform-box:fill-box] motion-safe:animate-flow"
-    fill="url(#scene-lava)"
-    points="1045,252 1075,264 1105,255 1135,267 1150,256 1160,304 1184,352 1176,404 1152,344 1130,306 1112,322 1118,392 1092,470 1096,392 1080,322 1064,306"
-  ></polygon>
+    <polygon
+      class="origin-top [transform-box:fill-box] motion-safe:animate-flow"
+      fill="url(#scene-lava)"
+      points="1045,252 1075,264 1105,255 1135,267 1150,256 1160,304 1184,352 1176,404 1152,344 1130,306 1112,322 1118,392 1092,470 1096,392 1080,322 1064,306"
+    ></polygon>
 
-  <polygon
-    class="origin-center fill-lava [transform-box:fill-box] motion-safe:animate-ignite"
-    points="1122,186 1110,206.8 1086,206.8 1074,186 1086,165.2 1110,165.2"
-  ></polygon>
+    <polygon
+      class="origin-center fill-lava [transform-box:fill-box] motion-safe:animate-ignite"
+      points="1122,186 1110,206.8 1086,206.8 1074,186 1086,165.2 1110,165.2"
+    ></polygon>
 
-  <polygon
-    class="fill-sand"
-    points="800,566 905,545 985,553 1110,534 1235,549 1345,526 1440,540 1700,520 2400,566"
-  ></polygon>
+    <polygon
+      class="fill-sand"
+      points="800,566 905,545 985,553 1110,534 1235,549 1345,526 1440,540 1700,520 2400,566"
+    ></polygon>
+  </g>
 
   <rect x="-2600" y="562" width="5000" height="400" fill="url(#scene-sea)"></rect>
   <g class="origin-top fill-glow opacity-70 [transform-box:fill-box] motion-safe:animate-dawn">

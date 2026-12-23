@@ -17,16 +17,17 @@ La paleta por defecto de Tailwind está desactivada: `bg-blue-500` no existe. So
 
 ## Color
 
-| Clase                     | Uso                                           |
-| ------------------------- | --------------------------------------------- |
-| `surface`, `panel`        | Fondos de sección                             |
-| `raised`                  | Avisos, etiquetas y opciones elegidas         |
-| `ink`, `muted`            | Texto principal y secundario                  |
-| `brand`, `ocean`          | Titulares; enlaces y botón secundario         |
-| `lava`, `lava-text`       | Detalles; texto de error                      |
-| `abyss`, `deep`, `deep-2` | Portada y cabecera, iguales en claro y oscuro |
-| `foam`, `lagoon`, `glow`  | Solo sobre fondos azules y en ilustraciones   |
-| `sand`, `sand-2`, `rock…` | Solo en ilustraciones                         |
+| Clase                     | Uso                                              |
+| ------------------------- | ------------------------------------------------ |
+| `surface`, `panel`        | Fondos de sección                                |
+| `raised`                  | Avisos, etiquetas y opciones elegidas            |
+| `ink`, `muted`            | Texto principal y secundario                     |
+| `brand`, `ocean`          | Titulares; enlaces y botón secundario            |
+| `lava`, `lava-text`       | Detalles; texto de error                         |
+| `abyss`, `deep`, `deep-2` | Portada y cabecera, iguales en claro y oscuro    |
+| `ember`                   | Palabras destacadas del titular, solo sobre azul |
+| `foam`, `lagoon`, `glow`  | Solo sobre fondos azules y en ilustraciones      |
+| `sand`, `sand-2`, `rock…` | Solo en ilustraciones                            |
 
 - `bg-gradient-ocean`: portada. Encima, texto `on-deep` u `on-deep-muted`.
 - `bg-gradient-ember`: solo el botón principal.
@@ -44,6 +45,8 @@ Un color de texto o un degradado nuevo se añade también a `tests/unit/contrast
 | `FormField`, `Checkbox` | Campos con etiqueta visible y error                                                |
 | `ChoiceGroup`           | Elegir una opción entre dos o tres                                                 |
 | `Alert`                 | Resultado de una acción: icono y color, nunca solo color                           |
+| `ServiceCard`           | Un servicio; `featured` en una sola tarjeta del grupo, a todo el ancho             |
+| `FeatureItem`           | Lista corta de lo que incluye el trabajo                                           |
 | `Badge`, `Icon`         | Etiquetas cortas; iconos decorativos junto a un texto                              |
 
 ## Movimiento
@@ -51,10 +54,12 @@ Un color de texto o un degradado nuevo se añade también a `tests/unit/contrast
 - Lo automático ocurre una vez y dura menos de 5 segundos.
 - Siempre con `motion-safe:`. El estilo en reposo es el estado final, así que sin animación no falta nada.
 - Solo `transform` y `opacity`, con la curva `ease-tide`.
+- `rise-words`: el titular de la portada entra palabra a palabra en menos de 1 s.
+- `reveal`: tarjetas que suben 16 px al entrar en pantalla. `parallax`: el volcán, al bajar. Las dos dependen del desplazamiento, sin JavaScript; si el navegador no las admite, se ve el estado final.
 
 ## Evitar
 
 - Texto con degradado, brillos de adorno y degradados fuera de los tres definidos.
 - El zigzag fuera de la orilla y de la línea de los pasos.
-- Bloques que aparecen al bajar y tarjetas idénticas en fila.
+- `reveal` en textos largos o formularios, y grupos de tarjetas todas iguales.
 - Atributos `style`: la CSP los bloquea.

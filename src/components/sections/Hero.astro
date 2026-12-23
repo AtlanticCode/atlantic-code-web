@@ -10,6 +10,10 @@ interface Props {
   dictionary: Dictionary;
 }
 const { dictionary: t } = Astro.props;
+// One piece per word, so they come in one by one; the highlighted words stay together.
+const [before = '', after = ''] = t.hero.title.split(t.hero.titleAccent);
+const words = (text: string) => text.split(' ').filter(Boolean);
+const pieces = [...words(before), t.hero.titleAccent, ...words(after)];
 // The shoreline takes the colour of whatever section comes next.
 const shore = SITE.audits.enabled ? 'text-panel' : 'text-surface';
 ---
@@ -23,12 +27,19 @@ const shore = SITE.audits.enabled ? 'text-panel' : 'text-surface';
     <p class="mt-0 mb-4 font-mono text-label font-semibold tracking-[0.12em] text-foam uppercase">
       {t.hero.eyebrow}
     </p>
-    <Heading level={1} id="hero-title" display class="max-w-[15ch]">
-      {t.hero.title}
+    <Heading level={1} id="hero-title" display class="rise-words max-w-[15ch]">
+      {pieces.map((piece) => (
+        <>
+          <span class={piece === t.hero.titleAccent ? 'text-ember' : undefined}>{piece}</span>{' '}
+        </>
+      ))}
     </Heading>
     <p class="mt-6 mb-10 max-w-[36ch] text-lead text-on-deep-muted">{t.hero.subtitle}</p>
-    <div>
+    <div class="flex flex-wrap gap-4">
       <Button href={`#${SECTION_IDS.contact}`}>{t.hero.cta}</Button>
+      <Button href={`#${SECTION_IDS.services}`} variant="quiet">
+        {t.hero.secondaryCta}
+      </Button>
     </div>
   </Container>
   <div class:list={['zigzag-edge absolute inset-x-0 bottom-0', shore]} aria-hidden="true"></div>
