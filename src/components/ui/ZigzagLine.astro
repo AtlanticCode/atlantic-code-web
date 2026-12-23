@@ -1,0 +1,32 @@
+---
+// The wave of the logo as a line that joins two steps. It draws itself as the page scrolls.
+interface Props {
+  /** Unique on the page. */
+  id: string;
+  direction: 'across' | 'down';
+  class?: string;
+}
+const { id, direction, class: className } = Astro.props;
+const across = direction === 'across';
+---
+
+<svg
+  class:list={['text-foam', across ? 'draw-across h-3' : 'draw-down h-0 w-3', className]}
+  aria-hidden="true"
+>
+  <defs>
+    <pattern
+      id={id}
+      width={across ? 24 : 12}
+      height={across ? 12 : 24}
+      patternUnits="userSpaceOnUse"
+    >
+      <polyline
+        class="fill-none stroke-current"
+        stroke-width="2.5"
+        points={across ? '-12,2 0,10 12,2 24,10 36,2' : '2,-12 10,0 2,12 10,24 2,36'}
+      ></polyline>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill={`url(#${id})`}></rect>
+</svg>

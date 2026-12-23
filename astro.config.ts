@@ -20,7 +20,7 @@ const designSystem: AstroIntegration = {
   name: 'design-system',
   hooks: {
     'astro:config:setup': ({ command, injectRoute }) => {
-      if (command !== 'dev' && !process.env['DESIGN_SYSTEM']) return;
+      if (command !== 'dev' && process.env['DESIGN_SYSTEM'] !== '1') return;
       injectRoute({
         pattern: '/design-system',
         entrypoint: './src/design-system/DesignSystem.astro',

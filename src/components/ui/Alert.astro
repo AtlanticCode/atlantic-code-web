@@ -4,16 +4,23 @@ import Icon from './Icon.astro';
 interface Props {
   tone: 'success' | 'error';
   id?: string;
+  /** Appears only when the address points at its id, for example after a redirect. */
+  targetOnly?: boolean;
+  /** Starts hidden; a script shows it. */
+  hidden?: boolean;
   class?: string;
 }
-const { tone, id, class: className } = Astro.props;
+const { tone, id, targetOnly = false, hidden = false, class: className } = Astro.props;
 ---
 
 <div
   id={id}
+  hidden={hidden}
+  data-tone={tone}
   class:list={[
     'flex max-w-measure items-start gap-3 rounded-control border-l-4 bg-raised p-4 font-semibold text-ink shadow-control',
     tone === 'success' ? 'border-ocean' : 'border-lava-text',
+    targetOnly && 'not-target:hidden',
     className,
   ]}
 >
@@ -21,7 +28,7 @@ const { tone, id, class: className } = Astro.props;
     name={tone === 'success' ? 'check' : 'warning'}
     class={`mt-0.5 ${tone === 'success' ? 'text-ocean' : 'text-lava-text'}`}
   />
-  <div class="min-w-0">
+  <div class="min-w-0" data-text>
     <slot />
   </div>
 </div>

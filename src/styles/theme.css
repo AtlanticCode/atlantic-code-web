@@ -22,7 +22,6 @@
   --color-on-deep: var(--on-deep);
   --color-on-deep-muted: var(--on-deep-muted);
   --color-sand: var(--sand);
-  --color-sand-2: var(--sand-2);
   --color-ember: var(--lava-2);
   --color-glow: var(--glow);
   --color-rock: var(--rock);
@@ -92,6 +91,18 @@
   @keyframes sink {
     to {
       transform: translateY(5rem);
+    }
+  }
+
+  @keyframes draw-across {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes draw-down {
+    from {
+      transform: scaleY(0);
     }
   }
 
@@ -193,6 +204,30 @@
       animation: sink linear both;
       animation-timeline: scroll();
       animation-range: 0 45rem;
+    }
+  }
+}
+
+@utility draw-across {
+  transform-origin: left;
+
+  @supports (animation-timeline: view()) {
+    @media screen and (prefers-reduced-motion: no-preference) {
+      animation: draw-across linear both;
+      animation-timeline: view();
+      animation-range: entry 50% cover 45%;
+    }
+  }
+}
+
+@utility draw-down {
+  transform-origin: top;
+
+  @supports (animation-timeline: view()) {
+    @media screen and (prefers-reduced-motion: no-preference) {
+      animation: draw-down linear both;
+      animation-timeline: view();
+      animation-range: entry 50% cover 45%;
     }
   }
 }

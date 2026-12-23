@@ -24,7 +24,7 @@ const VARIANTS = {
 };
 const classes = [
   'inline-flex min-h-12 cursor-pointer items-center justify-center rounded-control px-6 font-body text-body font-bold no-underline',
-  'transition-[background-color,background-position,translate] not-disabled:active:translate-y-px not-disabled:motion-safe:hover:not-active:-translate-y-0.5',
+  'motion-safe:transition-[translate] not-disabled:active:translate-y-px not-disabled:motion-safe:hover:not-active:-translate-y-0.5',
   'disabled:cursor-progress disabled:opacity-70',
   VARIANTS[variant],
   className,

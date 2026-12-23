@@ -80,21 +80,14 @@ for (const [width, collapsed] of [
   });
 }
 
-test('every illustration loads and has a description', async ({ page }) => {
+test('every illustration has a description', async ({ page }) => {
   for (const path of ['/', '/en/']) {
     await page.goto(path);
-    await page.evaluate(() => {
-      for (const img of document.images) img.loading = 'eager';
-    });
-    await page.waitForFunction(() => [...document.images].every((img) => img.complete));
-    const images = await page.evaluate(() =>
-      [...document.images].map((img) => ({ loaded: img.naturalWidth > 0, alt: img.alt })),
-    );
-    expect(images).toHaveLength(3);
-    for (const { loaded, alt } of images) {
-      expect(loaded).toBe(true);
-      expect(alt.length).toBeGreaterThan(10);
-    }
+    const labels = await page
+      .getByRole('img')
+      .evaluateAll((drawings) => drawings.map((drawing) => drawing.getAttribute('aria-label')));
+    expect(labels).toHaveLength(4);
+    for (const label of labels) expect(label?.length).toBeGreaterThan(10);
   }
 });
 
@@ -155,7 +148,7 @@ for (const [path, cta, toggle, site, slots] of [
     await expect(page.getByLabel(site)).toBeHidden();
 
     await page.getByRole('link', { name: cta }).click();
-    await expect(page.getByRole('checkbox', { name: new RegExp(toggle) })).toBeChecked();
+    await expect(page.getByRole('radio', { name: new RegExp(toggle) })).toBeChecked();
     await expect(page.getByLabel(site)).toBeVisible();
     await expect(page.getByText(slots)).toBeVisible();
     const overflow = await page.evaluate(
@@ -176,7 +169,7 @@ test('an audit request reports the assigned month', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.getByRole('link', { name: 'Solicitar una auditoría' }).click();
-  await page.getByRole('button', { name: 'Enviar consulta' }).click();
+  await page.getByRole('button', { name: 'Pedir auditoría' }).click();
   await expect(page.getByLabel('Nombre de la empresa')).toBeFocused();
 
   await page.getByLabel('Nombre de la empresa').fill('Tienda Ana');
@@ -187,10 +180,13 @@ test('an audit request reports the assigned month', async ({ page }) => {
   await page.getByRole('checkbox', { name: /tengo autorización/ }).check();
   await page.getByRole('checkbox', { name: /He leído y acepto/ }).check();
   await expect(page.locator('input[name="cf-turnstile-response"]')).toHaveValue(/.+/);
-  await page.getByRole('button', { name: 'Enviar consulta' }).click();
+  await page.getByRole('button', { name: 'Pedir auditoría' }).click();
 
   await expect(page.getByRole('status')).toContainText('enero de 2027');
   expect(body).toContain('audit=on');
+  // The form goes back to the first option.
+  await expect(page.getByRole('radio', { name: 'Contarte un proyecto' })).toBeChecked();
+  await expect(page.getByLabel('Mensaje')).toBeVisible();
 });
 
 test('the legal pages fit a 320 px screen', async ({ page }) => {
@@ -241,6 +237,39 @@ test('the form confirms a sent message', async ({ page }) => {
 
   await expect(page.getByRole('status')).toHaveText('Gracias, te respondo en un día laborable.');
   await expect(page.getByLabel('Nombre', { exact: true })).toHaveValue('');
+});
+
+test('the choice swaps the fields with the keyboard', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('radio', { name: 'Contarte un proyecto' }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByLabel('Dirección de tu web')).toHaveAttribute('required');
+  await expect(page.getByLabel('Mensaje')).toBeHidden();
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.getByLabel('Mensaje')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Enviar consulta' })).toBeVisible();
+});
+
+test('without the script the redirect shows its result', async ({ page }) => {
+  await page.goto('/#contacto-error');
+  await expect(page.locator('#contacto-error')).toBeVisible();
+  await expect(page.locator('#contacto-enviado')).toBeHidden();
+});
+
+test('without JavaScript an audit request still gets an answer', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/');
+  await page.getByRole('radio', { name: 'Una auditoría web gratuita' }).check();
+  await page.getByLabel('Nombre de la empresa').fill('Tienda Ana');
+  await page.getByLabel('Dirección de tu web').fill('tienda.es');
+  await page.getByRole('textbox', { name: 'Correo' }).fill('ana@example.com');
+  await page.getByRole('checkbox', { name: /tengo autorización/ }).check();
+  await page.getByRole('checkbox', { name: /He leído y acepto/ }).check();
+  await page.getByRole('button', { name: 'Pedir auditoría' }).click();
+  await expect(page).toHaveURL(/#contacto-error$/);
+  await expect(page.locator('#contacto-error')).toBeVisible();
+  await context.close();
 });
 
 test('a failed robot check offers the email address', async ({ page }) => {

@@ -1,6 +1,6 @@
 ---
-import Container from '../components/ui/Container.astro';
 import Heading from '../components/ui/Heading.astro';
+import Section from '../components/ui/Section.astro';
 import { SITE } from '../config/site';
 import { getDictionary, type Locale } from '../i18n';
 import BaseLayout from './BaseLayout.astro';
@@ -12,7 +12,6 @@ interface Props {
 const { locale, document } = Astro.props;
 const content = getDictionary(locale).legal[document];
 const page = document === 'notice' ? 'legalNotice' : 'privacy';
-const PLACEHOLDER = /(\[\[[A-Z_]+\]\])/;
 ---
 
 <BaseLayout
@@ -22,31 +21,20 @@ const PLACEHOLDER = /(\[\[[A-Z_]+\]\])/;
   description={content.description}
   noindex
 >
-  <Container class="section legal">
-    <Heading level={1}>{content.title}</Heading>
-    <p>{content.updated}</p>
+  <Section labelledby="legal-title" class="wrap-anywhere">
+    <Heading level={1} id="legal-title">
+      {content.title}
+    </Heading>
+    <p class="text-muted">{content.updated}</p>
     {content.sections.map((section) => (
-      <section>
-        <Heading level={2}>{section.heading}</Heading>
+      <>
+        <Heading level={2} class="mt-10 mb-4 text-h3">
+          {section.heading}
+        </Heading>
         {section.paragraphs.map((paragraph) => (
-          <p>
-            {paragraph
-              .split(PLACEHOLDER)
-              .map((part) => (PLACEHOLDER.test(part) ? <mark>{part}</mark> : part))}
-          </p>
+          <p>{paragraph}</p>
         ))}
-      </section>
+      </>
     ))}
-  </Container>
+  </Section>
 </BaseLayout>
-
-<style>
-  :global(.legal p) {
-    overflow-wrap: anywhere;
-  }
-
-  :global(.legal h2) {
-    margin: var(--space-4) 0 var(--space-2);
-    font-size: var(--text-h3);
-  }
-</style>

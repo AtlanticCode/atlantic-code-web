@@ -2,6 +2,7 @@
 // Internal sample page: only served in development and tests (astro.config.ts), so its texts
 // do not live in src/i18n.
 import HeroScene from '../components/sections/HeroScene.astro';
+import ServiceArt from '../components/sections/ServiceArt.astro';
 import Alert from '../components/ui/Alert.astro';
 import Badge from '../components/ui/Badge.astro';
 import Button from '../components/ui/Button.astro';
@@ -14,11 +15,12 @@ import Icon from '../components/ui/Icon.astro';
 import Logo from '../components/ui/Logo.astro';
 import Section from '../components/ui/Section.astro';
 import ServiceCard from '../components/ui/ServiceCard.astro';
+import ZigzagLine from '../components/ui/ZigzagLine.astro';
 import { TECHNOLOGIES } from '../config/site';
 import { es } from '../i18n/es';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const SERVICE_ICONS = ['mobile', 'browser', 'network'] as const;
+const ARTWORK = ['apps', 'web', 'backend'] as const;
 
 const THEMED = [
   ['Superficie', 'bg-surface'],
@@ -41,7 +43,7 @@ const FIXED = [
   ['Arena', 'bg-sand'],
 ];
 const GRADIENTS = [
-  ['Océano: portada y cabecera', 'bg-gradient-ocean'],
+  ['Océano: portada e ilustraciones', 'bg-gradient-ocean'],
   ['Brasa: acción principal', 'bg-gradient-ember'],
   ['Superficie: paso entre secciones', 'bg-gradient-surface'],
 ];
@@ -145,13 +147,9 @@ const GRADIENTS = [
       Tarjetas y lista de entrega
     </Heading>
     <ul class="m-0 mb-12 grid list-none gap-6 p-0 md:grid-cols-2">
-      {es.services.items.map(({ title, text }, index) => (
-        <ServiceCard
-          title={title}
-          icon={SERVICE_ICONS[index] ?? 'browser'}
-          featured={index === 2}
-          class={index === 2 ? 'reveal md:col-span-2' : 'reveal'}
-        >
+      {es.services.items.map(({ title, text, imageAlt }, index) => (
+        <ServiceCard title={title} featured={index === 2}>
+          <ServiceArt slot="art" name={ARTWORK[index] ?? 'web'} label={imageAlt} />
           {text}
         </ServiceCard>
       ))}
@@ -210,6 +208,7 @@ const GRADIENTS = [
       desactivadas aparece ya terminada. Al bajar, el volcán se hunde un poco tras el mar y las
       tarjetas suben 16 px. El zigzag solo se usa en la orilla y en los pasos.
     </p>
+    <ZigzagLine id="ds-line" direction="across" class="mb-10 block w-full" />
     <div class="relative isolate h-96 overflow-hidden rounded-panel bg-gradient-ocean">
       <HeroScene label="Volcán geométrico que sale del océano" />
       <div class="zigzag-edge absolute inset-x-0 bottom-0 text-surface" aria-hidden="true"></div>

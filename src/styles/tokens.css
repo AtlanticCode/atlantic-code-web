@@ -24,7 +24,6 @@
   --deep-2: #0f4369;
   --lagoon: #1b87a6;
   --sand: #f6f1e8;
-  --sand-2: #eadfcf;
   --rock: #14181f;
   --rock-2: #26303b;
   --rock-3: #3d4854;
@@ -34,12 +33,6 @@
   --gradient-ocean: linear-gradient(175deg, var(--abyss), var(--deep) 55%, var(--deep-2));
   --gradient-ember: linear-gradient(100deg, var(--lava), var(--lava-2));
   --gradient-surface: linear-gradient(180deg, var(--bg-2), var(--bg));
-
-  --space-1: 0.5rem;
-  --space-2: 1rem;
-  --space-3: 1.5rem;
-  --space-4: 2.5rem;
-  --space-5: 4rem;
 }
 
 @media (prefers-color-scheme: dark) {

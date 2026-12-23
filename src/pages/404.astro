@@ -1,7 +1,7 @@
 ---
 import Button from '../components/ui/Button.astro';
-import Container from '../components/ui/Container.astro';
 import Heading from '../components/ui/Heading.astro';
+import Section from '../components/ui/Section.astro';
 import { SITE } from '../config/site';
 import { getDictionary, LOCALES, PAGE_PATHS } from '../i18n';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -20,13 +20,20 @@ const t = getDictionary('es');
   {LOCALES.map((locale) => {
     const { notFound } = getDictionary(locale);
     return (
-      <Container class="section">
+      <Section labelledby={`not-found-${locale}`} tone={locale === 'es' ? 'surface' : 'panel'}>
         <div lang={locale}>
-          <Heading level={locale === 'es' ? 1 : 2}>{notFound.title}</Heading>
+          <Heading level={locale === 'es' ? 1 : 2} class="mb-0" id={`not-found-${locale}`}>
+            {notFound.title}
+          </Heading>
           <p>{notFound.text}</p>
-          <Button href={PAGE_PATHS.home[locale]}>{notFound.cta}</Button>
+          <Button
+            href={PAGE_PATHS.home[locale]}
+            variant={locale === 'es' ? 'primary' : 'secondary'}
+          >
+            {notFound.cta}
+          </Button>
         </div>
-      </Container>
+      </Section>
     );
   })}
 </BaseLayout>

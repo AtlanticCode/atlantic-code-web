@@ -1,10 +1,13 @@
 ---
 import { SITE } from '../../config/site';
 import { PAGE_PATHS, SECTION_IDS, type Dictionary, type Locale } from '../../i18n';
+import Alert from '../ui/Alert.astro';
 import Button from '../ui/Button.astro';
-import Container from '../ui/Container.astro';
+import Checkbox from '../ui/Checkbox.astro';
+import ChoiceGroup from '../ui/ChoiceGroup.astro';
 import FormField from '../ui/FormField.astro';
 import Heading from '../ui/Heading.astro';
+import Section from '../ui/Section.astro';
 
 interface Props {
   locale: Locale;
@@ -15,195 +18,173 @@ const t = dictionary.contact;
 const f = t.form;
 // Cloudflare's public "always passes" test key; production sets the real one at build time.
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x00000000000000000000AA';
+// The chosen option decides which fields show, with CSS alone.
+// Hidden required fields would block the form without the script, which sets `required` per option.
+const AUDIT_ONLY = 'hidden group-has-[[value=on]:checked]/form:block';
+const CONTACT_ONLY = 'group-has-[[value=on]:checked]/form:hidden';
 ---
 
-<section class="section contact" id={SECTION_IDS.contact} aria-labelledby="contact-title">
-  <Container class="contact__grid">
-    <div>
-      <Heading level={2} id="contact-title">
-        {t.title}
-      </Heading>
-      <p>{t.intro}</p>
-      <p>
-        {t.emailLead} <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-      </p>
-      <p>{t.location}</p>
-    </div>
+<Section
+  id={SECTION_IDS.contact}
+  labelledby="contact-title"
+  tone="panel"
+  class="grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16"
+>
+  <div class="lg:sticky lg:top-28 lg:self-start">
+    <Heading level={2} id="contact-title" class="mb-4">
+      {t.title}
+    </Heading>
+    <p class="mt-0 text-lead">{t.intro}</p>
+    <p>
+      {t.emailLead} <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </p>
+    <p class="text-muted">{t.location}</p>
+  </div>
 
-    <div>
-      <p class="notice" id={SECTION_IDS.sent}>
-        {f.success}
-      </p>
-      <p class="notice notice--error" id={SECTION_IDS.failed}>
-        {f.errors.server}
-      </p>
-      <noscript>
-        <p class="notice notice--shown">{f.noscript}</p>
-      </noscript>
+  {/* No card on phones: the robot check needs the full width. */}
+  <div class="min-w-0 sm:rounded-panel sm:border sm:border-line sm:bg-raised sm:p-8 sm:shadow-raised">
+    <Alert tone="success" id={SECTION_IDS.sent} targetOnly class="mb-6">
+      {f.success}
+    </Alert>
+    <Alert tone="error" id={SECTION_IDS.failed} targetOnly class="mb-6">
+      {f.errors.server}
+    </Alert>
+    <noscript>
+      <Alert tone="error" class="mb-6">
+        {f.noscript}
+      </Alert>
+    </noscript>
 
-      <form
-        action="/api/contact"
-        method="post"
-        data-contact-form
-        data-sending={f.sending}
-        data-success={f.success}
-        data-turnstile-error={f.errors.turnstile}
-        data-server-error={f.errors.server}
-        data-timeout-error={f.errors.timeout}
-        data-pending={f.errors.pending}
-        data-locale={locale}
-        data-audit-success={f.audit.success}
-        data-duplicate-error={f.errors.duplicate}
-        data-full-error={f.errors.full}
-        data-pending-audit-error={f.errors.pendingAudit}
-      >
-        {SITE.audits.enabled && (
-          <>
-            <div class="field">
-              <label class="consent">
-                <input type="checkbox" name="audit" />
-                <span>{f.audit.toggle}</span>
-              </label>
-            </div>
+    <form
+      class="group/form"
+      action="/api/contact"
+      method="post"
+      data-contact-form
+      data-sending={f.sending}
+      data-success={f.success}
+      data-turnstile-error={f.errors.turnstile}
+      data-server-error={f.errors.server}
+      data-timeout-error={f.errors.timeout}
+      data-pending={f.errors.pending}
+      data-locale={locale}
+      data-audit-success={f.audit.success}
+      data-duplicate-error={f.errors.duplicate}
+      data-full-error={f.errors.full}
+      data-pending-audit-error={f.errors.pendingAudit}
+    >
+      {SITE.audits.enabled && (
+        <>
+          <ChoiceGroup
+            name="audit"
+            legend={f.choice.legend}
+            options={[
+              { value: '', label: f.choice.project },
+              { value: 'on', label: f.choice.audit },
+            ]}
+          />
+          <div class={AUDIT_ONLY}>
             <p
-              class="field__hint audit-only"
+              class="mt-0 mb-6 text-small text-muted empty:hidden"
               data-slots
               data-message={f.audit.slots}
               data-full={f.audit.slotsFull}
             />
-            <div class="audit-only">
-              <FormField
-                name="company"
-                label={f.audit.company}
-                error={f.errors.company}
-                autocomplete="organization"
-                minlength={2}
-                maxlength={80}
-                required={false}
-              />
-              <FormField
-                name="siteUrl"
-                label={f.audit.siteUrl}
-                error={f.errors.siteUrl}
-                autocomplete="url"
-                inputmode="url"
-                minlength={4}
-                maxlength={200}
-                required={false}
-              />
-            </div>
-          </>
-        )}
-        <div class="contact-only">
-          <FormField
-            name="name"
-            label={f.name}
-            error={f.errors.name}
-            autocomplete="name"
-            minlength={2}
-            maxlength={80}
-          />
-        </div>
-        <FormField
-          name="email"
-          type="email"
-          label={f.email}
-          error={f.errors.email}
-          autocomplete="email"
-          minlength={6}
-          maxlength={254}
-        />
-        <div class="contact-only">
-          <FormField
-            name="message"
-            type="textarea"
-            label={f.message}
-            hint={f.messageHint}
-            error={f.errors.message}
-            minlength={10}
-            maxlength={3000}
-          />
-        </div>
-
-        <div class="field">
-          <p class="field__hint">{f.privacySummary}</p>
-          <label class="consent">
-            <input type="checkbox" name="consent" required aria-describedby="field-consent-error" />
-            <span>
-              {f.consent} <a href={PAGE_PATHS.privacy[locale]}>{f.consentLink}</a>
-            </span>
-          </label>
-          <p
-            class="field__error"
-            aria-live="polite"
-            id="field-consent-error"
-            data-error-for="consent"
-            data-message={f.errors.consent}
-          ></p>
-        </div>
-
-        <div class="audit-only">
-          <div class="field">
-            <label class="consent">
-              <input type="checkbox" name="owner" aria-describedby="field-owner-error" />
-              <span>{f.audit.owner}</span>
-            </label>
-            <p
-              class="field__error"
-              aria-live="polite"
-              id="field-owner-error"
-              data-error-for="owner"
-              data-message={f.errors.owner}
+            <FormField
+              name="company"
+              label={f.audit.company}
+              error={f.errors.company}
+              autocomplete="organization"
+              minlength={2}
+              maxlength={80}
+              required={false}
+            />
+            <FormField
+              name="siteUrl"
+              label={f.audit.siteUrl}
+              error={f.errors.siteUrl}
+              autocomplete="url"
+              inputmode="url"
+              minlength={4}
+              maxlength={200}
+              required={false}
             />
           </div>
-          <div class="field">
-            <label class="consent">
-              <input type="checkbox" name="marketing" />
-              <span>{f.audit.marketing}</span>
-            </label>
-          </div>
-        </div>
+        </>
+      )}
+      <div class={CONTACT_ONLY}>
+        <FormField
+          name="name"
+          required={!SITE.audits.enabled}
+          label={f.name}
+          error={f.errors.name}
+          autocomplete="name"
+          minlength={2}
+          maxlength={80}
+        />
+      </div>
+      <FormField
+        name="email"
+        type="email"
+        label={f.email}
+        error={f.errors.email}
+        autocomplete="email"
+        minlength={6}
+        maxlength={254}
+      />
 
-        <div class="trap" aria-hidden="true">
-          <label>
-            {f.honeypot}
-            <input name="website" tabindex="-1" autocomplete="off" />
-          </label>
-        </div>
-        <input type="hidden" name="locale" value={locale} />
-        <input type="hidden" name="elapsedMs" />
+      <div class={CONTACT_ONLY}>
+        <FormField
+          name="message"
+          required={!SITE.audits.enabled}
+          type="textarea"
+          label={f.message}
+          hint={f.messageHint}
+          error={f.errors.message}
+          minlength={10}
+          maxlength={3000}
+        />
+      </div>
 
-        <div
-          class="cf-turnstile"
-          data-sitekey={siteKey}
-          data-language={locale}
-          data-theme="auto"
-        ></div>
+      <p class="m-0 text-small text-muted">{f.privacySummary}</p>
+      <Checkbox name="consent" label={f.consent} error={f.errors.consent} required>
+        <a href={PAGE_PATHS.privacy[locale]}>{f.consentLink}</a>
+      </Checkbox>
+      <div class={AUDIT_ONLY}>
+        <Checkbox name="owner" label={f.audit.owner} error={f.errors.owner} />
+        <Checkbox name="marketing" label={f.audit.marketing} />
+      </div>
 
-        <Button type="submit">{f.submit}</Button>
-        <p class="status" role="status" tabindex="-1" data-status></p>
-      </form>
-    </div>
-  </Container>
-</section>
+      <div class="absolute left-[-200vw]" aria-hidden="true">
+        <label>
+          {f.honeypot}
+          <input name="website" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+      <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="elapsedMs" />
+
+      <div
+        class="cf-turnstile mb-6 min-h-[4.0625rem]"
+        data-sitekey={siteKey}
+        data-language={locale}
+        data-theme="auto"
+      ></div>
+
+      <Button type="submit">
+        <span class={CONTACT_ONLY}>{f.submit}</span>
+        <span class={AUDIT_ONLY}>{f.audit.submit}</span>
+      </Button>
+      <div class="mt-6" role="status" tabindex="-1" data-status>
+        <p class="m-0 font-semibold" data-tone="sending" hidden>
+          <span data-text></span>
+        </p>
+        <Alert tone="success" hidden />
+        <Alert tone="error" hidden />
+      </div>
+    </form>
+  </div>
+</Section>
 
 <script>
   import '../../scripts/contact-form';
 </script>
-
-<style>
-  .contact {
-    background: var(--bg-2);
-  }
-
-  .contact :global(.contact__grid) {
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  @media (width >= 56rem) {
-    .contact :global(.contact__grid) {
-      grid-template-columns: 2fr 3fr;
-    }
-  }
-</style>

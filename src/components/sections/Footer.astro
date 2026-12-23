@@ -10,57 +10,24 @@ interface Props {
 }
 const { locale, dictionary: t } = Astro.props;
 const year = new Date().getFullYear();
+const links = [
+  { href: PAGE_PATHS.legalNotice[locale], label: t.footer.legalNotice },
+  { href: PAGE_PATHS.privacy[locale], label: t.footer.privacy },
+];
 ---
 
-<footer>
-  <Container class="footer__row">
+<footer class="on-deep bg-abyss text-small">
+  <Container class="flex flex-wrap items-center justify-between gap-6 py-10">
     <Logo tagline={t.common.tagline} />
-    <nav aria-label={t.footer.legalNavLabel}>
-      <a href={PAGE_PATHS.legalNotice[locale]}>{t.footer.legalNotice}</a>
-      <a href={PAGE_PATHS.privacy[locale]}>{t.footer.privacy}</a>
+    <nav class="flex flex-wrap gap-x-6" aria-label={t.footer.legalNavLabel}>
+      {links.map(({ href, label }) => (
+        <a class="inline-flex min-h-11 items-center text-inherit hover:text-foam" href={href}>
+          {label}
+        </a>
+      ))}
     </nav>
-    <p>
+    <p class="m-0 text-on-deep-muted">
       © {year} {SITE.name}
     </p>
   </Container>
 </footer>
-
-<style>
-  footer {
-    border-top: 1px solid var(--line);
-    color: var(--brand);
-    font-size: var(--text-small);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    footer {
-      color: var(--ink);
-    }
-  }
-
-  footer :global(.footer__row) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    padding-block: var(--space-4);
-  }
-
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: var(--space-3);
-  }
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-  }
-
-  p {
-    margin: 0;
-    color: var(--muted);
-  }
-</style>

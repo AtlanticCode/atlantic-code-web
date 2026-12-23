@@ -50,6 +50,14 @@ export const es = {
         imageAlt: 'Red de hexágonos conectados',
       },
     ],
+    included: {
+      title: 'En todos los proyectos',
+      items: [
+        { title: 'Trato directo', text: 'Hablas siempre conmigo, sin intermediarios.' },
+        { title: 'Todo por escrito', text: 'Precio, plazo y alcance, antes de empezar.' },
+        { title: 'Ayuda tras la entrega', text: 'Mantenimiento cuando lo necesites.' },
+      ],
+    },
   },
   process: {
     title: 'Cómo trabajo',
@@ -95,8 +103,13 @@ export const es = {
       submit: 'Enviar consulta',
       sending: 'Enviando…',
       noscript: 'El formulario necesita JavaScript para comprobar que no eres un robot.',
+      choice: {
+        legend: '¿Qué necesitas?',
+        project: 'Contarte un proyecto',
+        audit: 'Una auditoría web gratuita',
+      },
       audit: {
-        toggle: 'Quiero solicitar una auditoría web gratuita',
+        submit: 'Pedir auditoría',
         company: 'Nombre de la empresa',
         siteUrl: 'Dirección de tu web',
         owner: 'La web es mía o tengo autorización para pedir su auditoría.',
