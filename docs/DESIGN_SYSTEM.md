@@ -27,9 +27,9 @@ La paleta por defecto de Tailwind está desactivada: `bg-blue-500` no existe. So
 | `abyss`, `deep`, `deep-2` | Portada y cabecera, iguales en claro y oscuro    |
 | `ember`                   | Palabras destacadas del titular, solo sobre azul |
 | `foam`, `lagoon`, `glow`  | Solo sobre fondos azules y en ilustraciones      |
-| `sand`, `sand-2`, `rock…` | Solo en ilustraciones                            |
+| `sand`, `rock…`           | Solo en ilustraciones                            |
 
-- `bg-gradient-ocean`: portada. Encima, texto `on-deep` u `on-deep-muted`.
+- `bg-gradient-ocean`: portada, ilustraciones y tarjeta destacada. Encima, texto `on-deep` u `on-deep-muted`.
 - `bg-gradient-ember`: solo el botón principal.
 - `bg-gradient-surface`: paso suave entre dos secciones.
 
@@ -45,6 +45,7 @@ Un color de texto o un degradado nuevo se añade también a `tests/unit/contrast
 | `FormField`, `Checkbox` | Campos con etiqueta visible y error                                                |
 | `ChoiceGroup`           | Elegir una opción entre dos o tres                                                 |
 | `Alert`                 | Resultado de una acción: icono y color, nunca solo color                           |
+| `ZigzagLine`            | Une dos pasos de un proceso; se dibuja al bajar                                    |
 | `ServiceCard`           | Un servicio; `featured` en una sola tarjeta del grupo, a todo el ancho             |
 | `FeatureItem`           | Lista corta de lo que incluye el trabajo                                           |
 | `Badge`, `Icon`         | Etiquetas cortas; iconos decorativos junto a un texto                              |
@@ -60,6 +61,6 @@ Un color de texto o un degradado nuevo se añade también a `tests/unit/contrast
 ## Evitar
 
 - Texto con degradado, brillos de adorno y degradados fuera de los tres definidos.
-- El zigzag fuera de la orilla y de la línea de los pasos.
+- El zigzag fuera de la orilla, la línea de los pasos y el dibujo de las apps.
 - `reveal` en textos largos o formularios, y grupos de tarjetas todas iguales.
 - Atributos `style`: la CSP los bloquea.

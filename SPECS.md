@@ -45,37 +45,34 @@ Sora 300/600/700 (titulares, logotipo), Source Sans 3 400/600/700 (texto), JetBr
 Volcán en forma de A, ola en zigzag y brasa hexagonal (SVG propio, `viewBox 0 0 96 96`). Sobre fondo oscuro el volcán va en arena. Completo: símbolo + "Atlantic" (Sora 700) + " Code" (Sora 300) + lema en mono. Respeto: el ancho del hexágono. Mínimo: 24 px símbolo, 120 px logotipo. No estirar, girar ni recolorear.
 
 ### Dirección visual
-«Amanecer sobre el volcán». La portada es la protagonista: degradado oceánico y escena SVG animada que se detiene en menos de 5 s; no ocupa el 100 % del alto. El titular entra palabra a palabra en menos de 1 s, con «a medida» en naranja claro, y el volcán se hunde un poco al bajar. El resto va sobre superficies tranquilas; las tarjetas suben 16 px al entrar en pantalla y se elevan al pasar el ratón. Todo con CSS. El zigzag de la ola se reserva para la orilla y la línea de los pasos. Sin degradados morados, texto con degradado, emojis decorativos ni tarjetas idénticas repetidas. Todo aparece ya terminado con `prefers-reduced-motion`.
+«Amanecer sobre el volcán». La portada es la protagonista: degradado oceánico y escena SVG animada que se detiene en menos de 5 s; no ocupa el 100 % del alto. El titular entra palabra a palabra en menos de 1 s, con «a medida» en naranja claro, y el volcán se hunde un poco al bajar. El resto va sobre superficies tranquilas; las tarjetas suben 16 px al entrar en pantalla y se elevan al pasar el ratón. Todo con CSS. El zigzag de la ola se reserva para la orilla, la línea de los pasos y el dibujo de las apps. Sin degradados morados, texto con degradado, emojis decorativos ni tarjetas idénticas repetidas. Todo aparece ya terminado con `prefers-reduced-motion`.
 
 ## 4. Contenido
 Los textos viven solo en `src/i18n`. El inglés es una traducción natural, no literal.
 
 - **Cabecera:** logo, anclas (Servicios, Cómo trabajo, Tecnologías, Contacto), selector ES/EN. Por debajo de 52rem las anclas van tras un botón "Menú" (`details`, sin JavaScript). Desde 52rem queda fija y Contacto tiene aspecto de botón.
 - **Portada:** etiqueta `SOFTWARE HECHO EN CANARIAS`; titular "Apps y webs a medida para pymes y autónomos"; subtítulo "Hablas directamente conmigo, acordamos precio y plazo antes de empezar y ves los avances cada semana."; botón "Hablemos de tu proyecto" → formulario y botón secundario "Ver servicios".
-- **Servicios:**
-  - Apps móviles: "Tu app para Android y iPhone, hecha con Flutter: un solo proyecto para los dos."
-  - Webs a medida: "Rápidas, seguras y fáciles de actualizar, sin depender de plantillas."
-  - Backends y APIs: "Cuando el proyecto necesita usuarios, datos o integraciones con otros sistemas."
-- **Cómo trabajo:**
-  1. Hablamos. "Me cuentas qué necesitas, sin tecnicismos."
-  2. Propuesta clara. "Precio, plazo y alcance por escrito antes de empezar."
-  3. Avances semanales. "Ves lo que llevo hecho y ajustamos juntos."
-  4. Entrega y mantenimiento. "La dejo funcionando y me quedo por si me necesitas."
-- **Tecnologías:** Flutter, Dart, Kotlin, Spring Boot, Astro, Next.js, Cloudflare. Texto o etiquetas, sin logos de terceros.
-- **Contacto:** "Cuéntame qué necesitas"; nombre, correo, mensaje, aceptación de privacidad; debajo, el correo en texto y "Islas Canarias".
+- **Auditoría gratuita:** banda compacta con botón secundario, que abre el formulario ya en modo auditoría.
+- **Servicios:** tres tarjetas con ilustración (Apps móviles, Webs a medida y, a todo el ancho, Backends y APIs) y la lista "En todos los proyectos": trato directo, todo por escrito, ayuda tras la entrega.
+- **Cómo trabajo:** cuatro pasos unidos por el zigzag: Entiendo lo que necesitas, Acordamos el plan, Revisamos avances, Entrega y mantenimiento.
+- **Tecnologías:** Flutter, Dart, Kotlin, Spring Boot, Astro, Next.js, Cloudflare. Etiquetas pequeñas con su icono de un solo color.
+- **Contacto:** "Cuéntame qué quieres mejorar"; selector "¿Qué necesitas?" (contar un proyecto o una auditoría gratuita), que cambia los campos y el botón; el correo en texto y "Islas Canarias".
 - **Pie:** logo pequeño, lema, Aviso legal, Política de privacidad, año.
 - **Datos** (`src/config/site.ts`): `info@atlanticcode.dev`, `https://atlanticcode.dev`; teléfono no se muestra.
 - **Microtextos** claros y amables ("Gracias, te respondo en un día laborable").
 
 ## 5. Arquitectura
 ```
-src/components/ui/        Button, Container, Heading, Logo, LanguageSwitch, FormField…
-src/components/sections/  Header, Hero, Services, Process, Stack, Contact, Footer
-src/layouts/              BaseLayout.astro (head, SEO, skip link, landmarks)
+src/components/ui/        Button, Section, ServiceCard, ChoiceGroup, Alert, FormField…
+src/components/sections/  Header, Hero, AuditBanner, Services, Process, Stack, Contact, Footer;
+                          HeroScene y ServiceArt (ilustraciones)
+src/layouts/              BaseLayout (head, SEO, skip link, landmarks), HomePage, LegalPage
 src/i18n/                 es.ts, en.ts, index.ts, types.ts
 src/pages/                index, en/index, aviso-legal, politica-privacidad,
-                          en/legal-notice, en/privacy-policy, 404, api/contact.ts
+                          en/legal-notice, en/privacy-policy, 404, api/{contact,audit-slots}.ts
 src/server/contact/       schema, turnstile, mailer, handler (sin depender de Astro)
+src/server/audits/        cola de auditorías y D1
+src/seo/                  datos estructurados
 src/config/site.ts        src/styles/{tokens,theme,global}.css
 src/design-system/        página de muestra, fuera de producción
 public/                   _headers, robots.txt, favicon.svg, og-image.png
@@ -115,7 +112,7 @@ Lighthouse móvil ≥95 en las cuatro. WCAG 2.2 AA: saltar al contenido, jerarqu
 Cuatro páginas con los datos del titular que ha facilitado (nombre, NIF, domicilio y correo); no inventar datos. `noindex` (sin valor de búsqueda). Aviso legal: titular, contacto, condiciones, propiedad intelectual, legislación española. Privacidad: responsable, finalidad, base jurídica (consentimiento), conservación (consultas sin encargo: un año desde el último mensaje), encargados (Cloudflare, proveedor de correo), derechos, AEPD, analítica sin cookies. Sin banner mientras no haya cookies no técnicas. Debe revisarlas una persona cualificada.
 
 ## 11. Imágenes
-Ilustraciones de la interfaz (portada): SVG propio con los tokens. Mapas de bits: solo con la skill `agy-images`, WebP en `src/assets/images/`, originales en `image-sources/` (ignorada). `service-apps`, `service-web`, `service-backend`, `og-background`. Ilustración geométrica plana, sin texto ni personas; `alt` ES/EN; ≤150 KB; registradas en `docs/IMAGES.md`. Logo e iconos son SVG propios.
+Ilustraciones de la interfaz (portada y servicios): SVG propio con los tokens y texto alternativo ES/EN. Mapas de bits: solo con la skill `agy-images`, WebP en `src/assets/images/`, originales en `image-sources/` (ignorada). Hoy solo `og-background`. Ilustración geométrica plana, sin texto ni personas; `alt` ES/EN; ≤150 KB; registradas en `docs/IMAGES.md`. Logo e iconos son SVG propios.
 
 ## 12. Aceptación
 - [ ] `build`, `lint`, `check` y tests en verde en local y CI.

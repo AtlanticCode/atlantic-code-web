@@ -17,7 +17,7 @@ Genera **una imagen por llamada** con `agy -p`, la recorta a la proporción pedi
 
 ```bash
 node .claude/skills/agy-images/scripts/agy-image.mjs \
-  -o src/assets/images/hero.webp -r 16:9 -w 1024 \
+  -o src/assets/images/ejemplo.webp -r 16:9 -w 1024 \
   "Volcano silhouette rising from a calm ocean horizon at dusk, large empty sky on the left"
 ```
 
@@ -46,13 +46,9 @@ El script imprime un JSON con la ruta, el tamaño real y el peso. Léelo y compr
 
 | Archivo | Proporción | Ancho | Qué muestra |
 |---|---|---|---|
-| `hero.webp` | 16:9 | 1024 | Volcán y horizonte oceánico, mucho cielo libre para el titular. |
-| `service-apps.webp` | 4:3 | 800 | Formas de móvil y flujos de datos (apps móviles). |
-| `service-web.webp` | 4:3 | 800 | Composición abstracta de ventanas y bloques (webs). |
-| `service-backend.webp` | 4:3 | 800 | Nodos hexagonales conectados (backends y APIs). |
 | `og-background.webp` | 1.91:1 | 1024 | Fondo limpio para la imagen social; el texto se añade aparte. |
 
-Si el plan cambia, actualiza esta tabla y `docs/IMAGES.md`.
+La portada y los servicios usan SVG propios, no imágenes generadas. Si el plan cambia, actualiza esta tabla y `docs/IMAGES.md`.
 
 ## Límites que debes respetar
 
