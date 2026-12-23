@@ -21,6 +21,10 @@ Astro (estático) + TypeScript `strictest` · Cloudflare Workers con static asse
 - `src/i18n`: todos los textos. `src/config/site.ts`: datos del sitio.
 - `src/server/contact`: lógica pura del formulario, dependencias inyectadas, sin Astro.
 
+## Ramas
+- `develop` es la rama de pruebas. Cada tarea empieza en una rama nueva creada a partir de `develop`.
+- Al terminar la tarea, mergear esa rama a `develop`.
+
 ## Reglas que se cumplen siempre
 - Colores solo desde `src/styles/tokens.css`. Nada de valores sueltos en componentes.
 - Textos solo en `src/i18n`; `es.ts` y `en.ts` con las mismas claves.
