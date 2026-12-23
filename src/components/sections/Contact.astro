@@ -167,7 +167,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '1x0000000000000000
         <div class="trap" aria-hidden="true">
           <label>
             {f.honeypot}
-            <input name="website" tabindex="-1" autocomplete="off" />
+            <input name="reference" tabindex="-1" autocomplete="off" />
           </label>
         </div>
         <input type="hidden" name="locale" value={locale} />

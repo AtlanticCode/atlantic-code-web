@@ -44,7 +44,9 @@ for (const [path, lang, title] of [
 
 for (const [width, collapsed] of [
   [320, true],
+  [360, true],
   [390, true],
+  [448, true],
   [768, true],
   [1024, false],
   [1440, false],
@@ -192,6 +194,40 @@ test('the form reports errors and focuses the first one', async ({ page }) => {
   await expect(
     page.getByText('Marca la casilla para aceptar la política de privacidad.'),
   ).toBeVisible();
+});
+
+test('an error goes away once the field is corrected', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Enviar consulta' }).click();
+  const name = page.getByLabel('Nombre', { exact: true });
+  const email = page.getByRole('textbox', { name: 'Correo' });
+
+  await name.pressSequentially('A');
+  await expect(name).toHaveAttribute('aria-invalid', 'true');
+  await expect(name).toHaveCSS('border-top-width', '2px');
+  await name.pressSequentially('na');
+  await expect(name).toHaveAttribute('aria-invalid', 'false');
+  await expect(name).toHaveCSS('border-top-width', '1px');
+  await expect(page.getByText('Escribe tu nombre')).toBeHidden();
+  await expect(email).toHaveAttribute('aria-invalid', 'true');
+});
+
+test('the keyboard follows the visual order of the header', async ({ page }) => {
+  for (const width of [375, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    if (width === 375) await page.locator('header summary').click();
+    const positions = await page
+      .locator('header a:visible, header summary:visible')
+      .evaluateAll((items) =>
+        items.map((item) => {
+          const { x, y } = item.getBoundingClientRect();
+          return { x, row: Math.round(y / 30) };
+        }),
+      );
+    const sorted = [...positions].sort((a, b) => a.row - b.row || a.x - b.x);
+    expect(positions).toEqual(sorted);
+  }
 });
 
 async function fillForm(page: Page) {

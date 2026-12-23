@@ -91,6 +91,7 @@ a {
 }
 
 .skip-link:focus {
+  outline-color: var(--foam);
   transform: none;
 }
 
@@ -109,6 +110,14 @@ a {
   font-size: var(--text-small);
 }
 
+.field__hint + .consent {
+  margin-top: var(--space-2);
+}
+
+.field__hint.audit-only:not(:empty) {
+  margin-bottom: var(--space-3);
+}
+
 .field input:not([type='checkbox']),
 .field textarea {
   width: 100%;
@@ -122,7 +131,8 @@ a {
   font: inherit;
 }
 
-.field [aria-invalid='true'] {
+.field input[aria-invalid='true'],
+.field textarea[aria-invalid='true'] {
   border: 2px solid var(--lava-text);
 }
 

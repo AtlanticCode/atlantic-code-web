@@ -56,6 +56,14 @@ function showError(form: HTMLFormElement, field: Field, invalid: boolean): void 
   field.setAttribute('aria-invalid', String(invalid));
 }
 
+/** While correcting, an error goes away as soon as the value is right; none appears early. */
+function clearFixedError(form: HTMLFormElement, target: EventTarget | null): void {
+  const field = fieldsOf(form).find((candidate) => candidate === target);
+  if (field?.getAttribute('aria-invalid') === 'true' && isValid(field)) {
+    showError(form, field, false);
+  }
+}
+
 function markInvalid(form: HTMLFormElement, isInvalid: (field: Field) => boolean): boolean {
   const invalid = fieldsOf(form).filter((field) => {
     const bad = isInvalid(field);
@@ -138,7 +146,9 @@ function handleReply(form: HTMLFormElement, reply: Reply, status: HTMLElement): 
 async function submit(form: HTMLFormElement): Promise<void> {
   const status = form.querySelector<HTMLElement>('[data-status]');
   const button = form.querySelector('button');
-  if (!status || !button || markInvalid(form, (field) => !isValid(field))) return;
+  if (!status || !button) return;
+  status.textContent = '';
+  if (markInvalid(form, (field) => !isValid(field))) return;
   // Sending without a token would only be rejected, and resetting would restart the check.
   if (!new FormData(form).get('cf-turnstile-response')) {
     status.textContent = form.dataset['pending'] ?? '';
@@ -225,6 +235,9 @@ if (form) {
     if (!box) return;
     box.checked = true;
     syncAuditFields(form);
+  });
+  form.addEventListener('input', (event) => {
+    clearFixedError(form, event.target);
   });
   form.addEventListener('submit', (event) => {
     event.preventDefault();

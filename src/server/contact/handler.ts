@@ -105,7 +105,7 @@ export async function handleContact(
   }
 
   // Bots that fill the hidden field are told it worked, so they do not adapt.
-  if (fields['website']) return { ok: true, status: 200, locale };
+  if (fields['reference']) return { ok: true, status: 200, locale };
   if (isTooFast(fields['elapsedMs'])) return failure(400, 'server', locale);
 
   const human = await verifyTurnstile(
