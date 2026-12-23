@@ -12,3 +12,7 @@
 - TypeScript 6: `astro check` y `typescript-eslint` aún no admiten la 7.
 
 **Consecuencias:** el adaptador y `cf` son versiones recientes; revisar sus notas antes de actualizar.
+
+## Versiones forzadas bajo `svgo` (2026-12-23)
+
+`package.json` fuerza `css-select@7.0.0` y `css-what@8.1.0` (y con ello `domutils@4`) porque `svgo@4.1.0`, que usa Astro, pide versiones con avisos de seguridad. Quitar el `overrides` cuando `svgo` pida `css-select ^7`: Dependabot no lo actualiza.
