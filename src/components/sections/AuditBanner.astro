@@ -1,8 +1,11 @@
 ---
+import { SITE } from '../../config/site';
 import { SECTION_IDS, type Dictionary } from '../../i18n';
 import Button from '../ui/Button.astro';
 import Heading from '../ui/Heading.astro';
+import Icon from '../ui/Icon.astro';
 import Section from '../ui/Section.astro';
+import AuditArt from './AuditArt.astro';
 
 interface Props {
   dictionary: Dictionary;
@@ -10,21 +13,44 @@ interface Props {
 const { auditBanner: t } = Astro.props.dictionary;
 ---
 
-<Section
-  labelledby="audit-title"
-  tone="gradient"
-  compact
-  class="flex flex-wrap items-center justify-between gap-6"
->
-  <div>
-    <Heading level={2} id="audit-title" class="mb-2">
-      {t.title}
-    </Heading>
-    <p class="m-0">{t.text}</p>
-  </div>
-  <div data-audit-link>
-    <Button href={`#${SECTION_IDS.contact}`} variant="secondary">
-      {t.cta}
-    </Button>
+{/* The only large ember surface of the site: it has to stand out. */}
+<Section labelledby="audit-title" tone="gradient" compact>
+  <div
+    class="grid items-center gap-8 overflow-clip rounded-panel bg-gradient-ember p-6 text-on-lava shadow-raised sm:p-10 md:grid-cols-[1fr_15rem] lg:grid-cols-[1fr_20rem] lg:gap-16 lg:px-16 lg:py-12"
+    data-audit-banner
+  >
+    <div>
+      <p
+        class="mt-0 mb-5 inline-block rounded-control bg-abyss px-3 py-1.5 text-small font-semibold text-on-deep"
+        data-slots
+        data-message={t.slots}
+        data-full={t.slotsFull}
+      >
+        {t.slotsDefault.replace('{total}', String(SITE.audits.perMonth))}
+      </p>
+      <Heading level={2} id="audit-title" class="mb-4 text-h1 text-on-lava">
+        <span class="block">{t.title}</span> <span class="block">{t.offer}</span>
+      </Heading>
+      <p class="m-0 text-lead">{t.text}</p>
+      <ul class="mt-6 mb-8 flex list-plain flex-wrap gap-x-6 gap-y-2 p-0 font-semibold">
+        {t.areas.map((area) => (
+          <li class="flex items-center gap-2">
+            <Icon name="check" />
+            {area}
+          </li>
+        ))}
+      </ul>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <span data-audit-link>
+          <Button href={`#${SECTION_IDS.contact}`} variant="onLava">
+            {t.cta}
+          </Button>
+        </span>
+        <span class="font-semibold">{t.reassurance}</span>
+      </div>
+    </div>
+    <div class="settle mx-auto w-48 rotate-3 md:w-full">
+      <AuditArt label={t.imageAlt} />
+    </div>
   </div>
 </Section>

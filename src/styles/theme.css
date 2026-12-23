@@ -88,6 +88,12 @@
     }
   }
 
+  @keyframes settle {
+    from {
+      transform: translateY(2.5rem) rotate(9deg);
+    }
+  }
+
   @keyframes sink {
     to {
       transform: translateY(5rem);
@@ -235,4 +241,14 @@
 /* Unlike none, an empty marker keeps the list role in Safari. */
 @utility list-plain {
   list-style-type: '';
+}
+
+@utility settle {
+  @supports (animation-timeline: view()) {
+    @media screen and (prefers-reduced-motion: no-preference) {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
 }
