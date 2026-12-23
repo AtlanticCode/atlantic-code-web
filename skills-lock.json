@@ -14,6 +14,22 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "unslop": {
+      "commit": "7b01aa91a3f0074dadc00d6d4b3d098ab12dcbfd",
+      "computedHash": "b18de44e5c6f82ec0d31d47a0845ef84b900cff8a23517bdab1dec629a937a5e",
+      "installMode": "copy",
+      "skillPath": "skills/unslop/SKILL.md",
+      "source": "heydamir/unslop",
+      "sourceType": "github"
+    },
+    "unslop-anything": {
+      "commit": "048f9c5c2d09a82b91333ec63e40239123dc82d8",
+      "computedHash": "f31f47041abd24aa7cd43f413b1571a4bf06ff543165af7c061596d3c29ab0d5",
+      "installMode": "copy",
+      "skillPath": "skills/unslop-anything/SKILL.md",
+      "source": "erkamyaman/unslop-anything",
+      "sourceType": "github"
+    },
     "web-legal-audit": {
       "commit": "8271761f7aa25f65b39be37932533f892cb267fd",
       "computedHash": "0ce780daeb39923a3948e0517c91c4112798689da1894562177e30a6fcee20f1",
