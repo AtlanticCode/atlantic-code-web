@@ -71,19 +71,19 @@ Cada fase es una rama desde `develop`, con commits pequeños y las comprobacione
 | 0    | (panel de Cloudflare y GitHub) | 1, 2, 13                        | Consola sin errores; un solo script de analítica; buenas prácticas ≥95 |
 | 1    | `fix/legal-analitica`          | 1, 3                            | La política menciona la analítica en ES y EN                           |
 | 2    | `fix/accesibilidad-formulario` | 5, 6, 7, 8 y los P3 de interfaz | Test del orden de tabulación, axe y teclado; `quality-reviewer`        |
-| 3    | `feat/aprobacion-auditorias`   | 4, 12, conservación             | Tests de cola y migración D1; `security-reviewer`                      |
+| 3    | `fix/auditorias`               | 12, conservación                | Tests de cola y migración D1; `security-reviewer`                      |
 | 4    | `feat/textos-seo`              | 9, 11                           | Tests de i18n; skill `copywriting`                                     |
 | 5    | `chore/mantenimiento`          | Resto de P3                     | CI completa y tests en WebKit y Firefox                                |
 | 6    | `feat/confianza`               | 10                              | Cuando haya material real                                              |
 
 La migración de la fase 3 debe aplicarse en D1, a mano, antes de publicarla.
 
-## Decisiones que necesito de ti
+## Decisiones tomadas (2026-12-23)
 
-1. **Analítica:** ¿la mantienes declarada o la quitas? Recomiendo mantenerla: no usa cookies.
-2. **Titular:** ¿qué nombre completo debe figurar?
-3. **Auditorías:** ¿aprobación manual (recomendada) o confirmación por correo?
-4. **Confianza:** ¿tienes proyectos u opiniones que se puedan publicar?
+1. **Analítica:** se mantiene, declarada en la política.
+2. **Titular:** nombre completo solo en el aviso legal y la política de privacidad.
+3. **Auditorías (punto 4):** se queda como está; las solicitudes se revisan a mano. Las falsas se borran como indica `CLOUDFLARE_SETUP.md`, apartado 10.
+4. **Confianza (punto 10):** no hay proyectos ni opiniones publicables. La fase 6 queda aparcada.
 
 ## Herramientas del proyecto
 
