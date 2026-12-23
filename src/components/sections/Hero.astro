@@ -1,109 +1,46 @@
 ---
-import { Image } from 'astro:assets';
+import { SITE } from '../../config/site';
 import { SECTION_IDS, type Dictionary } from '../../i18n';
 import Button from '../ui/Button.astro';
 import Container from '../ui/Container.astro';
-import heroArt from '../../assets/images/hero.webp';
 import Heading from '../ui/Heading.astro';
+import HeroScene from './HeroScene.astro';
 
 interface Props {
   dictionary: Dictionary;
 }
 const { dictionary: t } = Astro.props;
+// One piece per word, so they come in one by one; the highlighted words stay together.
+const [before = '', after = ''] = t.hero.title.split(t.hero.titleAccent);
+const words = (text: string) => text.split(' ').filter(Boolean);
+const pieces = [...words(before), t.hero.titleAccent, ...words(after)];
+// The shoreline takes the colour of whatever section comes next.
+const shore = SITE.audits.enabled ? 'text-panel' : 'text-surface';
 ---
 
-<section class="hero on-deep" aria-labelledby="hero-title">
-  <Container class="hero__grid">
-    <div class="hero__copy">
-      <p class="hero__eyebrow">{t.hero.eyebrow}</p>
-      <Heading level={1} id="hero-title">
-        {t.hero.title}
-      </Heading>
-      <p class="hero__subtitle">{t.hero.subtitle}</p>
+<section
+  class="on-deep relative isolate overflow-hidden bg-gradient-ocean"
+  aria-labelledby="hero-title"
+>
+  <HeroScene label={t.hero.imageAlt} />
+  <Container class="relative pt-10 pb-80 lg:flex lg:min-h-[42rem] lg:flex-col lg:pt-20 lg:pb-52">
+    <p class="mt-0 mb-4 font-mono text-label font-semibold tracking-[0.12em] text-foam uppercase">
+      {t.hero.eyebrow}
+    </p>
+    <Heading level={1} id="hero-title" display class="rise-words max-w-[15ch]">
+      {pieces.map((piece) => (
+        <>
+          <span class={piece === t.hero.titleAccent ? 'text-ember' : undefined}>{piece}</span>{' '}
+        </>
+      ))}
+    </Heading>
+    <p class="mt-6 mb-10 max-w-[36ch] text-lead text-on-deep-muted">{t.hero.subtitle}</p>
+    <div class="flex flex-wrap gap-4">
       <Button href={`#${SECTION_IDS.contact}`}>{t.hero.cta}</Button>
+      <Button href={`#${SECTION_IDS.services}`} variant="quiet">
+        {t.hero.secondaryCta}
+      </Button>
     </div>
   </Container>
-  <Image
-    class="hero__art"
-    src={heroArt}
-    widths={[480, 768, 1024]}
-    sizes="(min-width: 56rem) 1024px, 100vw"
-    alt={t.hero.imageAlt}
-    loading="eager"
-    fetchpriority="high"
-    decoding="sync"
-  />
+  <div class:list={['zigzag-edge absolute inset-x-0 bottom-0', shore]} aria-hidden="true"></div>
 </section>
-<div class="shore" aria-hidden="true"></div>
-
-<style>
-  .hero {
-    position: relative;
-    overflow: hidden;
-    background-image: url('../../assets/waves.svg');
-    background-size: 6rem 3rem;
-  }
-
-  .hero :global(.hero__grid) {
-    display: grid;
-    align-items: center;
-    gap: var(--space-4);
-    padding-block: var(--space-4) var(--space-3);
-  }
-
-  .hero__copy {
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero :global(.hero__art) {
-    display: block;
-    width: 100%;
-    height: auto;
-    mask-image: linear-gradient(to bottom, transparent, #000 35%);
-  }
-
-  @media (width >= 56rem) {
-    .hero :global(.hero__grid) {
-      padding-block: var(--space-4) var(--space-5);
-    }
-
-    .hero :global(.hero__art) {
-      position: absolute;
-      inset: 0 0 0 auto;
-      width: 62%;
-      max-width: 64rem;
-      height: 100%;
-      object-fit: cover;
-      object-position: right bottom;
-      mask-image: linear-gradient(to right, transparent, #000 35%);
-    }
-  }
-
-  .hero__eyebrow {
-    margin: 0 0 var(--space-2);
-    font: 600 var(--text-label) var(--font-mono);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--foam);
-  }
-
-  .hero :global(h1) {
-    max-width: 16ch;
-  }
-
-  .hero__subtitle {
-    max-width: 34ch;
-    margin: var(--space-2) 0 var(--space-4);
-    font-size: 1.25rem;
-    color: var(--on-deep-muted);
-  }
-
-  /* Zigzag shoreline where the sea meets the sand: the wave of the logo. */
-  .shore {
-    height: 1rem;
-    background:
-      linear-gradient(135deg, var(--deep) 50%, transparent 50%) 0 0 / 2rem 100%,
-      linear-gradient(225deg, var(--deep) 50%, transparent 50%) 0 0 / 2rem 100%;
-  }
-</style>

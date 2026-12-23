@@ -1,88 +1,37 @@
 ---
-import { Image } from 'astro:assets';
 import { SECTION_IDS, type Dictionary } from '../../i18n';
-import appsArt from '../../assets/images/service-apps.webp';
-import backendArt from '../../assets/images/service-backend.webp';
-import webArt from '../../assets/images/service-web.webp';
-import Container from '../ui/Container.astro';
+import FeatureItem from '../ui/FeatureItem.astro';
 import Heading from '../ui/Heading.astro';
+import Section from '../ui/Section.astro';
+import ServiceCard from '../ui/ServiceCard.astro';
+import ServiceArt from './ServiceArt.astro';
 
 interface Props {
   dictionary: Dictionary;
 }
-const { dictionary: t } = Astro.props;
+const { services: t } = Astro.props.dictionary;
 // Same order as `services.items` in the dictionaries.
-const artwork = [appsArt, webArt, backendArt];
+const ARTWORK = ['apps', 'web', 'backend'] as const;
 ---
 
-<section class="section" id={SECTION_IDS.services} aria-labelledby="services-title">
-  <Container>
-    <Heading level={2} id="services-title">
-      {t.services.title}
-    </Heading>
-    <ul class="services">
-      {t.services.items.map((item, index) => (
-        <li class="service">
-          <div class="service__text">
-            <Heading level={3}>{item.title}</Heading>
-            <p>{item.text}</p>
-          </div>
-          <Image
-            class="service__art"
-            src={artwork[index] ?? appsArt}
-            widths={[416, 800]}
-            sizes="(min-width: 28rem) 416px, 92vw"
-            alt={item.imageAlt}
-            loading="lazy"
-            decoding="async"
-          />
-        </li>
-      ))}
-    </ul>
-  </Container>
-</section>
-
-<style>
-  .services {
-    margin: 0;
-    padding: 0;
-    /* Unlike none, an empty marker keeps the list role in Safari. */
-    list-style-type: '';
-  }
-
-  .service {
-    display: grid;
-    align-items: center;
-    gap: var(--space-3);
-    padding-block: var(--space-4);
-    border-top: 1px solid var(--line);
-  }
-
-  .service :global(.service__art) {
-    width: 100%;
-    max-width: 26rem;
-    height: auto;
-    border: 1px solid var(--line);
-  }
-
-  @media (width >= 56rem) {
-    .service {
-      grid-template-columns: 1fr 1fr;
-      column-gap: var(--space-5);
-    }
-
-    .service:nth-child(even) :global(.service__art) {
-      order: -1;
-    }
-
-    .service:nth-child(odd) :global(.service__art) {
-      justify-self: end;
-    }
-  }
-
-  p {
-    max-width: 36ch;
-    margin-block: var(--space-1) 0;
-    font-size: 1.1875rem;
-  }
-</style>
+<Section id={SECTION_IDS.services} labelledby="services-title">
+  <Heading level={2} id="services-title">
+    {t.title}
+  </Heading>
+  <ul class="m-0 grid list-plain gap-6 p-0 md:grid-cols-2">
+    {t.items.map(({ title, text, imageAlt }, index) => (
+      <ServiceCard title={title} featured={index === t.items.length - 1}>
+        <ServiceArt slot="art" name={ARTWORK[index] ?? 'web'} label={imageAlt} />
+        {text}
+      </ServiceCard>
+    ))}
+  </ul>
+  <Heading level={3} class="mt-12 mb-6">
+    {t.included.title}
+  </Heading>
+  <ul class="m-0 grid list-plain gap-6 p-0 md:grid-cols-3">
+    {t.included.items.map(({ title, text }) => (
+      <FeatureItem title={title}>{text}</FeatureItem>
+    ))}
+  </ul>
+</Section>

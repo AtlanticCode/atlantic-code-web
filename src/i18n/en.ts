@@ -25,9 +25,11 @@ export const en: Dictionary = {
   hero: {
     eyebrow: 'Software made in the Canaries',
     title: 'Custom apps and websites for small businesses and freelancers',
+    titleAccent: 'Custom',
     subtitle:
-      'I build back-end systems too. We agree on the price and timeline upfront, and you see progress every week.',
+      'You work directly with me, we agree on the price and timeline upfront, and you see progress every week.',
     cta: 'Let’s talk about your project',
+    secondaryCta: 'See services',
     imageAlt: 'Geometric volcano rising from the ocean, with an orange ember above the summit',
   },
   services: {
@@ -49,6 +51,14 @@ export const en: Dictionary = {
         imageAlt: 'Network of connected hexagons',
       },
     ],
+    included: {
+      title: 'In every project',
+      items: [
+        { title: 'Direct contact', text: 'You always talk to me, with no go-betweens.' },
+        { title: 'All in writing', text: 'Price, timeline and scope, before we start.' },
+        { title: 'Help after delivery', text: 'Maintenance when you need it.' },
+      ],
+    },
   },
   process: {
     title: 'How I work',
@@ -94,8 +104,13 @@ export const en: Dictionary = {
       submit: 'Send enquiry',
       sending: 'Sending…',
       noscript: 'The form needs JavaScript to check that you are not a robot.',
+      choice: {
+        legend: 'What do you need?',
+        project: 'To tell you about a project',
+        audit: 'A free website audit',
+      },
       audit: {
-        toggle: 'I want to request a free website audit',
+        submit: 'Request my audit',
         company: 'Company name',
         siteUrl: 'Your website address',
         owner: 'The website is mine or I am authorised to request its audit.',

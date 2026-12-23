@@ -1,0 +1,16 @@
+---
+interface Props {
+  name: string;
+  /** Written into the element by the form script when the field is not valid. */
+  message: string;
+}
+const { name, message } = Astro.props;
+---
+
+<p
+  class="mt-1 mb-0 font-semibold text-lava-text empty:mt-0"
+  aria-live="polite"
+  id={`field-${name}-error`}
+  data-error-for={name}
+  data-message={message}
+></p>

@@ -1,47 +1,30 @@
 ---
 import { SECTION_IDS, type Dictionary } from '../../i18n';
 import Button from '../ui/Button.astro';
-import Container from '../ui/Container.astro';
 import Heading from '../ui/Heading.astro';
+import Section from '../ui/Section.astro';
 
 interface Props {
   dictionary: Dictionary;
 }
-const { dictionary: t } = Astro.props;
+const { auditBanner: t } = Astro.props.dictionary;
 ---
 
-<section class="section audit" aria-labelledby="audit-title">
-  <Container class="audit__row">
-    <div>
-      <Heading level={2} id="audit-title">
-        {t.auditBanner.title}
-      </Heading>
-      <p>{t.auditBanner.text}</p>
-    </div>
-    <div data-audit-link>
-      <Button href={`#${SECTION_IDS.contact}`}>{t.auditBanner.cta}</Button>
-    </div>
-  </Container>
-</section>
-
-<style>
-  .audit {
-    background: var(--bg-2);
-  }
-
-  .audit :global(.audit__row) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-  }
-
-  .audit :global(h2) {
-    margin-bottom: var(--space-2);
-  }
-
-  p {
-    margin: 0;
-  }
-</style>
+<Section
+  labelledby="audit-title"
+  tone="gradient"
+  compact
+  class="flex flex-wrap items-center justify-between gap-6"
+>
+  <div>
+    <Heading level={2} id="audit-title" class="mb-2">
+      {t.title}
+    </Heading>
+    <p class="m-0">{t.text}</p>
+  </div>
+  <div data-audit-link>
+    <Button href={`#${SECTION_IDS.contact}`} variant="secondary">
+      {t.cta}
+    </Button>
+  </div>
+</Section>

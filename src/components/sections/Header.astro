@@ -14,19 +14,36 @@ const home = PAGE_PATHS.home[locale];
 const links = (['services', 'process', 'stack', 'contact'] as const).map((key) => ({
   href: `${home}#${SECTION_IDS[key]}`,
   label: t.nav[key],
+  isAction: key === 'contact',
 }));
+const linkClass = 'inline-flex min-h-11 items-center text-inherit no-underline';
 ---
 
-<header class="header on-deep">
-  <Container class="header__row">
-    <a class="header__home" href={home} aria-label={t.common.homeLink}>
+{/* Sticky only where the links are always visible: the open menu would cover the section. */}
+<header class="on-deep relative z-20 bg-abyss min-[52rem]:sticky min-[52rem]:top-0">
+  <Container class="relative flex flex-wrap items-center gap-x-1 py-4 xs:gap-x-2">
+    <a
+      class="mr-auto inline-flex text-inherit no-underline"
+      href={home}
+      aria-label={t.common.homeLink}
+    >
       <Logo />
     </a>
-    <nav class="header__nav" aria-label={t.nav.label}>
-      <ul>
-        {links.map(({ href, label }) => (
+    <nav class="hidden min-[52rem]:mr-2 min-[52rem]:block" aria-label={t.nav.label}>
+      <ul class="m-0 flex list-plain items-center gap-6 p-0">
+        {links.map(({ href, label, isAction }) => (
           <li>
-            <a href={href}>{label}</a>
+            <a
+              class:list={[
+                linkClass,
+                isAction
+                  ? 'rounded-control border border-foam px-4 font-semibold hover:bg-deep-2'
+                  : 'relative after:absolute after:inset-x-0 after:bottom-1.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ember motion-safe:after:transition-transform hover:after:scale-x-100',
+              ]}
+              href={href}
+            >
+              {label}
+            </a>
           </li>
         ))}
       </ul>
@@ -37,13 +54,22 @@ const links = (['services', 'process', 'stack', 'contact'] as const).map((key) =
       label={t.languageSwitch.label}
       names={t.languageSwitch.names}
     />
-    <details class="header__menu">
-      <summary>{t.nav.menu}</summary>
-      <nav aria-label={t.nav.label}>
-        <ul>
+    {/* The chevron points up while the menu is open. */}
+    <details class="group min-[52rem]:hidden">
+      <summary class="flex min-h-11 min-w-11 cursor-pointer list-none items-center gap-1.5 font-semibold after:size-2 after:-translate-y-1/4 after:rotate-45 after:border-r-2 after:border-b-2 after:border-foam group-open:after:translate-y-1/4 group-open:after:rotate-225 min-[28rem]:rounded-control min-[28rem]:border min-[28rem]:border-on-deep-muted min-[28rem]:px-3 [&::-webkit-details-marker]:hidden">
+        {t.nav.menu}
+      </summary>
+      {/* Floats under the row, so the button stays put when it opens. */}
+      <nav
+        class="absolute inset-x-0 top-full border-b border-foam bg-abyss px-4 py-2"
+        aria-label={t.nav.label}
+      >
+        <ul class="m-0 list-plain p-0">
           {links.map(({ href, label }) => (
             <li>
-              <a href={href}>{label}</a>
+              <a class:list={[linkClass, 'hover:underline']} href={href}>
+                {label}
+              </a>
             </li>
           ))}
         </ul>
@@ -51,121 +77,3 @@ const links = (['services', 'process', 'stack', 'contact'] as const).map((key) =
     </details>
   </Container>
 </header>
-
-<style>
-  .header :global(.header__row) {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    column-gap: var(--space-1);
-    position: relative;
-    padding-block: var(--space-2);
-  }
-
-  .header__home {
-    margin-right: auto;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .header__nav {
-    display: none;
-  }
-
-  /* The panel floats under the row, so the button stays put when it opens. */
-  .header__menu nav {
-    position: absolute;
-    z-index: 2;
-    inset: 100% 0 auto;
-    padding: var(--space-1) var(--space-2);
-    background: var(--deep);
-    border-bottom: 1px solid var(--foam);
-  }
-
-  summary {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    font-weight: 600;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  /* Chevron: points down while closed and up while open. */
-  summary::after {
-    width: 0.5rem;
-    height: 0.5rem;
-    border: solid var(--foam);
-    border-width: 0 2px 2px 0;
-    content: '';
-    transform: translateY(-25%) rotate(45deg);
-  }
-
-  [open] > summary::after {
-    transform: translateY(25%) rotate(225deg);
-  }
-
-  li a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  li a:hover {
-    text-decoration: underline;
-  }
-
-  /* Phones: tighter language links keep everything on one row. */
-  @media (width < 28rem) {
-    .header :global(nav a[hreflang]) {
-      min-width: 1.75rem;
-    }
-  }
-
-  @media (width < 22rem) {
-    .header :global(.header__row) {
-      column-gap: 0;
-    }
-
-    .header :global(.logo__name) {
-      font-size: 1rem;
-    }
-  }
-
-  @media (width >= 28rem) {
-    summary {
-      padding-inline: 0.75rem;
-      border: 1px solid var(--on-deep-muted);
-      border-radius: 0.25rem;
-    }
-  }
-
-  @media (width >= 52rem) {
-    .header__menu {
-      display: none;
-    }
-
-    .header__nav {
-      display: block;
-    }
-
-    .header__nav ul {
-      display: flex;
-      column-gap: var(--space-3);
-    }
-  }
-</style>
