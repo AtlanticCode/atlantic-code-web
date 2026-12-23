@@ -29,6 +29,9 @@ const TEXT_PAIRS = [
     [text, 'raised'],
   ]),
   ['on-lava', 'lava'],
+  // The button on the ember panel, against both ends of the gradient.
+  ['abyss', 'lava'],
+  ['abyss', 'lava-2'],
   ['on-deep', 'deep'],
   ['on-deep-muted', 'deep'],
   ['foam', 'deep'],

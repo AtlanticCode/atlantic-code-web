@@ -1,0 +1,54 @@
+---
+// The audit report under a magnifier. Drawn for the ember panel; the bars are not real scores.
+interface Props {
+  /** Text alternative of the drawing. */
+  label: string;
+}
+const { label } = Astro.props;
+
+/** One row per area the audit covers. */
+const ROWS = [
+  { y: 148, width: 138, ok: true },
+  { y: 182, width: 104, ok: false },
+  { y: 216, width: 150, ok: true },
+  { y: 250, width: 88, ok: false },
+  { y: 284, width: 126, ok: true },
+];
+---
+
+<svg class="block h-auto w-full" viewBox="0 0 340 370" role="img" aria-label={label}>
+  <polygon class="fill-abyss opacity-25" points="44,34 270,34 270,350 44,350"></polygon>
+  <polygon class="fill-sand" points="30,20 218,20 256,58 256,336 30,336"></polygon>
+  <polygon class="fill-on-deep-muted" points="218,20 218,58 256,58"></polygon>
+  <polygon class="fill-lava" points="72,58 64,71.9 48,71.9 40,58 48,44.1 64,44.1"></polygon>
+  <rect class="fill-deep" x="84" y="46" width="104" height="10"></rect>
+  <rect class="fill-on-deep-muted" x="84" y="63" width="72" height="7"></rect>
+  <rect class="fill-deep" x="48" y="90" width="190" height="38"></rect>
+  <polyline
+    class="fill-none stroke-foam"
+    stroke-width="4"
+    points="56,116 82,102 108,116 134,102 160,116 186,102 212,116 230,106"
+  ></polyline>
+  {ROWS.map(({ y, width, ok }) => (
+    <>
+      <polyline
+        class:list={['fill-none', ok ? 'stroke-lagoon' : 'stroke-lava']}
+        stroke-width="4"
+        points={
+          ok
+            ? `50,${String(y + 6)} 55,${String(y + 11)} 65,${String(y)}`
+            : `52,${String(y)} 63,${String(y + 11)} 57.5,${String(y + 5.5)} 63,${String(y)} 52,${String(y + 11)}`
+        }
+      />
+      <rect class="fill-on-deep-muted opacity-50" x="78" y={y + 1} width="160" height="9" />
+      <rect class={ok ? 'fill-lagoon' : 'fill-lava'} x="78" y={y + 1} width={width} height="9" />
+    </>
+  ))}
+  <polygon class="fill-abyss" points="282,282 294,270 336,312 324,324"></polygon>
+  <circle class="fill-foam/30 stroke-abyss" cx="252" cy="240" r="48" stroke-width="12"></circle>
+  <polyline
+    class="fill-none stroke-sand"
+    stroke-width="5"
+    points="226,228 238,214 252,208"
+  ></polyline>
+</svg>

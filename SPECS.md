@@ -52,7 +52,7 @@ Los textos viven solo en `src/i18n`. El inglés es una traducción natural, no l
 
 - **Cabecera:** logo, anclas (Servicios, Cómo trabajo, Tecnologías, Contacto), selector ES/EN. Por debajo de 52rem las anclas van tras un botón "Menú" (`details`, sin JavaScript). Desde 52rem queda fija y Contacto tiene aspecto de botón.
 - **Portada:** etiqueta `SOFTWARE HECHO EN CANARIAS`; titular "Apps y webs a medida para pymes y autónomos"; subtítulo "Hablas directamente conmigo, acordamos precio y plazo antes de empezar y ves los avances cada semana."; botón "Hablemos de tu proyecto" → formulario y botón secundario "Ver servicios".
-- **Auditoría gratuita:** banda compacta con botón secundario, que abre el formulario ya en modo auditoría.
+- **Auditoría gratuita:** es la captación de clientes, así que destaca: panel con el degradado brasa, la única superficie grande en naranja de la web. Titular "¿Tu web te ayuda a vender? Te la reviso gratis", las cinco áreas revisadas, plazas libres reales, ilustración de un informe y botón "Pedir mi auditoría gratis", que abre el formulario ya en modo auditoría.
 - **Servicios:** tres tarjetas con ilustración (Apps móviles, Webs a medida y, a todo el ancho, Backends y APIs) y la lista "En todos los proyectos": trato directo, todo por escrito, ayuda tras la entrega.
 - **Cómo trabajo:** cuatro pasos unidos por el zigzag: Entiendo lo que necesitas, Acordamos el plan, Revisamos avances, Entrega y mantenimiento.
 - **Tecnologías:** Flutter, Dart, Kotlin, Spring Boot, Astro, Next.js, Cloudflare. Etiquetas pequeñas con su icono de un solo color.

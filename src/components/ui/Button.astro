@@ -3,7 +3,7 @@ interface Props {
   href?: string;
   type?: 'button' | 'submit';
   /** One primary per screen area: it is the only solid lava surface. */
-  variant?: 'primary' | 'secondary' | 'quiet';
+  variant?: 'primary' | 'secondary' | 'quiet' | 'onLava';
   disabled?: boolean;
   class?: string;
 }
@@ -16,6 +16,7 @@ const {
 } = Astro.props;
 
 const VARIANTS = {
+  onLava: 'bg-abyss text-on-deep shadow-raised hover:bg-deep focus-visible:outline-abyss',
   primary:
     'bg-gradient-ember bg-[length:160%_100%] text-on-lava shadow-raised hover:bg-[position:100%_0]',
   secondary: 'bg-ocean text-surface shadow-control hover:bg-brand',
