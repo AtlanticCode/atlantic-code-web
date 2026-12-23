@@ -26,6 +26,8 @@ const { dictionary: t } = Astro.props;
   <Image
     class="hero__art"
     src={heroArt}
+    widths={[480, 768, 1024]}
+    sizes="(min-width: 56rem) 1024px, 100vw"
     alt={t.hero.imageAlt}
     loading="eager"
     fetchpriority="high"
@@ -46,7 +48,7 @@ const { dictionary: t } = Astro.props;
     display: grid;
     align-items: center;
     gap: var(--space-4);
-    padding-block: var(--space-4) var(--space-5);
+    padding-block: var(--space-4) var(--space-3);
   }
 
   .hero__copy {
@@ -59,10 +61,6 @@ const { dictionary: t } = Astro.props;
     width: 100%;
     height: auto;
     mask-image: linear-gradient(to bottom, transparent, #000 35%);
-  }
-
-  .hero :global(.hero__grid) {
-    padding-bottom: var(--space-3);
   }
 
   @media (width >= 56rem) {

@@ -30,6 +30,8 @@ const artwork = [appsArt, webArt, backendArt];
           <Image
             class="service__art"
             src={artwork[index] ?? appsArt}
+            widths={[416, 800]}
+            sizes="(min-width: 28rem) 416px, 92vw"
             alt={item.imageAlt}
             loading="lazy"
             decoding="async"
@@ -44,7 +46,8 @@ const artwork = [appsArt, webArt, backendArt];
   .services {
     margin: 0;
     padding: 0;
-    list-style: none;
+    /* Unlike none, an empty marker keeps the list role in Safari. */
+    list-style-type: '';
   }
 
   .service {

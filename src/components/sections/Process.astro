@@ -38,7 +38,8 @@ const { dictionary: t } = Astro.props;
     gap: var(--space-4);
     margin: 0;
     padding: 0;
-    list-style: none;
+    /* Unlike none, an empty marker keeps the list role in Safari. */
+    list-style-type: '';
   }
 
   li {

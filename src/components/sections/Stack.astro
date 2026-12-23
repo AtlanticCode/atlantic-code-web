@@ -54,7 +54,8 @@ const ICONS: Record<(typeof TECHNOLOGIES)[number], typeof Flutter> = {
     gap: var(--space-1) var(--space-4);
     margin: 0;
     padding: 0;
-    list-style: none;
+    /* Unlike none, an empty marker keeps the list role in Safari. */
+    list-style-type: '';
     font: 300 clamp(1.5rem, 1rem + 2vw, 2.25rem) / 1.5 var(--font-display);
   }
 
