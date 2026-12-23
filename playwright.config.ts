@@ -15,7 +15,7 @@ export default defineConfig({
     command: `npm run build && npm run preview -- --port ${String(PORT)}`,
     url: `http://localhost:${String(PORT)}`,
     // Astro daemonizes the preview when an AI agent runs it; this keeps it in the foreground.
-    env: { ASTRO_PREVIEW_BACKGROUND: '1' },
+    env: { ASTRO_PREVIEW_BACKGROUND: '1', DESIGN_SYSTEM: '1' },
     reuseExistingServer: false,
     timeout: 180_000,
   },

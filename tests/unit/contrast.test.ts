@@ -26,11 +26,21 @@ const TEXT_PAIRS = [
   ...['ink', 'muted', 'brand', 'ocean', 'lava-text'].flatMap((text) => [
     [text, 'bg'],
     [text, 'bg-2'],
+    [text, 'raised'],
   ]),
   ['on-lava', 'lava'],
   ['on-deep', 'deep'],
   ['on-deep-muted', 'deep'],
   ['foam', 'deep'],
+  // Buttons, at rest and on hover.
+  ['bg', 'ocean'],
+  ['bg', 'brand'],
+  // Both ends of the gradients that carry text.
+  ['on-lava', 'lava-2'],
+  ...['on-deep', 'on-deep-muted', 'foam'].flatMap((text) => [
+    [text, 'abyss'],
+    [text, 'deep-2'],
+  ]),
 ];
 
 const THEMES = { light: colors(light), dark: { ...colors(light), ...colors(dark) } };

@@ -1,5 +1,7 @@
 import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
+import type { AstroIntegration } from 'astro';
 import { defineConfig } from 'astro/config';
 import { SITE } from './src/config/site';
 
@@ -13,6 +15,20 @@ if (process.env['WORKERS_CI'] && SITE.audits.enabled && !SITE.audits.databaseId)
   throw new Error('Set SITE.audits.databaseId (docs/CLOUDFLARE_SETUP.md).');
 }
 
+// The design system sample page never reaches production: only `astro dev` and the tests serve it.
+const designSystem: AstroIntegration = {
+  name: 'design-system',
+  hooks: {
+    'astro:config:setup': ({ command, injectRoute }) => {
+      if (command !== 'dev' && !process.env['DESIGN_SYSTEM']) return;
+      injectRoute({
+        pattern: '/design-system',
+        entrypoint: './src/design-system/DesignSystem.astro',
+      });
+    },
+  },
+};
+
 export default defineConfig({
   site: SITE.url,
   output: 'static',
@@ -24,12 +40,13 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   integrations: [
+    designSystem,
     sitemap({
-      filter: (page) => !/legal|privacidad|privacy|404/.test(page),
+      filter: (page) => !/legal|privacidad|privacy|404|design-system/.test(page),
       i18n: { defaultLocale: 'es', locales: { es: 'es', en: 'en' } },
     }),
   ],
   // The CSP forbids inline code, so nothing may be inlined into the HTML.
   build: { inlineStylesheets: 'never' },
-  vite: { build: { assetsInlineLimit: 0 } },
+  vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },
 });

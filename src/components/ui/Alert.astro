@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  tone: 'success' | 'error';
+  id?: string;
+  class?: string;
+}
+const { tone, id, class: className } = Astro.props;
+---
+
+<div
+  id={id}
+  class:list={[
+    'flex max-w-measure items-start gap-3 rounded-control border-l-4 bg-raised p-4 font-semibold text-ink shadow-control',
+    tone === 'success' ? 'border-ocean' : 'border-lava-text',
+    className,
+  ]}
+>
+  <Icon
+    name={tone === 'success' ? 'check' : 'warning'}
+    class={`mt-0.5 ${tone === 'success' ? 'text-ocean' : 'text-lava-text'}`}
+  />
+  <div class="min-w-0">
+    <slot />
+  </div>
+</div>

@@ -1,0 +1,109 @@
+---
+// The dawn over the volcano. Everything settles in under five seconds and stays still:
+// longer automatic motion would need a pause button (WCAG 2.2.2).
+interface Props {
+  /** Text alternative of the whole drawing. */
+  label: string;
+}
+const { label } = Astro.props;
+
+/** A band shaped like the wave of the logo, far wider than the drawing so it never shows an end. */
+function wave(y: number, height: number, length: number, thickness: number): string {
+  const points: string[] = [];
+  const steps = Math.ceil(4400 / length);
+  for (let step = 0; step <= steps; step += 1) {
+    points.push(`${String(-2600 + step * length)},${String(y + (step % 2 ? -height : height))}`);
+  }
+  const lower = [...points].reverse().map((point) => {
+    const [x = '0', top = '0'] = point.split(',');
+    return `${x},${String(Number(top) + thickness)}`;
+  });
+  return [...points, ...lower].join(' ');
+}
+---
+
+<svg
+  class="absolute right-0 bottom-0 h-72 w-[46rem] overflow-visible lg:inset-0 lg:size-full"
+  viewBox="0 0 1440 720"
+  preserveAspectRatio="xMaxYMax meet"
+  role="img"
+  aria-label={label}
+>
+  <defs>
+    <radialGradient id="scene-glow">
+      <stop class="[stop-color:var(--glow)]" offset="0" stop-opacity="0.85"></stop>
+      <stop class="[stop-color:var(--lava)]" offset="0.18" stop-opacity="0.42"></stop>
+      <stop class="[stop-color:var(--lava)]" offset="0.5" stop-opacity="0.12"></stop>
+      <stop class="[stop-color:var(--lava)]" offset="1" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id="scene-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop class="[stop-color:var(--deep-2)]" offset="0"></stop>
+      <stop class="[stop-color:var(--lagoon)]" offset="1"></stop>
+    </linearGradient>
+    <linearGradient id="scene-lava" x1="0" y1="0" x2="0" y2="1">
+      <stop class="[stop-color:var(--glow)]" offset="0"></stop>
+      <stop class="[stop-color:var(--lava)]" offset="0.45"></stop>
+    </linearGradient>
+  </defs>
+
+  <circle
+    class="origin-center [transform-box:fill-box] motion-safe:animate-dawn"
+    cx="1098"
+    cy="250"
+    r="340"
+    fill="url(#scene-glow)"
+  ></circle>
+
+  <polygon
+    class="fill-deep-2"
+    points="560,566 650,520 720,532 850,440 925,462 1010,392 1190,415 1300,452 1390,430 1440,452 2400,566"
+  ></polygon>
+
+  <polygon
+    class="fill-rock"
+    points="740,566 880,488 965,420 1045,252 1075,264 1105,255 1135,267 1150,256 1232,392 1328,466 1440,512 1560,566"
+  ></polygon>
+  <polygon
+    class="fill-rock-3"
+    points="740,566 880,488 965,420 1045,252 1066,336 1012,452 925,566"
+  ></polygon>
+  <polygon
+    class="fill-rock-2"
+    points="1150,256 1232,392 1328,466 1440,512 1560,566 1290,566 1212,460 1172,356"
+  ></polygon>
+
+  <polygon
+    class="origin-top [transform-box:fill-box] motion-safe:animate-flow"
+    fill="url(#scene-lava)"
+    points="1045,252 1075,264 1105,255 1135,267 1150,256 1160,304 1184,352 1176,404 1152,344 1130,306 1112,322 1118,392 1092,470 1096,392 1080,322 1064,306"
+  ></polygon>
+
+  <polygon
+    class="origin-center fill-lava [transform-box:fill-box] motion-safe:animate-ignite"
+    points="1122,186 1110,206.8 1086,206.8 1074,186 1086,165.2 1110,165.2"
+  ></polygon>
+
+  <polygon
+    class="fill-sand"
+    points="800,566 905,545 985,553 1110,534 1235,549 1345,526 1440,540 1700,520 2400,566"
+  ></polygon>
+
+  <rect x="-2600" y="562" width="5000" height="400" fill="url(#scene-sea)"></rect>
+  <g class="origin-top fill-glow opacity-70 [transform-box:fill-box] motion-safe:animate-dawn">
+    <polygon points="1030,576 1098,571 1172,576 1098,581"></polygon>
+    <polygon points="1054,592 1110,587 1150,592 1104,597"></polygon>
+    <polygon points="1072,614 1098,609 1132,614 1100,619"></polygon>
+  </g>
+  <polygon
+    class="fill-foam opacity-35 [--tide-from:-14rem] motion-safe:animate-tide"
+    points={wave(598, 5, 74, 5)}
+  ></polygon>
+  <polygon
+    class="fill-foam opacity-60 [--tide-from:12rem] motion-safe:animate-tide"
+    points={wave(630, 8, 116, 8)}
+  ></polygon>
+  <polygon
+    class="fill-foam [--tide-from:-18rem] motion-safe:animate-tide"
+    points={wave(670, 12, 168, 13)}
+  ></polygon>
+</svg>

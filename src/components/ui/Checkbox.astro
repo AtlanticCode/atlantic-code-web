@@ -1,0 +1,28 @@
+---
+import FieldError from './FieldError.astro';
+
+interface Props {
+  name: string;
+  /** The slot adds to it, for example a link. */
+  label: string;
+  error?: string;
+  required?: boolean;
+}
+const { name, label, error, required = false } = Astro.props;
+---
+
+<div class="mb-6">
+  <label class="flex min-h-11 items-start gap-3 py-2">
+    <input
+      class="m-0 size-6 flex-none accent-ocean aria-invalid:outline-2 aria-invalid:outline-lava-text"
+      type="checkbox"
+      name={name}
+      required={required}
+      aria-describedby={error && `field-${name}-error`}
+    />
+    <span>
+      {label} <slot />
+    </span>
+  </label>
+  {error && <FieldError name={name} message={error} />}
+</div>

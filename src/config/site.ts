@@ -7,8 +7,8 @@ export const SITE = {
   region: 'Islas Canarias',
   country: 'ES',
   timeZone: 'Atlantic/Canary',
-  /** Browser chrome colour; the meta tag cannot read the --deep CSS token. */
-  themeColor: '#0b2a4a',
+  /** Browser chrome colour; the meta tag cannot read the --abyss CSS token. */
+  themeColor: '#061729',
   /** Public token from Cloudflare Web Analytics. The beacon is omitted while empty. */
   webAnalyticsToken: '',
   /** Free website audits. `databaseId` is the D1 database created by hand (docs/CLOUDFLARE_SETUP.md). */

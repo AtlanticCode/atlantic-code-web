@@ -5,78 +5,32 @@ interface Props {
 const { tagline } = Astro.props;
 ---
 
-<span class="logo">
-  <svg viewBox="0 0 96 96" width="44" height="44" aria-hidden="true" focusable="false">
-    <path class="logo__cone" d="M20 84 L42 24 L54 24 L76 84 Z"></path>
+<span class="inline-flex items-center gap-2">
+  {/* The drawing starts 20 units inside its box: the margin lines it up with the text column. */}
+  <svg
+    class="-ml-2 size-9 flex-none xs:-ml-2.5 xs:size-11"
+    viewBox="0 0 96 96"
+    width="44"
+    height="44"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path class="fill-current" d="M20 84 L42 24 L54 24 L76 84 Z"></path>
     <path
-      class="logo__wave"
+      class="fill-none stroke-foam"
       d="M32 64 l6 -7 l6 7 l6 -7 l6 7 l6 -7"
-      fill="none"
       stroke-width="5"
       stroke-linecap="butt"
       stroke-linejoin="miter"
     ></path>
-    <polygon class="logo__ember" points="54,11 51,16.2 45,16.2 42,11 45,5.8 51,5.8"></polygon>
+    <polygon class="fill-lava" points="54,11 51,16.2 45,16.2 42,11 45,5.8 51,5.8"></polygon>
   </svg>
-  <span class="logo__text">
-    <span class="logo__name">
-      <strong>Atlantic</strong> Code
+  <span class="grid">
+    <span class="font-display text-[1.125rem] leading-tight font-light xs:text-lead" translate="no">
+      <strong class="font-bold">Atlantic</strong> Code
     </span>
-    {tagline && <span class="logo__tagline">{tagline}</span>}
+    {tagline && (
+      <span class="font-mono text-[0.625rem] tracking-[0.08em] uppercase">{tagline}</span>
+    )}
   </span>
 </span>
-
-<style>
-  .logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    color: inherit;
-  }
-
-  svg {
-    width: 2.25rem;
-    height: 2.25rem;
-  }
-
-  .logo__cone {
-    fill: currentcolor;
-  }
-
-  .logo__wave {
-    stroke: var(--foam);
-  }
-
-  .logo__ember {
-    fill: var(--lava);
-  }
-
-  .logo__text {
-    display: grid;
-  }
-
-  .logo__name {
-    font: 300 1.125rem/1.2 var(--font-display);
-  }
-
-  strong {
-    font-weight: 700;
-  }
-
-  .logo__tagline {
-    font: 400 0.625rem/1.4 var(--font-mono);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  @media (width >= 24rem) {
-    svg {
-      width: 2.75rem;
-      height: 2.75rem;
-    }
-
-    .logo__name {
-      font-size: 1.25rem;
-    }
-  }
-</style>

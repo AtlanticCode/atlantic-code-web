@@ -1,4 +1,6 @@
 ---
+import FieldError from './FieldError.astro';
+
 interface Props {
   name: 'name' | 'email' | 'message' | 'company' | 'siteUrl';
   label: string;
@@ -25,13 +27,24 @@ const {
 } = Astro.props;
 const id = `field-${name}`;
 const describedBy = [hint && `${id}-hint`, `${id}-error`].filter(Boolean).join(' ');
-const shared = { id, name, minlength, maxlength, required, 'aria-describedby': describedBy };
+const shared = {
+  id,
+  name,
+  minlength,
+  maxlength,
+  required,
+  'aria-describedby': describedBy,
+  class:
+    'mt-1 block min-h-12 w-full rounded-control border border-muted bg-surface px-3 py-2.5 text-ink transition-colors hover:border-ocean aria-invalid:border-lava-text aria-invalid:shadow-[inset_0_0_0_1px_var(--lava-text)]',
+};
 ---
 
-<div class="field">
-  <label for={id}>{label}</label>
+<div class="mb-6">
+  <label class="block font-semibold" for={id}>
+    {label}
+  </label>
   {hint && (
-    <p class="field__hint" id={`${id}-hint`}>
+    <p class="m-0 text-small text-muted" id={`${id}-hint`}>
       {hint}
     </p>
   )}
@@ -40,11 +53,5 @@ const shared = { id, name, minlength, maxlength, required, 'aria-describedby': d
   ) : (
     <input {...shared} type={type} autocomplete={autocomplete} inputmode={inputmode} />
   )}
-  <p
-    class="field__error"
-    aria-live="polite"
-    id={`${id}-error`}
-    data-error-for={name}
-    data-message={error}
-  ></p>
+  <FieldError name={name} message={error} />
 </div>

@@ -1,0 +1,42 @@
+---
+import AstroLogo from '../../assets/icons/astro.svg';
+import Check from '../../assets/icons/check.svg';
+import Cloudflare from '../../assets/icons/cloudflare.svg';
+import Dart from '../../assets/icons/dart.svg';
+import Flutter from '../../assets/icons/flutter.svg';
+import Kotlin from '../../assets/icons/kotlin.svg';
+import NextJs from '../../assets/icons/nextdotjs.svg';
+import SpringBoot from '../../assets/icons/springboot.svg';
+import Warning from '../../assets/icons/warning.svg';
+import type { TECHNOLOGIES } from '../../config/site';
+
+type IconName = (typeof TECHNOLOGIES)[number] | 'check' | 'warning';
+
+interface Props {
+  name: IconName;
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+
+// Typed by name, so a new technology without an icon fails the type check.
+const ICONS: Record<IconName, typeof Check> = {
+  Flutter,
+  Dart,
+  Kotlin,
+  'Spring Boot': SpringBoot,
+  Astro: AstroLogo,
+  'Next.js': NextJs,
+  Cloudflare,
+  check: Check,
+  warning: Warning,
+};
+const Glyph = ICONS[name];
+---
+
+<Glyph
+  width="20"
+  height="20"
+  fill="currentColor"
+  aria-hidden="true"
+  class:list={['size-5 flex-none', className]}
+/>

@@ -1,0 +1,131 @@
+/* Connects the brand colours in tokens.css with Tailwind. The default palette is removed on purpose. */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentcolor;
+  --color-surface: var(--bg);
+  --color-panel: var(--bg-2);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-ocean: var(--ocean);
+  --color-foam: var(--foam);
+  --color-lava: var(--lava);
+  --color-lava-text: var(--lava-text);
+  --color-on-lava: var(--on-lava);
+  --color-abyss: var(--abyss);
+  --color-deep: var(--deep);
+  --color-deep-2: var(--deep-2);
+  --color-lagoon: var(--lagoon);
+  --color-on-deep: var(--on-deep);
+  --color-on-deep-muted: var(--on-deep-muted);
+  --color-sand: var(--sand);
+  --color-sand-2: var(--sand-2);
+  --color-glow: var(--glow);
+  --color-rock: var(--rock);
+  --color-rock-2: var(--rock-2);
+  --color-rock-3: var(--rock-3);
+
+  --background-image-gradient-ocean: var(--gradient-ocean);
+  --background-image-gradient-ember: var(--gradient-ember);
+  --background-image-gradient-surface: var(--gradient-surface);
+
+  --shadow-*: initial;
+  --shadow-control: 0 1px 2px var(--shadow);
+  --shadow-raised: 0 1px 2px var(--shadow), 0 1.25rem 2.5rem -1.5rem var(--shadow);
+}
+
+/* "static" keeps every variable in the CSS, because component styles also read them. */
+@theme static {
+  --breakpoint-xs: 24rem;
+
+  --font-*: initial;
+  --font-display: 'Sora', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  --text-*: initial;
+  --text-display: clamp(2.5rem, 1.75rem + 3.2vw, 4rem);
+  --text-display--line-height: 1.04;
+  --text-h1: clamp(2.25rem, 1.6rem + 2.8vw, 3rem);
+  --text-h1--line-height: 1.08;
+  --text-h2: clamp(1.75rem, 1.5rem + 1vw, 2rem);
+  --text-h2--line-height: 1.19;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.27;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.53;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.43;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.4;
+
+  --radius-*: initial;
+  --radius-control: 0.5rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.5rem;
+
+  --container-measure: 65ch;
+  --container-site: 73rem;
+
+  --ease-tide: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: var(--ease-tide);
+
+  --animate-dawn: dawn 3.2s var(--ease-tide) both;
+  --animate-tide: tide 3.6s var(--ease-tide) both;
+  --animate-ignite: ignite 1.6s 1.4s var(--ease-tide) both;
+  --animate-flow: flow 2s 1.6s var(--ease-tide) both;
+  --animate-reveal: reveal 300ms var(--ease-tide) both;
+
+  @keyframes dawn {
+    from {
+      opacity: 0;
+      transform: scale(0.35);
+    }
+  }
+
+  @keyframes tide {
+    from {
+      opacity: 0;
+      transform: translateX(var(--tide-from, -8rem));
+    }
+  }
+
+  @keyframes ignite {
+    from {
+      opacity: 0;
+      transform: translateY(3.5rem) scale(0.4);
+    }
+  }
+
+  @keyframes flow {
+    from {
+      opacity: 0;
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+}
+
+/* The wave of the logo as a shoreline. Its colour is the text colour. */
+@utility zigzag-edge {
+  height: 1rem;
+  background: conic-gradient(
+      from 134deg at 50% 0,
+      transparent,
+      currentcolor 2deg 90deg,
+      transparent 92deg
+    )
+    50% 100% / 2rem 1rem repeat-x;
+}
