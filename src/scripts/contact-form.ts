@@ -143,7 +143,7 @@ function handleReply(form: HTMLFormElement, reply: Reply, status: HTMLElement): 
   if (reply.ok) {
     form.reset();
     syncAuditFields(form);
-    void showSlots(form);
+    void showSlots();
     showStatus(status, 'success', successText(form, reply));
     return;
   }
@@ -188,18 +188,38 @@ async function submit(form: HTMLFormElement): Promise<void> {
   }
 }
 
-async function showSlots(form: HTMLFormElement): Promise<void> {
-  const target = form.querySelector<HTMLElement>('[data-slots]');
-  if (!target) return;
+/** Fills every counter of the page: the banner and the form. */
+async function showSlots(): Promise<void> {
+  const targets = document.querySelectorAll<HTMLElement>('[data-slots]');
+  if (targets.length === 0) return;
   try {
     const response = await fetch('/api/audit-slots');
     if (!response.ok) return;
     const { free, total } = (await response.json()) as { free: number; total: number };
-    const template = target.dataset[free > 0 ? 'message' : 'full'] ?? '';
-    target.textContent = template.replace('{free}', String(free)).replace('{total}', String(total));
+    for (const target of targets) {
+      const template = target.dataset[free > 0 ? 'message' : 'full'] ?? '';
+      target.textContent = template
+        .replace('{free}', String(free))
+        .replace('{total}', String(total));
+    }
   } catch {
-    // The counter is extra information: without it the form works the same.
+    // The counter is extra information: without it the page works the same.
   }
+}
+
+/** One request, when the banner or the form is close, whichever comes first. */
+function showSlotsWhenNeeded(form: HTMLFormElement): void {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      void showSlots();
+    },
+    { rootMargin: '600px' },
+  );
+  observer.observe(form);
+  const banner = document.querySelector('[data-audit-banner]');
+  if (banner) observer.observe(banner);
 }
 
 /** The widget weighs more than the rest of the page, so it waits until the form is close. */
@@ -231,7 +251,6 @@ function loadTurnstileWhenNeeded(form: HTMLFormElement): void {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       observer.disconnect();
       load();
-      void showSlots(form);
     },
     { rootMargin: '600px' },
   );
@@ -243,6 +262,7 @@ const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
 if (form) {
   form.noValidate = true;
   loadTurnstileWhenNeeded(form);
+  showSlotsWhenNeeded(form);
   syncAuditFields(form);
   form.addEventListener('change', ({ target }) => {
     if (target instanceof HTMLInputElement && target.name === 'audit') syncAuditFields(form);

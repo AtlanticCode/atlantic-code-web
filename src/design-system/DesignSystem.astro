@@ -44,7 +44,7 @@ const FIXED = [
 ];
 const GRADIENTS = [
   ['Océano: portada e ilustraciones', 'bg-gradient-ocean'],
-  ['Brasa: acción principal', 'bg-gradient-ember'],
+  ['Brasa: acción principal y auditoría', 'bg-gradient-ember'],
   ['Superficie: paso entre secciones', 'bg-gradient-surface'],
 ];
 ---
@@ -125,6 +125,9 @@ const GRADIENTS = [
       <Button variant="secondary">Secundario</Button>
       <Button variant="quiet">Discreto</Button>
       <Button disabled>Enviando…</Button>
+      <span class="rounded-card bg-gradient-ember p-4">
+        <Button variant="onLava">Sobre lava</Button>
+      </span>
     </div>
     <div class="mb-10 flex flex-wrap gap-3">
       {TECHNOLOGIES.map((name) => (

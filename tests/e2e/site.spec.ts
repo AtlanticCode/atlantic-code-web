@@ -89,7 +89,7 @@ test('every illustration has a description', async ({ page }) => {
     const labels = await page
       .getByRole('img')
       .evaluateAll((drawings) => drawings.map((drawing) => drawing.getAttribute('aria-label')));
-    expect(labels).toHaveLength(4);
+    expect(labels).toHaveLength(5);
     for (const label of labels) expect(label?.length).toBeGreaterThan(10);
   }
 });
@@ -135,12 +135,12 @@ test('legal pages and the 404 are accessible', async ({ page }) => {
 for (const [path, cta, toggle, site, slots] of [
   [
     '/',
-    'Solicitar una auditoría',
+    'Pedir mi auditoría gratis',
     'auditoría web gratuita',
     'Dirección de tu web',
     'este mes: 3 de 5',
   ],
-  ['/en/', 'Request an audit', 'free website audit', 'Your website address', '3 of 5 audits'],
+  ['/en/', 'Get my free audit', 'free website audit', 'Your website address', '3 of 5 audits'],
 ] as const) {
   test(`${path} offers the audit and shows the free slots`, async ({ page }) => {
     await page.route('**/api/audit-slots', (route) =>
@@ -153,12 +153,34 @@ for (const [path, cta, toggle, site, slots] of [
     await page.getByRole('link', { name: cta }).click();
     await expect(page.getByRole('radio', { name: new RegExp(toggle) })).toBeChecked();
     await expect(page.getByLabel(site)).toBeVisible();
-    await expect(page.getByText(slots)).toBeVisible();
+    await expect(page.locator('[data-contact-form]').getByText(slots)).toBeVisible();
+    // The link scrolls smoothly: the cards on the way are still fading in until it arrives.
+    await expect(page.locator('#contacto h2')).toBeInViewport();
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
     expect(overflow).toBe(0);
     expect(await seriousViolations(page)).toEqual([]);
+  });
+}
+
+for (const [name, reply, text] of [
+  ['free slots', { json: { free: 2, total: 5 } }, 'Plazas libres este mes: 2 de 5'],
+  ['a full month', { json: { free: 0, total: 5 } }, 'Mes completo: entras en la cola'],
+  ['no answer', { status: 503 }, '5 auditorías gratis al mes'],
+] as const) {
+  test(`the audit banner shows its slots with ${name}`, async ({ page }) => {
+    let requests = 0;
+    await page.route('**/api/audit-slots', (route) => {
+      requests += 1;
+      return route.fulfill(reply);
+    });
+    await page.goto('/');
+    await page.locator('[data-audit-banner]').scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-audit-banner] [data-slots]')).toHaveText(text);
+    await page.locator('#contacto').scrollIntoViewIfNeeded();
+    await expect(page.locator('.cf-turnstile input').first()).toBeAttached();
+    expect(requests).toBe(1);
   });
 }
 
@@ -171,7 +193,7 @@ test('an audit request reports the assigned month', async ({ page }) => {
   // A click made while the page is still scrolling smoothly to the form gets lost.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await page.getByRole('link', { name: 'Solicitar una auditoría' }).click();
+  await page.getByRole('link', { name: 'Pedir mi auditoría gratis' }).click();
   await page.getByRole('button', { name: 'Pedir auditoría' }).click();
   await expect(page.getByLabel('Nombre de la empresa')).toBeFocused();
 
