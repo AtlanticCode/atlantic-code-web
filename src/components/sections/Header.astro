@@ -22,6 +22,15 @@ const links = (['services', 'process', 'stack', 'contact'] as const).map((key) =
     <a class="header__home" href={home} aria-label={t.common.homeLink}>
       <Logo />
     </a>
+    <nav class="header__nav" aria-label={t.nav.label}>
+      <ul>
+        {links.map(({ href, label }) => (
+          <li>
+            <a href={href}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
     <LanguageSwitch
       locale={locale}
       page={page}
@@ -40,15 +49,6 @@ const links = (['services', 'process', 'stack', 'contact'] as const).map((key) =
         </ul>
       </nav>
     </details>
-    <nav class="header__nav" aria-label={t.nav.label}>
-      <ul>
-        {links.map(({ href, label }) => (
-          <li>
-            <a href={href}>{label}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
   </Container>
 </header>
 
@@ -90,13 +90,31 @@ const links = (['services', 'process', 'stack', 'contact'] as const).map((key) =
 
   summary {
     display: flex;
-    justify-content: flex-end;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.375rem;
     min-width: 2.75rem;
     min-height: 2.75rem;
     font-weight: 600;
     cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Chevron: points down while closed and up while open. */
+  summary::after {
+    width: 0.5rem;
+    height: 0.5rem;
+    border: solid var(--foam);
+    border-width: 0 2px 2px 0;
+    content: '';
+    transform: translateY(-25%) rotate(45deg);
+  }
+
+  [open] > summary::after {
+    transform: translateY(25%) rotate(225deg);
   }
 
   li a {
@@ -111,14 +129,28 @@ const links = (['services', 'process', 'stack', 'contact'] as const).map((key) =
     text-decoration: underline;
   }
 
-  /* The narrowest phones: tighter language links keep everything on one row. */
-  @media (width < 24rem) {
-    .header :global(.header__row) {
-      column-gap: 0.25rem;
-    }
-
+  /* Phones: tighter language links keep everything on one row. */
+  @media (width < 28rem) {
     .header :global(nav a[hreflang]) {
       min-width: 1.75rem;
+    }
+  }
+
+  @media (width < 22rem) {
+    .header :global(.header__row) {
+      column-gap: 0;
+    }
+
+    .header :global(.logo__name) {
+      font-size: 1rem;
+    }
+  }
+
+  @media (width >= 28rem) {
+    summary {
+      padding-inline: 0.75rem;
+      border: 1px solid var(--on-deep-muted);
+      border-radius: 0.25rem;
     }
   }
 
@@ -129,16 +161,11 @@ const links = (['services', 'process', 'stack', 'contact'] as const).map((key) =
 
     .header__nav {
       display: block;
-      order: -1;
     }
 
     .header__nav ul {
       display: flex;
       column-gap: var(--space-3);
-    }
-
-    .header__home {
-      order: -2;
     }
   }
 </style>
