@@ -80,7 +80,6 @@
   --animate-tide: tide 3.6s var(--ease-tide) both;
   --animate-ignite: ignite 1.6s 1.4s var(--ease-tide) both;
   --animate-flow: flow 2s 1.6s var(--ease-tide) both;
-  --animate-reveal: reveal 300ms var(--ease-tide) both;
 
   @keyframes dawn {
     from {
@@ -107,13 +106,6 @@
     from {
       opacity: 0;
       transform: scaleY(0);
-    }
-  }
-
-  @keyframes reveal {
-    from {
-      opacity: 0;
-      transform: translateY(0.5rem);
     }
   }
 }
