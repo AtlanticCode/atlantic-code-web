@@ -1,86 +1,55 @@
 ---
 import { SECTION_IDS, type Dictionary } from '../../i18n';
-import Container from '../ui/Container.astro';
 import Heading from '../ui/Heading.astro';
+import Section from '../ui/Section.astro';
+import ZigzagLine from '../ui/ZigzagLine.astro';
 
 interface Props {
   dictionary: Dictionary;
 }
-const { dictionary: t } = Astro.props;
+const { process: t } = Astro.props.dictionary;
+const last = t.steps.length - 1;
 ---
 
-<section class="section process" id={SECTION_IDS.process} aria-labelledby="process-title">
-  <Container>
-    <Heading level={2} id="process-title">
-      {t.process.title}
-    </Heading>
-    <ol>
-      {t.process.steps.map((step, index) => (
-        <li>
-          <span class="marker" aria-hidden="true">
+<Section id={SECTION_IDS.process} labelledby="process-title" tone="panel">
+  <Heading level={2} id="process-title">
+    {t.title}
+  </Heading>
+  <ol class="m-0 grid list-plain p-0 lg:grid-cols-4">
+    {t.steps.map(({ title, text }, index) => (
+      <li class="flex gap-4 lg:flex-col">
+        <div class="flex flex-none flex-col items-center gap-2 lg:flex-row">
+          <span
+            class:list={[
+              'grid h-10 w-11 flex-none place-items-center font-mono font-semibold [clip-path:polygon(25%_0,75%_0,100%_50%,75%_100%,25%_100%,0_50%)]',
+              index === last ? 'bg-lava text-on-lava' : 'bg-brand text-surface',
+            ]}
+            aria-hidden="true"
+          >
             {index + 1}
           </span>
-          <Heading level={3}>{step.title}</Heading>
-          <p>{step.text}</p>
-        </li>
-      ))}
-    </ol>
-  </Container>
-</section>
-
-<style>
-  .process {
-    background: var(--bg-2);
-  }
-
-  ol {
-    display: grid;
-    gap: var(--space-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  li {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: var(--space-2);
-    align-content: start;
-  }
-
-  .marker {
-    display: grid;
-    grid-row: span 2;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.5rem;
-    background: var(--brand);
-    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
-    color: var(--bg);
-    font: 600 1rem var(--font-mono);
-  }
-
-  li:last-child .marker {
-    background: var(--lava);
-    color: var(--on-lava);
-  }
-
-  p {
-    margin-block: var(--space-1) 0;
-  }
-
-  @media (width >= 56rem) {
-    ol {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    li {
-      grid-template-columns: 1fr;
-      row-gap: var(--space-2);
-    }
-
-    .marker {
-      grid-row: auto;
-    }
-  }
-</style>
+          {index < last && (
+            <>
+              <ZigzagLine
+                id={`step-down-${String(index)}`}
+                direction="down"
+                class="grow lg:hidden"
+              />
+              <ZigzagLine
+                id={`step-across-${String(index)}`}
+                direction="across"
+                class="mr-2 hidden min-w-0 flex-1 lg:block"
+              />
+            </>
+          )}
+        </div>
+        <div class="pb-10 lg:pr-8 lg:pb-0">
+          <Heading level={3} class="pt-1 lg:pt-0">
+            {title}
+          </Heading>
+          <p class="mt-2 mb-0">{text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</Section>

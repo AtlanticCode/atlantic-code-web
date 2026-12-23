@@ -19,7 +19,7 @@ export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'Site owner',
         paragraphs: [
-          'Owner: Atlantic Code, tax ID 42210834S.',
+          `Owner: ${SITE.legalName} (Atlantic Code), tax ID 42210834S.`,
           'Address: Calle Diego de Alcalá, 49, Local, 35110 Vecindario, Las Palmas (Gran Canaria).',
           `Contact: ${SITE.email}.`,
         ],
@@ -64,7 +64,7 @@ export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
       {
         heading: 'Data controller',
         paragraphs: [
-          `Atlantic Code, tax ID 42210834S, address Calle Diego de Alcalá, 49, Local, 35110 Vecindario, Las Palmas (Gran Canaria). Contact: ${SITE.email}.`,
+          `${SITE.legalName} (Atlantic Code), tax ID 42210834S, address Calle Diego de Alcalá, 49, Local, 35110 Vecindario, Las Palmas (Gran Canaria). Contact: ${SITE.email}.`,
         ],
       },
       {
@@ -74,7 +74,7 @@ export const legalEn: { notice: LegalDocument; privacy: LegalDocument } = {
           'Your name, email and message are needed to reply: without them I cannot deal with your enquiry. An audit needs your company name, email and website.',
           'To block automated submissions, Cloudflare Turnstile loads when you get close to the form and processes your IP address and technical data about your browser and connection. Cloudflare does this on my behalf to protect this site, and as a controller in its own right when it uses those signals to improve its bot detection. More at cloudflare.com/turnstile-privacy-policy.',
           'The server keeps technical logs of requests to the form, including your IP address, to detect errors and abuse.',
-          'If you request a free audit, I process your company name, your email and your website address. The request is stored in a database to order the monthly queue. If you ask for news, I use your email to send them.',
+          'If you request a free audit, I process your company name, your email and your website address. The request is stored in a database to order the monthly queue. If you ask for news, I use your email to send it.',
         ],
       },
       {

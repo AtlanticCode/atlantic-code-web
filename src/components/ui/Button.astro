@@ -2,43 +2,41 @@
 interface Props {
   href?: string;
   type?: 'button' | 'submit';
+  /** One primary per screen area: it is the only solid lava surface. */
+  variant?: 'primary' | 'secondary' | 'quiet';
+  disabled?: boolean;
+  class?: string;
 }
-const { href, type = 'button' } = Astro.props;
+const {
+  href,
+  type = 'button',
+  variant = 'primary',
+  disabled = false,
+  class: className,
+} = Astro.props;
+
+const VARIANTS = {
+  primary:
+    'bg-gradient-ember bg-[length:160%_100%] text-on-lava shadow-raised hover:bg-[position:100%_0]',
+  secondary: 'bg-ocean text-surface shadow-control hover:bg-brand',
+  quiet:
+    'border border-current text-ocean hover:bg-panel in-[.on-deep]:text-on-deep in-[.on-deep]:hover:bg-deep-2',
+};
+const classes = [
+  'inline-flex min-h-12 cursor-pointer items-center justify-center rounded-control px-6 font-body text-body font-bold no-underline',
+  'motion-safe:transition-[translate] not-disabled:active:translate-y-px not-disabled:motion-safe:hover:not-active:-translate-y-0.5',
+  'disabled:cursor-progress disabled:opacity-70',
+  VARIANTS[variant],
+  className,
+];
 ---
 
 {href ? (
-  <a class="button" href={href}>
+  <a class:list={classes} href={href}>
     <slot />
   </a>
 ) : (
-  <button class="button" type={type}>
+  <button class:list={classes} type={type} disabled={disabled}>
     <slot />
   </button>
 )}
-
-<style>
-  .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 3rem;
-    padding: 0 var(--space-3);
-    border: 0;
-    border-radius: 0.25rem;
-    background: var(--lava);
-    color: var(--on-lava);
-    font: 700 var(--text-body) var(--font-body);
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  .button:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-  }
-
-  .button:disabled {
-    cursor: progress;
-    opacity: 0.7;
-  }
-</style>

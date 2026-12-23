@@ -24,9 +24,11 @@ export const es = {
   hero: {
     eyebrow: 'Software hecho en Canarias',
     title: 'Apps y webs a medida para pymes y autónomos',
+    titleAccent: 'a medida',
     subtitle:
-      'También sistemas a medida. Hablamos claro, acordamos precio y plazo antes de empezar, y ves los avances cada semana.',
+      'Hablas directamente conmigo, acordamos precio y plazo antes de empezar y ves los avances cada semana.',
     cta: 'Hablemos de tu proyecto',
+    secondaryCta: 'Ver servicios',
     imageAlt: 'Volcán geométrico que sale del océano, con una brasa naranja sobre la cima',
   },
   services: {
@@ -48,6 +50,14 @@ export const es = {
         imageAlt: 'Red de hexágonos conectados',
       },
     ],
+    included: {
+      title: 'En todos los proyectos',
+      items: [
+        { title: 'Trato directo', text: 'Hablas siempre conmigo, sin intermediarios.' },
+        { title: 'Todo por escrito', text: 'Precio, plazo y alcance, antes de empezar.' },
+        { title: 'Ayuda tras la entrega', text: 'Mantenimiento cuando lo necesites.' },
+      ],
+    },
   },
   process: {
     title: 'Cómo trabajo',
@@ -93,8 +103,13 @@ export const es = {
       submit: 'Enviar consulta',
       sending: 'Enviando…',
       noscript: 'El formulario necesita JavaScript para comprobar que no eres un robot.',
+      choice: {
+        legend: '¿Qué necesitas?',
+        project: 'Contarte un proyecto',
+        audit: 'Una auditoría web gratuita',
+      },
       audit: {
-        toggle: 'Quiero solicitar una auditoría web gratuita',
+        submit: 'Pedir auditoría',
         company: 'Nombre de la empresa',
         siteUrl: 'Dirección de tu web',
         owner: 'La web es mía o tengo autorización para pedir su auditoría.',

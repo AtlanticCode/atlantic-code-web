@@ -1,0 +1,25 @@
+---
+import Container from './Container.astro';
+
+interface Props {
+  id?: string;
+  /** The id of the heading that names the section. */
+  labelledby: string;
+  tone?: 'surface' | 'panel' | 'gradient';
+  compact?: boolean;
+  class?: string;
+}
+const { id, labelledby, tone = 'surface', compact = false, class: className } = Astro.props;
+
+const TONES = { surface: 'bg-surface', panel: 'bg-panel', gradient: 'bg-gradient-surface' };
+---
+
+<section
+  id={id}
+  aria-labelledby={labelledby}
+  class:list={['scroll-mt-4', TONES[tone], compact ? 'py-10' : 'py-16 lg:py-24']}
+>
+  <Container class={className ?? ''}>
+    <slot />
+  </Container>
+</section>

@@ -11,10 +11,11 @@ const { locale, page, label, names } = Astro.props;
 ---
 
 <nav aria-label={label}>
-  <ul>
+  <ul class="m-0 flex list-plain gap-1 p-0">
     {LOCALES.map((option) => (
       <li>
         <a
+          class="grid min-h-11 min-w-7 place-items-center font-mono text-small font-semibold text-inherit no-underline decoration-foam decoration-2 underline-offset-8 hover:underline aria-[current]:underline xs:min-w-11"
           href={PAGE_PATHS[page][option]}
           hreflang={option}
           lang={option}
@@ -27,28 +28,3 @@ const { locale, page, label, names } = Astro.props;
     ))}
   </ul>
 </nav>
-
-<style>
-  ul {
-    display: flex;
-    gap: 0.25rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  a {
-    display: grid;
-    place-items: center;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    font: 600 var(--text-small) var(--font-mono);
-    color: inherit;
-    text-decoration: none;
-  }
-
-  a[aria-current] {
-    text-decoration: underline 2px var(--foam);
-    text-underline-offset: 0.5em;
-  }
-</style>

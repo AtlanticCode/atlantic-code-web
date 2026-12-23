@@ -149,7 +149,7 @@ describe('handler', () => {
 
   it('accepts but drops a filled honeypot', async () => {
     const deps = dependencies();
-    const result = await handleContact(request({ ...VALID, website: 'spam' }), deps);
+    const result = await handleContact(request({ ...VALID, reference: 'spam' }), deps);
     expect(result.ok).toBe(true);
     expect(deps.mailer.send).not.toHaveBeenCalled();
   });

@@ -25,6 +25,8 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - name: The design system page stays out of production
+        run: test -d .cloudflare/output && test -z "$(find .cloudflare/output -path '*design-system*')"
       - run: npx playwright install --with-deps chromium
       - run: cp .dev.vars.example .dev.vars
       - run: npm run test:e2e

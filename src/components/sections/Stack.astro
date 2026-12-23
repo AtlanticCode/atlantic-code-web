@@ -1,80 +1,34 @@
 ---
-import AstroLogo from '../../assets/icons/astro.svg';
-import Cloudflare from '../../assets/icons/cloudflare.svg';
-import Dart from '../../assets/icons/dart.svg';
-import Flutter from '../../assets/icons/flutter.svg';
-import Kotlin from '../../assets/icons/kotlin.svg';
-import NextJs from '../../assets/icons/nextdotjs.svg';
-import SpringBoot from '../../assets/icons/springboot.svg';
 import { TECHNOLOGIES } from '../../config/site';
 import { SECTION_IDS, type Dictionary } from '../../i18n';
-import Container from '../ui/Container.astro';
+import Badge from '../ui/Badge.astro';
 import Heading from '../ui/Heading.astro';
+import Icon from '../ui/Icon.astro';
+import Section from '../ui/Section.astro';
 
 interface Props {
   dictionary: Dictionary;
 }
 const { dictionary: t } = Astro.props;
-
-// Typed by name, so a new technology without an icon fails the type check.
-const ICONS: Record<(typeof TECHNOLOGIES)[number], typeof Flutter> = {
-  Flutter,
-  Dart,
-  Kotlin,
-  'Spring Boot': SpringBoot,
-  Astro: AstroLogo,
-  'Next.js': NextJs,
-  Cloudflare,
-};
 ---
 
-<section class="section" id={SECTION_IDS.stack} aria-labelledby="stack-title">
-  <Container>
-    <Heading level={2} id="stack-title">
-      {t.stack.title}
-    </Heading>
-    <ul>
-      {TECHNOLOGIES.map((name) => {
-        const Icon = ICONS[name];
-        return (
-          <li>
-            <Icon width="24" height="24" fill="currentColor" aria-hidden="true" class="icon" />
-            {name}
-          </li>
-        );
-      })}
-    </ul>
-  </Container>
-</section>
-
-<style>
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font: 300 clamp(1.5rem, 1rem + 2vw, 2.25rem) / 1.5 var(--font-display);
-  }
-
-  li {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  li :global(.icon) {
-    flex: none;
-    width: 0.875em;
-    height: 0.875em;
-    color: var(--ocean);
-  }
-
-  @media (width >= 56rem) {
-    ul {
-      display: grid;
-      grid-template-columns: repeat(4, max-content);
-    }
-  }
-</style>
+<Section
+  id={SECTION_IDS.stack}
+  labelledby="stack-title"
+  compact
+  class="grid gap-6 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-12"
+>
+  <Heading level={2} id="stack-title" class="mb-0">
+    {t.stack.title}
+  </Heading>
+  <ul class="m-0 flex list-plain flex-wrap gap-3 p-0">
+    {TECHNOLOGIES.map((name) => (
+      <li>
+        <Badge>
+          <Icon name={name} class="text-ocean" />
+          {name}
+        </Badge>
+      </li>
+    ))}
+  </ul>
+</Section>

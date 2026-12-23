@@ -19,15 +19,15 @@ type Field = HTMLInputElement | HTMLTextAreaElement;
 const FIELD_NAMES = ['name', 'email', 'message', 'consent'];
 const AUDIT_FIELD_NAMES = ['company', 'siteUrl', 'email', 'consent', 'owner'];
 
-function auditBox(form: HTMLFormElement): HTMLInputElement | null {
-  return form.querySelector<HTMLInputElement>('[name="audit"]');
+function auditOption(form: HTMLFormElement): HTMLInputElement | null {
+  return form.querySelector<HTMLInputElement>('[name="audit"][value="on"]');
 }
 
 function isAudit(form: HTMLFormElement): boolean {
-  return auditBox(form)?.checked ?? false;
+  return auditOption(form)?.checked ?? false;
 }
 
-/** Keeps what screen readers announce as required in step with the audit box. */
+/** Keeps what screen readers announce as required in step with the chosen option. */
 function syncAuditFields(form: HTMLFormElement): void {
   const audit = isAudit(form);
   for (const name of ['company', 'siteUrl', 'owner', 'name', 'message']) {
@@ -56,6 +56,14 @@ function showError(form: HTMLFormElement, field: Field, invalid: boolean): void 
   field.setAttribute('aria-invalid', String(invalid));
 }
 
+/** While correcting, an error goes away as soon as the value is right; none appears early. */
+function clearFixedError(form: HTMLFormElement, target: EventTarget | null): void {
+  const field = fieldsOf(form).find((candidate) => candidate === target);
+  if (field?.getAttribute('aria-invalid') === 'true' && isValid(field)) {
+    showError(form, field, false);
+  }
+}
+
 function markInvalid(form: HTMLFormElement, isInvalid: (field: Field) => boolean): boolean {
   const invalid = fieldsOf(form).filter((field) => {
     const bad = isInvalid(field);
@@ -64,6 +72,26 @@ function markInvalid(form: HTMLFormElement, isInvalid: (field: Field) => boolean
   });
   invalid[0]?.focus();
   return invalid.length > 0;
+}
+
+type Tone = 'sending' | 'success' | 'error';
+
+function clearStatus(status: HTMLElement): void {
+  for (const box of status.querySelectorAll<HTMLElement>('[data-tone]')) {
+    box.hidden = true;
+    const text = box.querySelector('[data-text]');
+    if (text) text.textContent = '';
+  }
+}
+
+function showStatus(status: HTMLElement, tone: Tone, message = ''): void {
+  clearStatus(status);
+  const box = status.querySelector<HTMLElement>(`[data-tone="${tone}"]`);
+  const text = box?.querySelector('[data-text]');
+  if (!box || !text) return;
+  text.textContent = message;
+  box.hidden = false;
+  if (tone !== 'sending') status.focus();
 }
 
 interface Reply {
@@ -116,12 +144,11 @@ function handleReply(form: HTMLFormElement, reply: Reply, status: HTMLElement): 
     form.reset();
     syncAuditFields(form);
     void showSlots(form);
-    status.textContent = successText(form, reply);
-    status.focus();
+    showStatus(status, 'success', successText(form, reply));
     return;
   }
   if (reply.code === 'invalid') {
-    status.textContent = '';
+    clearStatus(status);
     if (markInvalid(form, (field) => reply.fields?.includes(field.name) ?? false)) return;
   }
   const keys: Record<string, string> = {
@@ -131,23 +158,23 @@ function handleReply(form: HTMLFormElement, reply: Reply, status: HTMLElement): 
     full: 'fullError',
     pending: 'pendingAuditError',
   };
-  status.textContent = form.dataset[keys[reply.code ?? ''] ?? 'serverError'] ?? '';
-  status.focus();
+  showStatus(status, 'error', form.dataset[keys[reply.code ?? ''] ?? 'serverError']);
 }
 
 async function submit(form: HTMLFormElement): Promise<void> {
   const status = form.querySelector<HTMLElement>('[data-status]');
   const button = form.querySelector('button');
-  if (!status || !button || markInvalid(form, (field) => !isValid(field))) return;
+  if (!status || !button) return;
+  clearStatus(status);
+  if (markInvalid(form, (field) => !isValid(field))) return;
   // Sending without a token would only be rejected, and resetting would restart the check.
   if (!new FormData(form).get('cf-turnstile-response')) {
-    status.textContent = form.dataset['pending'] ?? '';
-    status.focus();
+    showStatus(status, 'error', form.dataset['pending']);
     return;
   }
 
   button.disabled = true;
-  status.textContent = form.dataset['sending'] ?? '';
+  showStatus(status, 'sending', form.dataset['sending']);
   try {
     handleReply(form, await post(form), status);
   } catch (error) {
@@ -217,14 +244,17 @@ if (form) {
   form.noValidate = true;
   loadTurnstileWhenNeeded(form);
   syncAuditFields(form);
-  auditBox(form)?.addEventListener('change', () => {
-    syncAuditFields(form);
+  form.addEventListener('change', ({ target }) => {
+    if (target instanceof HTMLInputElement && target.name === 'audit') syncAuditFields(form);
   });
   document.querySelector('[data-audit-link]')?.addEventListener('click', () => {
-    const box = auditBox(form);
-    if (!box) return;
-    box.checked = true;
+    const option = auditOption(form);
+    if (!option) return;
+    option.checked = true;
     syncAuditFields(form);
+  });
+  form.addEventListener('input', (event) => {
+    clearFixedError(form, event.target);
   });
   form.addEventListener('submit', (event) => {
     event.preventDefault();

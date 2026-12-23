@@ -1,0 +1,217 @@
+---
+// Internal sample page: only served in development and tests (astro.config.ts), so its texts
+// do not live in src/i18n.
+import HeroScene from '../components/sections/HeroScene.astro';
+import ServiceArt from '../components/sections/ServiceArt.astro';
+import Alert from '../components/ui/Alert.astro';
+import Badge from '../components/ui/Badge.astro';
+import Button from '../components/ui/Button.astro';
+import Checkbox from '../components/ui/Checkbox.astro';
+import ChoiceGroup from '../components/ui/ChoiceGroup.astro';
+import FeatureItem from '../components/ui/FeatureItem.astro';
+import FormField from '../components/ui/FormField.astro';
+import Heading from '../components/ui/Heading.astro';
+import Icon from '../components/ui/Icon.astro';
+import Logo from '../components/ui/Logo.astro';
+import Section from '../components/ui/Section.astro';
+import ServiceCard from '../components/ui/ServiceCard.astro';
+import ZigzagLine from '../components/ui/ZigzagLine.astro';
+import { TECHNOLOGIES } from '../config/site';
+import { es } from '../i18n/es';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const ARTWORK = ['apps', 'web', 'backend'] as const;
+
+const THEMED = [
+  ['Superficie', 'bg-surface'],
+  ['Panel', 'bg-panel'],
+  ['Elevado', 'bg-raised'],
+  ['Texto', 'bg-ink'],
+  ['Texto secundario', 'bg-muted'],
+  ['Marca', 'bg-brand'],
+  ['Océano', 'bg-ocean'],
+  ['Lava texto', 'bg-lava-text'],
+];
+const FIXED = [
+  ['Abismo', 'bg-abyss'],
+  ['Azul atlántico', 'bg-deep'],
+  ['Azul claro', 'bg-deep-2'],
+  ['Laguna', 'bg-lagoon'],
+  ['Espuma', 'bg-foam'],
+  ['Lava', 'bg-lava'],
+  ['Resplandor', 'bg-glow'],
+  ['Arena', 'bg-sand'],
+];
+const GRADIENTS = [
+  ['Océano: portada e ilustraciones', 'bg-gradient-ocean'],
+  ['Brasa: acción principal', 'bg-gradient-ember'],
+  ['Superficie: paso entre secciones', 'bg-gradient-surface'],
+];
+---
+
+<BaseLayout
+  locale="es"
+  page="home"
+  title="Design system · Atlantic Code"
+  description="Muestra interna"
+  noindex
+  errorPage
+>
+  <Section labelledby="ds-title">
+    <Heading level={1} id="ds-title">
+      Design system
+    </Heading>
+    <p class="text-lead text-muted">
+      Amanecer sobre el volcán: superficies tranquilas y un solo momento con luz.
+    </p>
+  </Section>
+
+  <Section labelledby="ds-colour" tone="panel">
+    <Heading level={2} id="ds-colour">
+      Color
+    </Heading>
+    {[THEMED, FIXED].map((group, index) => (
+      <>
+        <Heading level={3} class="mb-4">
+          {index === 0 ? 'Cambian con el tema' : 'Fijos'}
+        </Heading>
+        <ul class="m-0 mb-10 grid list-plain grid-cols-2 gap-4 p-0 md:grid-cols-4">
+          {group.map(([name, color]) => (
+            <li>
+              <div class:list={['h-20 rounded-card border border-line', color]} />
+              <span class="text-small">{name}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
+    <Heading level={3} class="mb-4">
+      Degradados
+    </Heading>
+    <ul class="m-0 grid list-plain gap-4 p-0 md:grid-cols-3">
+      {GRADIENTS.map(([name, gradient]) => (
+        <li>
+          <div class:list={['h-32 rounded-card border border-line', gradient]} />
+          <span class="text-small">{name}</span>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section labelledby="ds-type">
+    <Heading level={2} id="ds-type">
+      Tipografía
+    </Heading>
+    <div class="grid gap-6">
+      <p class="m-0 max-w-none font-display text-display font-bold text-brand">Portada, Sora 700</p>
+      <p class="m-0 font-display text-h1 font-bold text-brand">Título 1</p>
+      <p class="m-0 font-display text-h2 font-bold text-brand">Título 2</p>
+      <p class="m-0 font-display text-h3 font-semibold text-brand">Título 3</p>
+      <p class="m-0 text-lead">Entradilla, Source Sans 3. Te explico cada paso sin tecnicismos.</p>
+      <p class="m-0">Cuerpo. Cada semana te enseño lo que llevo hecho y ajustamos juntos.</p>
+      <p class="m-0 text-small text-muted">Pequeño. Notas y ayudas de formulario.</p>
+      <p class="m-0 font-mono text-label font-semibold tracking-[0.12em] uppercase">
+        Lema, JetBrains Mono
+      </p>
+    </div>
+  </Section>
+
+  <Section labelledby="ds-actions" tone="panel">
+    <Heading level={2} id="ds-actions">
+      Acciones y etiquetas
+    </Heading>
+    <div class="mb-10 flex flex-wrap items-center gap-4">
+      <Button>Principal</Button>
+      <Button variant="secondary">Secundario</Button>
+      <Button variant="quiet">Discreto</Button>
+      <Button disabled>Enviando…</Button>
+    </div>
+    <div class="mb-10 flex flex-wrap gap-3">
+      {TECHNOLOGIES.map((name) => (
+        <Badge>
+          <Icon name={name} class="text-ocean" />
+          {name}
+        </Badge>
+      ))}
+    </div>
+    <div class="flex flex-wrap items-center gap-10">
+      <Logo tagline="Software hecho en Canarias" />
+      <span class="on-deep rounded-card bg-gradient-ocean p-6">
+        <Logo tagline="Software hecho en Canarias" />
+      </span>
+    </div>
+  </Section>
+
+  <Section labelledby="ds-cards">
+    <Heading level={2} id="ds-cards">
+      Tarjetas y lista de entrega
+    </Heading>
+    <ul class="m-0 mb-12 grid list-plain gap-6 p-0 md:grid-cols-2">
+      {es.services.items.map(({ title, text, imageAlt }, index) => (
+        <ServiceCard title={title} featured={index === 2}>
+          <ServiceArt slot="art" name={ARTWORK[index] ?? 'web'} label={imageAlt} />
+          {text}
+        </ServiceCard>
+      ))}
+    </ul>
+    <ul class="m-0 grid list-plain gap-6 p-0 md:grid-cols-3">
+      <FeatureItem title="Trato directo">Hablas conmigo, sin intermediarios.</FeatureItem>
+      <FeatureItem title="Precio y plazo">Los acordamos antes de empezar.</FeatureItem>
+      <FeatureItem title="Avances cada semana">Ves lo que llevo hecho y ajustamos.</FeatureItem>
+    </ul>
+  </Section>
+
+  <Section labelledby="ds-form" tone="panel" class="grid gap-x-16 lg:grid-cols-2">
+    <div>
+      <Heading level={2} id="ds-form">
+        Formulario
+      </Heading>
+      <ChoiceGroup
+        name="choice"
+        legend="¿Qué necesitas?"
+        options={[
+          { value: '', label: 'Contarte un proyecto' },
+          { value: 'on', label: 'Una auditoría web gratuita' },
+        ]}
+      />
+      <FormField
+        name="name"
+        label="Nombre"
+        error="Escribe tu nombre (entre 2 y 80 caracteres)."
+        minlength={2}
+        maxlength={80}
+      />
+      <FormField
+        name="message"
+        type="textarea"
+        label="Mensaje"
+        hint="Cuéntame brevemente qué necesitas."
+        error=""
+        minlength={10}
+        maxlength={3000}
+      />
+      <Checkbox name="sample" label="Quiero recibir novedades (opcional)." />
+    </div>
+    <div class="grid content-start gap-4">
+      <Heading level={2}>Avisos</Heading>
+      <Alert tone="success">Gracias, te respondo en un día laborable.</Alert>
+      <Alert tone="error">No se ha podido enviar. Inténtalo de nuevo o escríbeme por correo.</Alert>
+    </div>
+  </Section>
+
+  <Section labelledby="ds-motion">
+    <Heading level={2} id="ds-motion">
+      Movimiento y firma
+    </Heading>
+    <p>
+      La escena se anima una vez, en menos de 5 segundos, y se queda quieta. Con las animaciones
+      desactivadas aparece ya terminada. Al bajar, el volcán se hunde un poco tras el mar y las
+      tarjetas suben 16 px. El zigzag solo se usa en la orilla y en los pasos.
+    </p>
+    <ZigzagLine id="ds-line" direction="across" class="mb-10 block w-full" />
+    <div class="relative isolate h-96 overflow-hidden rounded-panel bg-gradient-ocean">
+      <HeroScene label="Volcán geométrico que sale del océano" />
+      <div class="zigzag-edge absolute inset-x-0 bottom-0 text-surface" aria-hidden="true"></div>
+    </div>
+  </Section>
+</BaseLayout>
