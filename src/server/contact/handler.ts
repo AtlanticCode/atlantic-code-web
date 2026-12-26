@@ -25,7 +25,7 @@ export type ContactResult =
   | {
       ok: false;
       status: 400 | 403 | 405 | 409 | 413 | 415 | 502;
-      code: 'invalid' | 'turnstile' | 'server' | 'duplicate' | 'pending' | 'full';
+      code: 'invalid' | 'turnstile' | 'server' | 'duplicate' | 'full';
       locale: Locale;
       fields?: string[];
     };
