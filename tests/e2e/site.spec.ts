@@ -16,9 +16,19 @@ function collectCspErrors(page: Page): string[] {
   return errors;
 }
 
-for (const [path, lang, title] of [
-  ['/', 'es', 'Apps y webs a medida para pymes y autónomos'],
-  ['/en/', 'en', 'Custom apps and websites for small businesses and freelancers'],
+for (const [path, lang, heading, title] of [
+  [
+    '/',
+    'es',
+    'Apps y webs a medida para pymes y autónomos',
+    'Apps y webs a medida en Canarias · Atlantic Code',
+  ],
+  [
+    '/en/',
+    'en',
+    'Custom apps and websites for small businesses and freelancers',
+    'Custom apps and websites in the Canaries · Atlantic Code',
+  ],
 ] as const) {
   test(`${path} loads in ${lang} without CSP errors or overflow`, async ({ page }) => {
     const cspErrors = collectCspErrors(page);
@@ -26,7 +36,8 @@ for (const [path, lang, title] of [
 
     expect(response?.headers()['content-security-policy']).toContain("default-src 'self'");
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    await expect(page).toHaveTitle(title);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
