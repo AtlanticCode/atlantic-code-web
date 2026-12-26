@@ -21,7 +21,7 @@ npm run format:check
 npm run lint
 npm run check
 npm test
-npx playwright install chromium   # solo la primera vez
+npx playwright install chromium webkit firefox   # la primera vez y al actualizar Playwright
 npm run test:e2e                  # compila, arranca y prueba
 npm audit --audit-level=high
 ```
@@ -32,10 +32,11 @@ Lo hace la integración de Cloudflare con el repositorio. La configuración inic
 
 ## Cambiar cosas habituales
 
-| Qué                                              | Dónde                                            |
-| ------------------------------------------------ | ------------------------------------------------ |
-| Textos                                           | `src/i18n/es.ts`, `en.ts` y `src/i18n/legal/`    |
-| Correo, dominio, token de analítica, tecnologías | `src/config/site.ts`                             |
-| Colores y escala                                 | `src/styles/tokens.css`                          |
-| Imagen para redes                                | `node scripts/build-og-image.mjs`                |
-| Ilustraciones                                    | skill `agy-images`; registro en `docs/IMAGES.md` |
+| Qué                                              | Dónde                                                                            |
+| ------------------------------------------------ | -------------------------------------------------------------------------------- |
+| Textos                                           | `src/i18n/es.ts`, `en.ts` y `src/i18n/legal/`                                    |
+| Correo, dominio, token de analítica, tecnologías | `src/config/site.ts`                                                             |
+| Colores y escala                                 | `src/styles/tokens.css`                                                          |
+| Imagen para redes                                | `node scripts/build-og-image.mjs`                                                |
+| Ilustraciones de la interfaz                     | SVG propios: `HeroScene`, `ServiceArt` y `AuditArt` en `src/components/sections` |
+| Imágenes de mapa de bits                         | skill `agy-images`; registro en `docs/IMAGES.md`                                 |

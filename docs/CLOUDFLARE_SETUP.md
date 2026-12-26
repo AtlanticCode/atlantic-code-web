@@ -1,6 +1,6 @@
 # Pasos manuales en Cloudflare
 
-Nada de esto se ha hecho todavía. Sigue el orden. Los nombres de menú pueden cambiar.
+Guía de la configuración inicial, en orden, y de las tareas periódicas (apartado 10). La web ya está publicada, pero los ajustes del panel no se pueden comprobar desde el repositorio: revísalos ahí. Los nombres de menú pueden cambiar.
 
 > **Regla de oro:** no actives Email Routing en `atlanticcode.dev` y no toques sus registros MX (`smtp.google.com`). Si alguna pantalla lo pide, **para**.
 
