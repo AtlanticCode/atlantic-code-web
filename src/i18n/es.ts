@@ -3,7 +3,7 @@ import { legalEs } from './legal/es';
 
 export const es = {
   meta: {
-    title: 'Atlantic Code · Apps y webs a medida en Canarias',
+    title: 'Apps y webs a medida en Canarias · Atlantic Code',
     description:
       'Desarrollo apps móviles, webs y backends a medida para pymes y autónomos de Canarias. Hablas directamente conmigo, con precio y plazo claros.',
   },
