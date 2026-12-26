@@ -156,7 +156,6 @@ function handleReply(form: HTMLFormElement, reply: Reply, status: HTMLElement): 
     timeout: 'timeoutError',
     duplicate: 'duplicateError',
     full: 'fullError',
-    pending: 'pendingAuditError',
   };
   showStatus(status, 'error', form.dataset[keys[reply.code ?? ''] ?? 'serverError']);
 }

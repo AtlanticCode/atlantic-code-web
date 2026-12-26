@@ -214,6 +214,49 @@ test('an audit request reports the assigned month', async ({ page }) => {
   await expect(page.getByLabel('Mensaje')).toBeVisible();
 });
 
+for (const [path, option, company, website, email, owner, consent, submit, text] of [
+  [
+    '/',
+    'Una auditoría web gratuita',
+    'Nombre de la empresa',
+    'Dirección de tu web',
+    'Correo',
+    /tengo autorización/,
+    /He leído y acepto/,
+    'Pedir auditoría',
+    'Ya hay una solicitud con esa web o ese correo.',
+  ],
+  [
+    '/en/',
+    'A free website audit',
+    'Company name',
+    'Your website address',
+    'Email',
+    /I am authorised/,
+    /I have read/,
+    'Request my audit',
+    'There is already a request for that website or email.',
+  ],
+] as const) {
+  test(`${path} gives one answer to any repeated audit request`, async ({ page }) => {
+    await page.route('**/api/contact', (route) =>
+      route.fulfill({ status: 409, json: { ok: false, code: 'duplicate' } }),
+    );
+    await page.goto(path);
+    await page.getByRole('radio', { name: option }).check();
+    await page.getByLabel(company).fill('Tienda Ana');
+    await page.getByLabel(website).fill('tienda.es');
+    await page.getByRole('textbox', { name: email }).fill('ana@example.com');
+    await page.getByRole('checkbox', { name: owner }).check();
+    await page.getByRole('checkbox', { name: consent }).check();
+    await expect(page.locator('input[name="cf-turnstile-response"]')).toHaveValue(/.+/);
+    await page.getByRole('button', { name: submit }).click();
+
+    await expect(page.getByRole('status')).toContainText(text);
+    await expect(page.getByRole('status')).toContainText(SITE.email);
+  });
+}
+
 test('the full name of the owner appears only on the legal pages', async ({ request }) => {
   for (const path of [
     '/aviso-legal/',
