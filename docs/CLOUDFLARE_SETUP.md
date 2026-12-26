@@ -115,16 +115,31 @@ La compilación en Cloudflare falla a propósito mientras falte el ID de la base
 
 Para pausar la campaña, pon `SITE.audits.enabled` en `false`.
 
-Limpieza mensual (la política promete borrar al año). Ejecútala en la consola de D1:
+**Fecha de entrega.** Si la base se creó antes de `0002_delivered_at.sql`, repite el paso 3: solo aplica las migraciones que falten. Al enviar cada informe, anótalo en la consola de D1:
+
+`UPDATE audit_requests SET delivered_at = date('now') WHERE host = '...'`
+
+Limpieza mensual (la política promete borrar un año después de entregar el informe). Las solicitudes sin entrega anotada cuentan desde su mes asignado. Ejecútala en la consola de D1:
 
 ```sql
-DELETE FROM audit_requests WHERE marketing = 0 AND month < strftime('%Y-%m', 'now', '-12 months');
-UPDATE audit_requests SET company = '' WHERE marketing = 1 AND month < strftime('%Y-%m', 'now', '-12 months');
+DELETE FROM audit_requests
+WHERE marketing = 0 AND CASE
+  WHEN delivered_at IS NULL THEN month < strftime('%Y-%m', 'now', '-12 months')
+  ELSE delivered_at <= date('now', '-1 year')
+END;
+
+UPDATE audit_requests SET company = ''
+WHERE marketing = 1 AND CASE
+  WHEN delivered_at IS NULL THEN month < strftime('%Y-%m', 'now', '-12 months')
+  ELSE delivered_at <= date('now', '-1 year')
+END;
 ```
 
-Si alguien llena la cola con webs ajenas o inventadas, o usa subdominios para repetir, borra esas filas: `DELETE FROM audit_requests WHERE email = '...'`. Antes de enviar novedades por primera vez, confirma que el correo es de quien lo pidió.
+La base no es la única copia: borra también, con el mismo plazo, los avisos de solicitud que llegaron a `info@` y los informes guardados.
 
-Para retirar un consentimiento: `UPDATE audit_requests SET marketing = 0 WHERE email = '...'`
+Si alguien llena la cola con webs ajenas o inventadas, o usa subdominios para repetir, borra esas filas: `DELETE FROM audit_requests WHERE lower(email) = lower('...')`. Antes de enviar novedades por primera vez, confirma que el correo es de quien lo pidió.
+
+Para retirar un consentimiento: `UPDATE audit_requests SET marketing = 0 WHERE lower(email) = lower('...')`
 
 ## Plan B
 
