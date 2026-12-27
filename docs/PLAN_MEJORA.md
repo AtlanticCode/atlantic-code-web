@@ -6,14 +6,16 @@ Revisión de código, UX, UI, diseño, accesibilidad, SEO, seguridad y legal. **
 
 ## Medidas en producción
 
-| Prueba                        | Resultado                                                                       |
-| ----------------------------- | ------------------------------------------------------------------------------- |
-| Lighthouse móvil, rendimiento | 7 de 8 pasadas con 100; una en ES con 84 (TBT de 630 ms, con Turnstile cargado) |
-| Lighthouse, resto             | Accesibilidad 100, SEO 100, **buenas prácticas 92** (por P1-2)                  |
-| LCP / CLS                     | 1,0 s en 7 de 8 pasadas (1,6 s en la de 84) / 0                                 |
-| axe                           | 0 fallos en portada ES/EN, legales, 404, menú abierto y formulario con errores  |
-| Cookies                       | Ninguna, tampoco con el Turnstile real                                          |
-| `npm audit`                   | 0 vulnerabilidades                                                              |
+Lighthouse 13.9.1 repetido el 2026-12-27, tres pasadas por portada (ES y EN), con el rediseño publicado y Bot Fight Mode desactivado. El resto de filas son del 2026-12-23.
+
+| Prueba                        | Resultado                                                                         |
+| ----------------------------- | --------------------------------------------------------------------------------- |
+| Lighthouse móvil, rendimiento | 100 en las 6 pasadas, TBT de 0 ms (el 23: 100 en 7 de 8 y una con 84)             |
+| Lighthouse, resto             | Accesibilidad, buenas prácticas y SEO, 100 (el 23: buenas prácticas 92, por P1-2) |
+| LCP / CLS                     | 1,2 s / 0 (el 23: 1,0 s en 7 de 8 pasadas / 0)                                    |
+| axe                           | 0 fallos en portada ES/EN, legales, 404, menú abierto y formulario con errores    |
+| Cookies                       | Ninguna, tampoco con el Turnstile real                                            |
+| `npm audit`                   | 0 vulnerabilidades                                                                |
 
 ## Qué está bien (no tocar)
 
