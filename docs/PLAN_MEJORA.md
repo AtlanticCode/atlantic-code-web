@@ -1,6 +1,6 @@
 # Plan de mejora (2026-12-23)
 
-Revisión de código, UX, UI, diseño, accesibilidad, SEO, seguridad y legal. **Hecho en código:** fase 1 (puntos 1 y 3), fase 2 (puntos 5 a 8 y los P3 de interfaz), fase 3 (punto 12 y conservación), fase 4 (punto 9 y el título del punto 11) y fase 5 (resto de P3; varios los resolvió el rediseño). **Pendiente de contenido propio:** una página por servicio (punto 11). **Pendiente en D1:** aplicar la migración `0002` y anotar cada entrega (`CLOUDFLARE_SETUP.md`, apartado 10). **Pendiente en el panel:** desactivar la inyección automática de Web Analytics antes de publicar en `main`, o las visitas se contarán dos veces.
+Revisión de código, UX, UI, diseño, accesibilidad, SEO, seguridad y legal. **Hecho en código:** fase 1 (puntos 1 y 3), fase 2 (puntos 5 a 8 y los P3 de interfaz), fase 3 (punto 12 y conservación), fase 4 (punto 9 y el título del punto 11) y fase 5 (resto de P3; varios los resolvió el rediseño). **Pendiente de contenido propio:** una página por servicio (punto 11). La migración `0002` se aplicó en D1 el 2026-12-27; queda anotar cada entrega (`CLOUDFLARE_SETUP.md`, apartado 10). **Pendiente en el panel:** desactivar la inyección automática de Web Analytics antes de publicar en `main`, o las visitas se contarán dos veces.
 
 **Veredicto:** la base es buena y no hay ningún fallo que impida usar la web. Lo urgente está en la configuración de Cloudflare y en los textos legales, no en el código. Nota técnica (escala de `impeccable`): **18/20**.
 
@@ -76,7 +76,7 @@ Cada fase es una rama desde `develop`, con commits pequeños y las comprobacione
 | 5    | `chore/mantenimiento`          | Resto de P3                     | CI completa y tests en WebKit y Firefox                                |
 | 6    | `feat/confianza`               | 10                              | Cuando haya material real                                              |
 
-La migración de la fase 3 se aplica en D1 a mano. La web no usa la columna nueva, así que no bloquea la publicación, pero hace falta antes de anotar entregas o hacer la limpieza.
+La migración de la fase 3 está aplicada en D1 desde el 2026-12-27: ya se pueden anotar entregas y usar la limpieza nueva.
 
 ## Decisiones tomadas (2026-12-23)
 
@@ -100,4 +100,4 @@ La migración de la fase 3 se aplica en D1 a mano. La web no usa la columna nuev
 
 ## Sin comprobar
 
-Lector de pantalla real, Safari en un iPhone real (los tests usan su motor, WebKit), envío real del formulario, regla de límite de peticiones, jurisdicción de la base D1 y ajustes del panel de Cloudflare.
+Lector de pantalla real, Safari en un iPhone real (los tests usan su motor, WebKit), envío real del formulario, regla de límite de peticiones y ajustes del panel de Cloudflare. La jurisdicción UE de la base D1 se comprobó el 2026-12-27.
