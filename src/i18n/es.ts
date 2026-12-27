@@ -3,7 +3,7 @@ import { legalEs } from './legal/es';
 
 export const es = {
   meta: {
-    title: 'Atlantic Code · Apps y webs a medida en Canarias',
+    title: 'Apps y webs a medida en Canarias · Atlantic Code',
     description:
       'Desarrollo apps móviles, webs y backends a medida para pymes y autónomos de Canarias. Hablas directamente conmigo, con precio y plazo claros.',
   },
@@ -130,8 +130,7 @@ export const es = {
         company: 'Escribe el nombre de la empresa (entre 2 y 80 caracteres).',
         siteUrl: 'Escribe la dirección de tu web, por ejemplo mitienda.es.',
         owner: 'Marca la casilla para confirmar que puedes pedir la auditoría.',
-        pendingAudit: 'Ya tienes una auditoría pendiente con ese correo.',
-        duplicate: 'Esa web ya tiene una auditoría solicitada.',
+        duplicate: `Ya hay una solicitud con esa web o ese correo. Si crees que es un error, escríbeme a ${SITE.email}.`,
         full: 'La cola de auditorías está completa. Vuelve a intentarlo dentro de un mes.',
         name: 'Escribe tu nombre (entre 2 y 80 caracteres).',
         email: 'Escribe un correo válido, por ejemplo nombre@dominio.es.',

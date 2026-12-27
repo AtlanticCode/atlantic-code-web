@@ -25,8 +25,7 @@ export interface AuditLimits {
   queueMonths: number;
 }
 
-export type Reservation =
-  { status: 'reserved'; month: string } | { status: 'duplicate' | 'pending' | 'full' };
+export type Reservation = { status: 'reserved'; month: string } | { status: 'duplicate' | 'full' };
 
 /** "YYYY-MM" in the site's time zone, `offset` months ahead. */
 export function monthKey(date: Date, offset = 0): string {
@@ -62,13 +61,11 @@ export async function reserveSlot(
   now: Date,
 ): Promise<Reservation> {
   const current = monthKey(now);
-  const refusal = async (): Promise<Reservation | null> => {
-    if (await repository.hasHost(details.host)) return { status: 'duplicate' };
-    if (await repository.hasPending(details.email, current)) return { status: 'pending' };
-    return null;
-  };
-  const refused = await refusal();
-  if (refused) return refused;
+  // One answer for both cases, so it does not reveal whether the website or the email is known.
+  const isDuplicate = async (): Promise<boolean> =>
+    (await repository.hasHost(details.host)) ||
+    (await repository.hasPending(details.email, current));
+  if (await isDuplicate()) return { status: 'duplicate' };
 
   for (let offset = 0; offset < queueMonths; offset += 1) {
     const month = monthKey(now, offset);
@@ -79,8 +76,7 @@ export async function reserveSlot(
       if (await repository.insert({ ...details, month, slot, createdAt: now }, current)) {
         return { status: 'reserved', month };
       }
-      const lost = await refusal();
-      if (lost) return lost;
+      if (await isDuplicate()) return { status: 'duplicate' };
     }
   }
   return { status: 'full' };

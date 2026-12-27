@@ -56,7 +56,10 @@ describe('audit queue', () => {
     const results = await Promise.all(
       ['a.es', 'b.es'].map((host) => reserveSlot(store, same(host), LIMITS, NOW)),
     );
-    expect(results.map(({ status }) => status).sort()).toEqual(['pending', 'reserved']);
+    expect(results.map(({ status }) => status).sort()).toEqual(['duplicate', 'reserved']);
+    await expect(reserveSlot(store, same('c.es'), LIMITS, NOW)).resolves.toEqual({
+      status: 'duplicate',
+    });
     const later = new Date('2027-01-15T12:00:00Z');
     await expect(reserveSlot(store, same('c.es'), LIMITS, later)).resolves.toMatchObject({
       status: 'reserved',

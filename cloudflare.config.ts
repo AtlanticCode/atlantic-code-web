@@ -1,21 +1,22 @@
 import { bindings, defineConfig } from 'cf/config';
-import { SITE } from './src/config/site.ts';
 
+// `astro dev` refuses to serve any file imported here, so the values shared with
+// src/config/site.ts are repeated; tests/unit/cloudflare-config.test.ts keeps them equal.
 export default defineConfig({
   worker: {
     name: 'atlantic-code-web',
     compatibilityDate: '2026-12-15',
     // Serves the site on the custom domain only; this also turns workers.dev off by default.
-    domains: [new URL(SITE.url).hostname],
+    domains: ['atlanticcode.dev'],
     env: {
       ASSETS: bindings.assets(),
       DB: bindings.d1({
         name: 'atlantic-code-audits',
-        ...(SITE.audits.databaseId && { id: SITE.audits.databaseId }),
+        id: '6057bed2-07f0-49e9-a07b-e06c1e809b82',
       }),
       EMAIL: bindings.sendEmail({
-        destinationAddress: SITE.email,
-        allowedSenderAddresses: [SITE.senderEmail],
+        destinationAddress: 'info@atlanticcode.dev',
+        allowedSenderAddresses: ['web@atlanticcode.dev'],
       }),
       TURNSTILE_SECRET_KEY: bindings.secret(),
     },

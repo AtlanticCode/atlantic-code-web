@@ -1,6 +1,6 @@
 # Pasos manuales en Cloudflare
 
-Nada de esto se ha hecho todavía. Sigue el orden. Los nombres de menú pueden cambiar.
+Guía de la configuración inicial, en orden, y de las tareas periódicas (apartado 10). La web ya está publicada, pero los ajustes del panel no se pueden comprobar desde el repositorio: revísalos ahí. Los nombres de menú pueden cambiar.
 
 > **Regla de oro:** no actives Email Routing en `atlanticcode.dev` y no toques sus registros MX (`smtp.google.com`). Si alguna pantalla lo pide, **para**.
 
@@ -109,22 +109,37 @@ Las primeras 3 respuestas deben ser `400` o `403` (las rechaza el endpoint) y la
 La compilación en Cloudflare falla a propósito mientras falte el ID de la base.
 
 1. Crea la base **con jurisdicción UE** (no se puede cambiar después): `npx cf d1 create --name atlantic-code-audits --jurisdiction eu`
-2. Copia el ID en `SITE.audits.databaseId` (`src/config/site.ts`) y haz commit.
+2. Copia el ID en `SITE.audits.databaseId` (`src/config/site.ts`) y en `cloudflare.config.ts`, y haz commit. Un test comprueba que coinciden.
 3. Crea la tabla: `npx cf d1 migrations apply <ID>`
 4. Tras desplegar, comprueba que `https://atlanticcode.dev/api/audit-slots` devuelve `{"free":5,"total":5}` y haz una solicitud de prueba. Bórrala: `DELETE FROM audit_requests WHERE host = '...'`
 
 Para pausar la campaña, pon `SITE.audits.enabled` en `false`.
 
-Limpieza mensual (la política promete borrar al año). Ejecútala en la consola de D1:
+**Fecha de entrega.** Si la base se creó antes de `0002_delivered_at.sql`, repite el paso 3: solo aplica las migraciones que falten. Al enviar cada informe, anótalo en la consola de D1:
+
+`UPDATE audit_requests SET delivered_at = date('now') WHERE host = '...'`
+
+Limpieza mensual (la política promete borrar un año después de entregar el informe). Las solicitudes sin entrega anotada cuentan desde su mes asignado. Ejecútala en la consola de D1:
 
 ```sql
-DELETE FROM audit_requests WHERE marketing = 0 AND month < strftime('%Y-%m', 'now', '-12 months');
-UPDATE audit_requests SET company = '' WHERE marketing = 1 AND month < strftime('%Y-%m', 'now', '-12 months');
+DELETE FROM audit_requests
+WHERE marketing = 0 AND CASE
+  WHEN delivered_at IS NULL THEN month < strftime('%Y-%m', 'now', '-12 months')
+  ELSE delivered_at <= date('now', '-1 year')
+END;
+
+UPDATE audit_requests SET company = ''
+WHERE marketing = 1 AND CASE
+  WHEN delivered_at IS NULL THEN month < strftime('%Y-%m', 'now', '-12 months')
+  ELSE delivered_at <= date('now', '-1 year')
+END;
 ```
 
-Si alguien llena la cola con webs ajenas o inventadas, o usa subdominios para repetir, borra esas filas: `DELETE FROM audit_requests WHERE email = '...'`. Antes de enviar novedades por primera vez, confirma que el correo es de quien lo pidió.
+La base no es la única copia: borra también, con el mismo plazo, los avisos de solicitud que llegaron a `info@` y los informes guardados.
 
-Para retirar un consentimiento: `UPDATE audit_requests SET marketing = 0 WHERE email = '...'`
+Si alguien llena la cola con webs ajenas o inventadas, o usa subdominios para repetir, borra esas filas: `DELETE FROM audit_requests WHERE lower(email) = lower('...')`. Antes de enviar novedades por primera vez, confirma que el correo es de quien lo pidió.
+
+Para retirar un consentimiento: `UPDATE audit_requests SET marketing = 0 WHERE lower(email) = lower('...')`
 
 ## Plan B
 

@@ -163,9 +163,15 @@ describe('handler', () => {
   it('logs no personal data when delivery fails', async () => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const deps = dependencies();
-    deps.mailer.send.mockRejectedValue(new Error(`rejected ${VALID.email}`));
-    await expect(handleContact(request(), deps)).resolves.toMatchObject({ status: 502 });
-    expect(log).toHaveBeenCalledWith('contact: mail delivery failed (unknown)');
+    for (const [error, reason] of [
+      [new TypeError(`rejected ${VALID.email}`), 'TypeError'],
+      [Object.assign(new Error(`rejected ${VALID.email}`), { code: 'E_LIMIT' }), 'E_LIMIT'],
+      [`rejected ${VALID.email}`, 'unknown'],
+    ] as const) {
+      deps.mailer.send.mockRejectedValueOnce(error);
+      await expect(handleContact(request(), deps)).resolves.toMatchObject({ status: 502 });
+      expect(log).toHaveBeenLastCalledWith(`contact: mail delivery failed (${reason})`);
+    }
     log.mockRestore();
   });
 });

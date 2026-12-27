@@ -25,7 +25,7 @@ export type ContactResult =
   | {
       ok: false;
       status: 400 | 403 | 405 | 409 | 413 | 415 | 502;
-      code: 'invalid' | 'turnstile' | 'server' | 'duplicate' | 'pending' | 'full';
+      code: 'invalid' | 'turnstile' | 'server' | 'duplicate' | 'full';
       locale: Locale;
       fields?: string[];
     };
@@ -139,10 +139,11 @@ async function deliver(mailer: Mailer, message: ContactMessage): Promise<boolean
   }
 }
 
-// Only the provider's error code: the message itself holds personal data.
+// Only the provider's error code or the error type: the message itself holds personal data.
 function logFailure(step: string, error: unknown): void {
-  const code = error instanceof Error && 'code' in error ? String(error.code) : 'unknown';
-  console.error(`contact: ${step} failed (${code})`);
+  const type = error instanceof Error ? error.name : 'unknown';
+  const reason = error instanceof Error && 'code' in error ? String(error.code) : type;
+  console.error(`contact: ${step} failed (${reason})`);
 }
 
 async function requestAudit(

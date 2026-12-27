@@ -16,9 +16,19 @@ function collectCspErrors(page: Page): string[] {
   return errors;
 }
 
-for (const [path, lang, title] of [
-  ['/', 'es', 'Apps y webs a medida para pymes y autónomos'],
-  ['/en/', 'en', 'Custom apps and websites for small businesses and freelancers'],
+for (const [path, lang, heading, title] of [
+  [
+    '/',
+    'es',
+    'Apps y webs a medida para pymes y autónomos',
+    'Apps y webs a medida en Canarias · Atlantic Code',
+  ],
+  [
+    '/en/',
+    'en',
+    'Custom apps and websites for small businesses and freelancers',
+    'Custom apps and websites in the Canaries · Atlantic Code',
+  ],
 ] as const) {
   test(`${path} loads in ${lang} without CSP errors or overflow`, async ({ page }) => {
     const cspErrors = collectCspErrors(page);
@@ -26,7 +36,8 @@ for (const [path, lang, title] of [
 
     expect(response?.headers()['content-security-policy']).toContain("default-src 'self'");
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
+    await expect(page).toHaveTitle(title);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
@@ -213,6 +224,49 @@ test('an audit request reports the assigned month', async ({ page }) => {
   await expect(page.getByRole('radio', { name: 'Contarte un proyecto' })).toBeChecked();
   await expect(page.getByLabel('Mensaje')).toBeVisible();
 });
+
+for (const [path, option, company, website, email, owner, consent, submit, text] of [
+  [
+    '/',
+    'Una auditoría web gratuita',
+    'Nombre de la empresa',
+    'Dirección de tu web',
+    'Correo',
+    /tengo autorización/,
+    /He leído y acepto/,
+    'Pedir auditoría',
+    'Ya hay una solicitud con esa web o ese correo.',
+  ],
+  [
+    '/en/',
+    'A free website audit',
+    'Company name',
+    'Your website address',
+    'Email',
+    /I am authorised/,
+    /I have read/,
+    'Request my audit',
+    'There is already a request for that website or email.',
+  ],
+] as const) {
+  test(`${path} gives one answer to any repeated audit request`, async ({ page }) => {
+    await page.route('**/api/contact', (route) =>
+      route.fulfill({ status: 409, json: { ok: false, code: 'duplicate' } }),
+    );
+    await page.goto(path);
+    await page.getByRole('radio', { name: option }).check();
+    await page.getByLabel(company).fill('Tienda Ana');
+    await page.getByLabel(website).fill('tienda.es');
+    await page.getByRole('textbox', { name: email }).fill('ana@example.com');
+    await page.getByRole('checkbox', { name: owner }).check();
+    await page.getByRole('checkbox', { name: consent }).check();
+    await expect(page.locator('input[name="cf-turnstile-response"]')).toHaveValue(/.+/);
+    await page.getByRole('button', { name: submit }).click();
+
+    await expect(page.getByRole('status')).toContainText(text);
+    await expect(page.getByRole('status')).toContainText(SITE.email);
+  });
+}
 
 test('the full name of the owner appears only on the legal pages', async ({ request }) => {
   for (const path of [

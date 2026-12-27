@@ -29,7 +29,8 @@ Sección para darte a conocer y crear una lista de contactos: 5 auditorías web 
 ## Especificación
 
 - **Formulario:** se amplía `POST /api/contact` (mismo Turnstile, honeypot y `Origin`). `schema.ts` valida según el tipo; URL solo `http(s)`, guardando el dominio normalizado. El servidor no visita esa URL.
-- **Cola:** lógica pura en `src/server/audits/`, con el repositorio inyectado. Tabla `audit_requests` (mes, plaza 1–5, dominio único, empresa, correo, idioma, fecha, consentimiento comercial). Unicidad de mes y plaza para que dos envíos simultáneos no ocupen la misma.
+- **Cola:** lógica pura en `src/server/audits/`, con el repositorio inyectado. Tabla `audit_requests` (mes, plaza 1–5, dominio único, empresa, correo, idioma, fecha, consentimiento comercial, fecha de entrega anotada a mano). Unicidad de mes y plaza para que dos envíos simultáneos no ocupen la misma.
+- **Solicitud repetida:** un único mensaje para web y correo, para no revelar cuál de los dos ya consta.
 - **Fallo del correo:** se libera la plaza y se muestra el error actual.
 - **Plazas libres:** `GET /api/audit-slots` devuelve solo un número; lo pide `contact-form.ts` una vez, al acercarse a la banda o al formulario, y lo muestra en los dos. Si falla, la banda dice cuántas auditorías hay al mes y el formulario no muestra contador.
 - **Configuración:** `src/config/site.ts` con campaña activa y cupo mensual.

@@ -1,13 +1,15 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import type { Database } from '../../src/server/audits/repository';
 
-/** An in-memory SQLite with the real migration, shaped like the D1 binding. */
+const MIGRATIONS = new URL('../../migrations/', import.meta.url);
+
+/** An in-memory SQLite with the real migrations, shaped like the D1 binding. */
 export function createTestDatabase(): Database {
   const sqlite = new DatabaseSync(':memory:');
-  sqlite.exec(
-    readFileSync(new URL('../../migrations/0001_audit_requests.sql', import.meta.url), 'utf8'),
-  );
+  for (const file of readdirSync(MIGRATIONS).sort()) {
+    sqlite.exec(readFileSync(new URL(file, MIGRATIONS), 'utf8'));
+  }
   return {
     prepare: (sql) => ({
       bind: (...values) => ({

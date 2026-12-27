@@ -103,7 +103,7 @@ Requisitos en [docs/specs/AC-1-auditorias.md](docs/specs/AC-1-auditorias.md). Us
 - **Nunca** activar Email Routing ni tocar los MX (el correo está en Google Workspace). Antes de dar de alta el envío debe existir un DMARC `p=none`.
 
 ## 8. Calidad
-ESLint flat (`typescript-eslint`, `eslint-plugin-astro`, accesibilidad), Prettier, `.editorconfig`, sin `any`. Vitest: validación, Turnstile, mailer, i18n, paridad ES/EN, contrastes. Playwright: ES y EN, selector, formulario (errores y envío simulado), `axe`. Conventional Commits con commitlint, husky y lint-staged. CI: `npm ci`, formato, lint, `astro check`, unitarios, build, Playwright, audit. Scripts: `dev`, `build`, `preview`, `check`, `lint`, `format`, `test`, `test:e2e`.
+ESLint flat (`typescript-eslint`, `eslint-plugin-astro`, accesibilidad), Prettier, `.editorconfig`, sin `any`. Vitest: validación, Turnstile, mailer, i18n, paridad ES/EN, contrastes. Playwright: ES y EN, selector, formulario (errores y envío simulado), `axe`, en Chromium, WebKit (escritorio e iPhone) y Firefox. Conventional Commits con commitlint, husky y lint-staged. CI: `npm ci`, formato, lint, `astro check`, unitarios, build, Playwright, audit. Scripts: `dev`, `build`, `preview`, `check`, `lint`, `format`, `test`, `test:e2e`.
 
 ## 9. Rendimiento, accesibilidad y SEO
 Lighthouse móvil ≥95 en las cuatro. WCAG 2.2 AA: saltar al contenido, jerarquía de títulos, landmarks, anillo de foco de 3 px, objetivos táctiles amplios, `lang`. Fuentes en subconjuntos con `swap` y precarga de las críticas. `title`, `description`, canonical, `hreflang` (es, en, x-default), Open Graph y Twitter Card con `og-image.png` 1200×630, sitemap, `robots.txt`, JSON-LD `ProfessionalService`.
