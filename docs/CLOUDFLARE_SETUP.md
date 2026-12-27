@@ -69,8 +69,10 @@ En las previsualizaciones por rama el formulario rechaza el envío (origen disti
 | TLS mínimo       | SSL/TLS → Edge Certificates | 1.2                                                          |
 | HSTS             | SSL/TLS → Edge Certificates | max-age 24 meses, includeSubDomains, sin preload             |
 | DNSSEC           | DNS → Settings              | Activar y añadir el DS en el registrador si no es Cloudflare |
-| Bot Fight Mode   | Security → Settings         | On                                                           |
+| Bot Fight Mode   | Security → Settings         | Off (ver abajo)                                              |
 | Reglas WAF       | Security → Security rules   | Conjunto gratuito gestionado activado                        |
+
+Bot Fight Mode va desactivado, junto con «JavaScript Detections» (`enable_js`): inyecta en cada página un script en línea que la CSP bloquea y que, si se ejecutara, crearía la cookie `cf_clearance`. En el plan gratuito no se pueden separar. Si aumenta el spam, se reactiva con `npx cf bot-management update -z atlanticcode.dev --fight-mode true --enable-js true`.
 
 HSTS con `includeSubDomains` obliga a HTTPS en **todos** los subdominios: comprueba que no tienes ninguno solo HTTP.
 
