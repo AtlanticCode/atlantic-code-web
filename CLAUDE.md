@@ -25,6 +25,7 @@ Astro (estático) + TypeScript `strictest` · Tailwind CSS 4 (`@tailwindcss/vite
 ## Ramas
 - `develop` es la rama de pruebas. Cada tarea empieza en una rama nueva creada a partir de `develop`.
 - Al terminar la tarea, mergear esa rama a `develop`.
+- `main` publica la web y está protegida: exige la CI (`verify`) también al administrador. Se publica solo cuando se pida, con un PR de `develop` a `main` (`gh pr create --base main --head develop`) y, con la CI en verde, `gh pr merge --merge`. Nunca push directo.
 
 ## Reglas que se cumplen siempre
 - Colores solo desde `src/styles/tokens.css`, usados con las clases de Tailwind que define `src/styles/theme.css`. Sin colores sueltos en componentes. Guía: `docs/DESIGN_SYSTEM.md`.

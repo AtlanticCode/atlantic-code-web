@@ -46,7 +46,7 @@ Revisión de código, UX, UI, diseño, accesibilidad, SEO, seguridad y legal. **
 | 10  | Confianza     | Nada demuestra experiencia: ni quién eres, ni trabajos, ni opiniones.                                                                                                       | Requiere material real y cambiar `SPECS.md`, que excluye «Sobre mí» y «Proyectos». No inventar nada.                         |
 | 11  | SEO           | Solo hay una página indexable por idioma, con títulos que empiezan por la marca.                                                                                            | Título: «Apps y webs a medida en Canarias · Atlantic Code». Después, una página por servicio si hay contenido propio.        |
 | 12  | Privacidad    | «Duplicada» y «pendiente» revelan si una web o un correo ya pidió auditoría. `queue.ts`, `es.ts`                                                                            | Un único mensaje para los dos casos.                                                                                         |
-| 13  | Proceso       | `main` publica en producción y nada en el repositorio obliga a esperar a la CI.                                                                                             | Proteger `main` en GitHub exigiendo el trabajo `verify`. Lo haces tú.                                                        |
+| 13  | Proceso       | `main` publica en producción y nada en el repositorio obliga a esperar a la CI.                                                                                             | Hecho el 2026-12-27: `main` exige el trabajo `verify`. Se publica con un PR desde `develop`.                                 |
 
 ### P3: pulido
 
