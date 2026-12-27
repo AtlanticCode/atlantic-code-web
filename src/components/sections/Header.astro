@@ -11,7 +11,7 @@ interface Props {
 }
 const { locale, page, dictionary: t } = Astro.props;
 const home = PAGE_PATHS.home[locale];
-const links = (['services', 'process', 'stack', 'contact'] as const).map((key) => ({
+const links = (['services', 'projects', 'process', 'stack', 'contact'] as const).map((key) => ({
   href: `${home}#${SECTION_IDS[key]}`,
   label: t.nav[key],
   isAction: key === 'contact',
@@ -20,7 +20,7 @@ const linkClass = 'inline-flex min-h-11 items-center text-inherit no-underline';
 ---
 
 {/* Sticky only where the links are always visible: the open menu would cover the section. */}
-<header class="on-deep relative z-20 bg-abyss min-[52rem]:sticky min-[52rem]:top-0">
+<header class="on-deep relative z-20 bg-abyss min-[58rem]:sticky min-[58rem]:top-0">
   <Container class="relative flex flex-wrap items-center gap-x-1 py-4 xs:gap-x-2">
     <a
       class="mr-auto inline-flex text-inherit no-underline"
@@ -29,7 +29,7 @@ const linkClass = 'inline-flex min-h-11 items-center text-inherit no-underline';
     >
       <Logo />
     </a>
-    <nav class="hidden min-[52rem]:mr-2 min-[52rem]:block" aria-label={t.nav.label}>
+    <nav class="hidden min-[58rem]:mr-2 min-[58rem]:block" aria-label={t.nav.label}>
       <ul class="m-0 flex list-plain items-center gap-6 p-0">
         {links.map(({ href, label, isAction }) => (
           <li>
@@ -55,7 +55,7 @@ const linkClass = 'inline-flex min-h-11 items-center text-inherit no-underline';
       names={t.languageSwitch.names}
     />
     {/* The chevron points up while the menu is open. */}
-    <details class="group min-[52rem]:hidden">
+    <details class="group min-[58rem]:hidden">
       <summary class="flex min-h-11 min-w-11 cursor-pointer list-none items-center gap-1.5 font-semibold after:size-2 after:-translate-y-1/4 after:rotate-45 after:border-r-2 after:border-b-2 after:border-foam group-open:after:translate-y-1/4 group-open:after:rotate-225 min-[28rem]:rounded-control min-[28rem]:border min-[28rem]:border-on-deep-muted min-[28rem]:px-3 [&::-webkit-details-marker]:hidden">
         {t.nav.menu}
       </summary>

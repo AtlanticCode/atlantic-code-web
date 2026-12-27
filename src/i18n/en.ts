@@ -17,6 +17,7 @@ export const en: Dictionary = {
     label: 'Main',
     menu: 'Menu',
     services: 'Services',
+    projects: 'Projects',
     process: 'How I work',
     stack: 'Technologies',
     contact: 'Contact',
@@ -58,6 +59,19 @@ export const en: Dictionary = {
         { title: 'All in writing', text: 'Price, timeline and scope, before we start.' },
         { title: 'Help after delivery', text: 'Maintenance when you need it.' },
       ],
+    },
+  },
+  projects: {
+    title: 'Projects',
+    workTitle: 'What I did',
+    cta: 'Visit the website',
+    casita: {
+      client: 'Bakery and café in Cruce de Arinaga, Gran Canaria',
+      text: 'A website where customers can check the menu and prices, search for a product, and find out how to order and how to get to the shop.',
+      work: ['Website design', 'Development and launch', 'Copy and menu', 'Maintenance'],
+      desktopAlt:
+        'Home page on a computer: logo, the headline “Roscones de Reyes” and a photo of a cream-filled Epiphany cake',
+      mobileAlt: 'The same home page on a phone, with the menu and buttons centred',
     },
   },
   process: {

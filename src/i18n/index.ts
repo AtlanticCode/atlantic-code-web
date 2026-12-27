@@ -17,6 +17,7 @@ export type PageId = keyof typeof PAGE_PATHS;
 
 export const SECTION_IDS = {
   services: 'servicios',
+  projects: 'proyectos',
   process: 'como-trabajo',
   stack: 'tecnologias',
   contact: 'contacto',

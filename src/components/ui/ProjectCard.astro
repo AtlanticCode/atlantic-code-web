@@ -1,0 +1,44 @@
+---
+import Button from './Button.astro';
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  name: string;
+  /** What the client does and where. */
+  client: string;
+  workTitle: string;
+  work: string[];
+  href: string;
+  cta: string;
+}
+const { name, client, workTitle, work, href, cta } = Astro.props;
+---
+
+{/* The "art" slot takes the screenshots of the project. */}
+<article class="grid items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
+  <div class="reveal min-w-0">
+    <slot name="art" />
+  </div>
+  <div>
+    <Heading level={3} class="mb-1">
+      {name}
+    </Heading>
+    <p class="mt-0 mb-5 text-muted">{client}</p>
+    <p class="mt-0 mb-6 text-lead">
+      <slot />
+    </p>
+    <p class="mt-0 mb-3 font-semibold">{workTitle}</p>
+    <ul class="mt-0 mb-8 grid list-plain gap-x-6 gap-y-2 p-0 sm:grid-cols-2 lg:grid-cols-1">
+      {work.map((item) => (
+        <li class="flex items-center gap-3">
+          <Icon name="check" class="text-ocean" />
+          {item}
+        </li>
+      ))}
+    </ul>
+    <Button href={href} variant="secondary">
+      {cta}
+    </Button>
+  </div>
+</article>

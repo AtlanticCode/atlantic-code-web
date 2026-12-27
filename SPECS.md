@@ -3,7 +3,7 @@
 Requisitos del sitio `https://atlanticcode.dev`. La marca sale de `docs/Atlantic Code, branding book.html`; si algo choca con la marca, gana la marca.
 
 ## 1. Objetivo y alcance
-Landing de una página para Atlantic Code (desarrollador freelance en Canarias): portada, servicios, cómo trabajo, tecnologías y contacto, más aviso legal, política de privacidad y 404. Sin "Sobre mí" ni "Proyectos". Español en `/` (por defecto) e inglés en `/en/`, con selector de idioma y `hreflang`. Rápida, accesible, segura y mantenible por una persona. Solo opciones **gratuitas** de Cloudflare.
+Landing de una página para Atlantic Code (desarrollador freelance en Canarias): portada, servicios, proyectos, cómo trabajo, tecnologías y contacto, más aviso legal, política de privacidad y 404. Sin "Sobre mí". Español en `/` (por defecto) e inglés en `/en/`, con selector de idioma y `hreflang`. Rápida, accesible, segura y mantenible por una persona. Solo opciones **gratuitas** de Cloudflare.
 
 ## 2. Plataforma
 | Tema | Decisión |
@@ -50,10 +50,11 @@ Volcán en forma de A, ola en zigzag y brasa hexagonal (SVG propio, `viewBox 0 0
 ## 4. Contenido
 Los textos viven solo en `src/i18n`. El inglés es una traducción natural, no literal.
 
-- **Cabecera:** logo, anclas (Servicios, Cómo trabajo, Tecnologías, Contacto), selector ES/EN. Por debajo de 52rem las anclas van tras un botón "Menú" (`details`, sin JavaScript). Desde 52rem queda fija y Contacto tiene aspecto de botón.
+- **Cabecera:** logo, anclas (Servicios, Proyectos, Cómo trabajo, Tecnologías, Contacto), selector ES/EN. Por debajo de 58rem las anclas van tras un botón "Menú" (`details`, sin JavaScript). Desde 58rem queda fija y Contacto tiene aspecto de botón.
 - **Portada:** etiqueta `SOFTWARE HECHO EN CANARIAS`; titular "Apps y webs a medida para pymes y autónomos"; subtítulo "Hablas directamente conmigo, acordamos precio y plazo antes de empezar y ves los avances cada semana."; botón "Hablemos de tu proyecto" → formulario y botón secundario "Ver servicios".
 - **Auditoría gratuita:** es la captación de clientes, así que destaca: panel con el degradado brasa, la única superficie grande en naranja de la web. Titular "¿Tu web te ayuda a vender? Te la reviso gratis", las cinco áreas revisadas, plazas libres reales, ilustración de un informe y botón "Pedir mi auditoría gratis", que abre el formulario ya en modo auditoría.
 - **Servicios:** tres tarjetas con ilustración (Apps móviles, Webs a medida y, a todo el ancho, Backends y APIs) y la lista "En todos los proyectos": trato directo, todo por escrito, ayuda tras la entrega.
+- **Proyectos:** trabajos reales de clientes, con su permiso. Hoy, La Casita del Dulce: capturas de escritorio y móvil, qué es, qué hice (diseño, desarrollo y publicación, textos y carta, mantenimiento) y botón "Ver la web". Sin cifras ni opiniones que no se puedan demostrar.
 - **Cómo trabajo:** cuatro pasos unidos por el zigzag: Entiendo lo que necesitas, Acordamos el plan, Revisamos avances, Entrega y mantenimiento.
 - **Tecnologías:** Flutter, Dart, Kotlin, Spring Boot, Astro, Next.js, Cloudflare. Etiquetas pequeñas con su icono de un solo color.
 - **Contacto:** "Cuéntame qué quieres mejorar"; selector "¿Qué necesitas?" (contar un proyecto o una auditoría gratuita), que cambia los campos y el botón; el correo en texto y "Islas Canarias".
@@ -63,9 +64,9 @@ Los textos viven solo en `src/i18n`. El inglés es una traducción natural, no l
 
 ## 5. Arquitectura
 ```
-src/components/ui/        Button, Section, ServiceCard, ChoiceGroup, Alert, FormField…
-src/components/sections/  Header, Hero, AuditBanner, Services, Process, Stack, Contact, Footer;
-                          HeroScene y ServiceArt (ilustraciones)
+src/components/ui/        Button, Section, ServiceCard, ProjectCard, ChoiceGroup, Alert, FormField…
+src/components/sections/  Header, Hero, AuditBanner, Services, Projects, Process, Stack, Contact, Footer;
+                          HeroScene y ServiceArt (ilustraciones), ProjectArt (capturas)
 src/layouts/              BaseLayout (head, SEO, skip link, landmarks), HomePage, LegalPage
 src/i18n/                 es.ts, en.ts, index.ts, types.ts
 src/pages/                index, en/index, aviso-legal, politica-privacidad,

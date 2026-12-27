@@ -1,0 +1,31 @@
+---
+import { PROJECTS } from '../../config/site';
+import { SECTION_IDS, type Dictionary } from '../../i18n';
+import Heading from '../ui/Heading.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+import Section from '../ui/Section.astro';
+import ProjectArt from './ProjectArt.astro';
+
+interface Props {
+  dictionary: Dictionary;
+}
+const { projects: t } = Astro.props.dictionary;
+const { name, url } = PROJECTS.casita;
+---
+
+<Section id={SECTION_IDS.projects} labelledby="projects-title" tone="gradient">
+  <Heading level={2} id="projects-title">
+    {t.title}
+  </Heading>
+  <ProjectCard
+    name={name}
+    client={t.casita.client}
+    workTitle={t.workTitle}
+    work={t.casita.work}
+    href={url}
+    cta={t.cta}
+  >
+    <ProjectArt slot="art" desktopAlt={t.casita.desktopAlt} mobileAlt={t.casita.mobileAlt} />
+    {t.casita.text}
+  </ProjectCard>
+</Section>

@@ -39,7 +39,7 @@ Astro (estático) + TypeScript `strictest` · Tailwind CSS 4 (`@tailwindcss/vite
 - Sin scripts ni estilos en línea (la CSP no permite `unsafe-inline`).
 - Sin JS de cliente salvo formulario y Turnstile.
 - Dependencias, skills, plugins o MCP nuevos: preguntar antes.
-- Ilustraciones de la interfaz: SVG propios con los tokens. Imágenes de mapa de bits solo con la skill `agy-images`; nunca `--dangerously-skip-permissions`.
+- Ilustraciones de la interfaz: SVG propios con los tokens. Imágenes de mapa de bits solo con la skill `agy-images`; nunca `--dangerously-skip-permissions`. Excepción: las capturas reales de proyectos, con `scripts/capture-project.mjs` y permiso del cliente.
 - Commits pequeños en Conventional Commits, con las comprobaciones en verde.
 
 ## Subagentes (`.claude/agents/`)
