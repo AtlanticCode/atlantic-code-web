@@ -47,6 +47,7 @@ Un color de texto o un degradado nuevo se añade también a `tests/unit/contrast
 | `Alert`                 | Resultado de una acción: icono y color, nunca solo color                                                                      |
 | `ZigzagLine`            | Une dos pasos de un proceso; se dibuja al bajar                                                                               |
 | `ServiceCard`           | Un servicio; `featured` en una sola tarjeta del grupo, a todo el ancho                                                        |
+| `ProjectCard`           | Un proyecto de cliente, a todo el ancho; las capturas van en la ranura `art`                                                  |
 | `FeatureItem`           | Lista corta de lo que incluye el trabajo                                                                                      |
 | `Badge`, `Icon`         | Etiquetas cortas; iconos decorativos junto a un texto                                                                         |
 

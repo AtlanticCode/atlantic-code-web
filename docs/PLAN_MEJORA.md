@@ -1,19 +1,21 @@
 # Plan de mejora (2026-12-23)
 
-Revisión de código, UX, UI, diseño, accesibilidad, SEO, seguridad y legal. **Hecho en código:** fase 1 (puntos 1 y 3), fase 2 (puntos 5 a 8 y los P3 de interfaz), fase 3 (punto 12 y conservación), fase 4 (punto 9 y el título del punto 11) y fase 5 (resto de P3; varios los resolvió el rediseño). **Pendiente de contenido propio:** una página por servicio (punto 11). **Pendiente en D1:** aplicar la migración `0002` y anotar cada entrega (`CLOUDFLARE_SETUP.md`, apartado 10). **Pendiente en el panel:** desactivar la inyección automática de Web Analytics antes de publicar en `main`, o las visitas se contarán dos veces.
+Revisión de código, UX, UI, diseño, accesibilidad, SEO, seguridad y legal. **Hecho en código:** fase 1 (puntos 1 y 3), fase 2 (puntos 5 a 8 y los P3 de interfaz), fase 3 (punto 12 y conservación), fase 4 (punto 9 y el título del punto 11) y fase 5 (resto de P3; varios los resolvió el rediseño). **Pendiente de contenido propio:** una página por servicio (punto 11). La migración `0002` se aplicó en D1 el 2026-12-27; queda anotar cada entrega (`CLOUDFLARE_SETUP.md`, apartado 10). **Pendiente en el panel:** desactivar la inyección automática de Web Analytics antes de publicar en `main`, o las visitas se contarán dos veces.
 
 **Veredicto:** la base es buena y no hay ningún fallo que impida usar la web. Lo urgente está en la configuración de Cloudflare y en los textos legales, no en el código. Nota técnica (escala de `impeccable`): **18/20**.
 
 ## Medidas en producción
 
-| Prueba                        | Resultado                                                                       |
-| ----------------------------- | ------------------------------------------------------------------------------- |
-| Lighthouse móvil, rendimiento | 7 de 8 pasadas con 100; una en ES con 84 (TBT de 630 ms, con Turnstile cargado) |
-| Lighthouse, resto             | Accesibilidad 100, SEO 100, **buenas prácticas 92** (por P1-2)                  |
-| LCP / CLS                     | 1,0 s en 7 de 8 pasadas (1,6 s en la de 84) / 0                                 |
-| axe                           | 0 fallos en portada ES/EN, legales, 404, menú abierto y formulario con errores  |
-| Cookies                       | Ninguna, tampoco con el Turnstile real                                          |
-| `npm audit`                   | 0 vulnerabilidades                                                              |
+Lighthouse 13.9.1 repetido el 2026-12-27, tres pasadas por portada (ES y EN), con el rediseño publicado y Bot Fight Mode desactivado. El resto de filas son del 2026-12-23.
+
+| Prueba                        | Resultado                                                                         |
+| ----------------------------- | --------------------------------------------------------------------------------- |
+| Lighthouse móvil, rendimiento | 100 en las 6 pasadas, TBT de 0 ms (el 23: 100 en 7 de 8 y una con 84)             |
+| Lighthouse, resto             | Accesibilidad, buenas prácticas y SEO, 100 (el 23: buenas prácticas 92, por P1-2) |
+| LCP / CLS                     | 1,2 s / 0 (el 23: 1,0 s en 7 de 8 pasadas / 0)                                    |
+| axe                           | 0 fallos en portada ES/EN, legales, 404, menú abierto y formulario con errores    |
+| Cookies                       | Ninguna, tampoco con el Turnstile real                                            |
+| `npm audit`                   | 0 vulnerabilidades                                                                |
 
 ## Qué está bien (no tocar)
 
@@ -30,7 +32,7 @@ Revisión de código, UX, UI, diseño, accesibilidad, SEO, seguridad y legal. **
 | #   | Problema                                                                       | Evidencia                                                                                                                                                            | Cómo se arregla                                                                                                                                        | Quién               |
 | --- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
 | 1   | **Analítica activa sin declararla.** La política de privacidad no la menciona. | El HTML publicado lleva el script de Web Analytics, pero `webAnalyticsToken` está vacío en `src/config/site.ts`: lo inyecta Cloudflare.                              | Desactivar la inyección automática en el panel y poner el token en `site.ts`; el párrafo legal aparece solo. Si no la quieres, basta con desactivarla. | Tú (panel) + código |
-| 2   | **Script en línea de Cloudflare bloqueado por la CSP** en cada visita.         | Error de consola con `__CF$cv$params`; baja buenas prácticas a 92. Probablemente es la detección de bots de Bot Fight Mode.                                          | Desactivar esa detección, o Bot Fight Mode si no se puede separar. No relajar la CSP: hoy ese script no hace nada.                                     | Tú (panel)          |
+| 2   | **Script en línea de Cloudflare bloqueado por la CSP** en cada visita.         | Error de consola con `__CF$cv$params`; baja buenas prácticas a 92. Probablemente es la detección de bots de Bot Fight Mode.                                          | Hecho el 2026-12-27: Bot Fight Mode y su detección, desactivados (no se pueden separar). Sin errores de consola ni cookies.                            | Tú (panel)          |
 | 3   | **El titular legal puede estar incompleto.**                                   | `src/i18n/legal/es.ts`: «Titular: Atlantic Code, con NIF 42210834S». Ese formato de NIF es de persona física y el art. 10 LSSI pide el nombre o denominación social. | Añadir nombre y apellidos en ES y EN, tras confirmarlo en la revisión profesional pendiente.                                                           | Tú (dato) + código  |
 | 4   | **La cola de auditorías se puede llenar o bloquear.**                          | `src/server/audits/queue.ts`: 30 solicitudes con correos inventados ocupan 6 meses, y cualquiera puede pedir la web de otro. Exige resolver Turnstile cada vez.      | Que la solicitud quede «pendiente» y solo ocupe plaza cuando la apruebes. Alternativa: confirmar por correo (hoy fuera de alcance en AC-1).            | Decisión + código   |
 
@@ -43,10 +45,10 @@ Revisión de código, UX, UI, diseño, accesibilidad, SEO, seguridad y legal. **
 | 7   | UX            | Los errores del formulario siguen visibles mientras corriges, hasta volver a enviar. `contact-form.ts`                                                                      | Revalidar al escribir solo los campos marcados como erróneos y limpiar el estado anterior.                                   |
 | 8   | UX            | El campo trampa se llama `website`: si el autocompletado lo rellena, el mensaje se descarta y la persona ve «enviado». Riesgo no reproducido. `Contact.astro`, `handler.ts` | Darle un nombre neutro y actualizar los tests.                                                                               |
 | 9   | Textos        | El subtítulo empieza por «También sistemas a medida», que es secundario; en inglés dice otra cosa («back-end systems»).                                                     | ES: «Acordamos precio y plazo antes de empezar, y ves los avances cada semana. Hablas directamente conmigo.» EN equivalente. |
-| 10  | Confianza     | Nada demuestra experiencia: ni quién eres, ni trabajos, ni opiniones.                                                                                                       | Requiere material real y cambiar `SPECS.md`, que excluye «Sobre mí» y «Proyectos». No inventar nada.                         |
+| 10  | Confianza     | Nada demuestra experiencia: ni quién eres, ni trabajos, ni opiniones.                                                                                                       | Primer proyecto publicado en la sección Proyectos (2026-12-27). Faltan opiniones reales. No inventar nada.                   |
 | 11  | SEO           | Solo hay una página indexable por idioma, con títulos que empiezan por la marca.                                                                                            | Título: «Apps y webs a medida en Canarias · Atlantic Code». Después, una página por servicio si hay contenido propio.        |
 | 12  | Privacidad    | «Duplicada» y «pendiente» revelan si una web o un correo ya pidió auditoría. `queue.ts`, `es.ts`                                                                            | Un único mensaje para los dos casos.                                                                                         |
-| 13  | Proceso       | `main` publica en producción y nada en el repositorio obliga a esperar a la CI.                                                                                             | Proteger `main` en GitHub exigiendo el trabajo `verify`. Lo haces tú.                                                        |
+| 13  | Proceso       | `main` publica en producción y nada en el repositorio obliga a esperar a la CI.                                                                                             | Hecho el 2026-12-27: `main` exige el trabajo `verify`. Se publica con un PR desde `develop`.                                 |
 
 ### P3: pulido
 
@@ -74,16 +76,16 @@ Cada fase es una rama desde `develop`, con commits pequeños y las comprobacione
 | 3    | `fix/auditorias`               | 12, conservación                | Tests de cola y migración D1; `security-reviewer`                      |
 | 4    | `feat/textos-seo`              | 9, 11                           | Tests de i18n; skill `copywriting`                                     |
 | 5    | `chore/mantenimiento`          | Resto de P3                     | CI completa y tests en WebKit y Firefox                                |
-| 6    | `feat/confianza`               | 10                              | Cuando haya material real                                              |
+| 6    | `feat/confianza`               | 10                              | Proyecto hecho en `feat/proyectos`; opiniones, cuando las haya         |
 
-La migración de la fase 3 se aplica en D1 a mano. La web no usa la columna nueva, así que no bloquea la publicación, pero hace falta antes de anotar entregas o hacer la limpieza.
+La migración de la fase 3 está aplicada en D1 desde el 2026-12-27: ya se pueden anotar entregas y usar la limpieza nueva.
 
 ## Decisiones tomadas (2026-12-23)
 
 1. **Analítica:** se mantiene, declarada en la política.
 2. **Titular:** nombre completo solo en el aviso legal y la política de privacidad.
 3. **Auditorías (punto 4):** se queda como está; las solicitudes se revisan a mano. Las falsas se borran como indica `CLOUDFLARE_SETUP.md`, apartado 10.
-4. **Confianza (punto 10):** no hay proyectos ni opiniones publicables. La fase 6 queda aparcada.
+4. **Confianza (punto 10):** no había proyectos ni opiniones publicables. Desde el 2026-12-27 se muestra La Casita del Dulce, con permiso del cliente; las opiniones siguen pendientes.
 
 ## Herramientas del proyecto
 
@@ -100,4 +102,4 @@ La migración de la fase 3 se aplica en D1 a mano. La web no usa la columna nuev
 
 ## Sin comprobar
 
-Lector de pantalla real, Safari en un iPhone real (los tests usan su motor, WebKit), envío real del formulario, regla de límite de peticiones, jurisdicción de la base D1 y ajustes del panel de Cloudflare.
+Lector de pantalla real, Safari en un iPhone real (los tests usan su motor, WebKit), envío real del formulario, regla de límite de peticiones y ajustes del panel de Cloudflare. La jurisdicción UE de la base D1 se comprobó el 2026-12-27.

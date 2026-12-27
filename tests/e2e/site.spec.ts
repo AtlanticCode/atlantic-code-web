@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { SITE } from '../../src/config/site';
+import { PROJECTS, SITE } from '../../src/config/site';
 
 async function seriousViolations(page: Page) {
   const { violations } = await new AxeBuilder({ page }).exclude('.cf-turnstile').analyze();
@@ -61,6 +61,8 @@ for (const [width, collapsed] of [
   [390, true],
   [448, true],
   [768, true],
+  [927, true],
+  [928, false],
   [1024, false],
   [1440, false],
 ] as const) {
@@ -81,11 +83,11 @@ for (const [width, collapsed] of [
         expect(await menu.boundingBox()).toEqual(closed);
       }
       const nav = page.getByRole('navigation', { name: /^(Principal|Main)$/ });
-      await expect(nav.getByRole('link')).toHaveCount(4);
+      await expect(nav.getByRole('link')).toHaveCount(5);
       const tops = await nav
         .getByRole('link')
         .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().top));
-      expect(new Set(tops).size).toBe(collapsed ? 4 : 1);
+      expect(new Set(tops).size).toBe(collapsed ? 5 : 1);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
@@ -99,11 +101,38 @@ test('every illustration has a description', async ({ page }) => {
     await page.goto(path);
     const labels = await page
       .getByRole('img')
-      .evaluateAll((drawings) => drawings.map((drawing) => drawing.getAttribute('aria-label')));
-    expect(labels).toHaveLength(5);
+      .evaluateAll((drawings) =>
+        drawings.map(
+          (drawing) => drawing.getAttribute('aria-label') ?? drawing.getAttribute('alt'),
+        ),
+      );
+    expect(labels).toHaveLength(7);
     for (const label of labels) expect(label?.length).toBeGreaterThan(10);
   }
 });
+
+for (const [path, menu, cta] of [
+  ['/', 'Proyectos', 'Ver la web'],
+  ['/en/', 'Projects', 'Visit the website'],
+] as const) {
+  test(`${path} shows the client project and links to it`, async ({ page }) => {
+    await page.goto(path);
+    const section = page.getByRole('region', { name: menu });
+    await expect(section.getByRole('heading', { name: PROJECTS.casita.name })).toBeVisible();
+    await expect(section.getByRole('link', { name: cta })).toHaveAttribute(
+      'href',
+      PROJECTS.casita.url,
+    );
+    await section.scrollIntoViewIfNeeded();
+    for (const image of await section.getByRole('img').all()) {
+      await image.scrollIntoViewIfNeeded();
+      await expect(image).toHaveJSProperty('complete', true);
+      expect(
+        await image.evaluate((node) => (node as HTMLImageElement).naturalWidth),
+      ).toBeGreaterThan(0);
+    }
+  });
+}
 
 test('the hero scene has a description and settles in under five seconds', async ({ page }) => {
   const endTimes = () =>

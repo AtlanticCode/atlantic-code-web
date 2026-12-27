@@ -12,6 +12,23 @@ Se generó con el CLI de Codex (`codex exec`, sesión de ChatGPT) el 2026-12-20,
 
 `public/og-image.png` se compone con `node scripts/build-og-image.mjs` (usa `og-background.webp`); vuelve a ejecutarlo si cambias ese fondo o el titular.
 
+## Capturas de proyectos
+
+Son capturas reales de la web del cliente, publicadas con su permiso; no se generan con IA.
+
+| Archivo                         | Uso                                      | Tamaño     |
+| ------------------------------- | ---------------------------------------- | ---------- |
+| `casita-del-dulce-desktop.webp` | Sección Proyectos, ventana de escritorio | 1280 × 800 |
+| `casita-del-dulce-mobile.webp`  | Sección Proyectos, móvil                 | 480 × 960  |
+
+Muestran la portada del 2026-12-27, con la campaña de Reyes. Para repetirlas cuando cambie:
+
+```sh
+node scripts/capture-project.mjs https://www.lacasitadeldulce.app casita-del-dulce
+```
+
+Si cambia lo que se ve, revisa también `desktopAlt` y `mobileAlt` en `src/i18n`.
+
 ## Cómo generarlas
 
 **Con el script** (añade el estilo de marca, recorta y convierte a WebP): usa el comando de cada imagen.

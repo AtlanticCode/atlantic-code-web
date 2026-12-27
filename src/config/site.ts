@@ -22,6 +22,11 @@ export const SITE = {
   },
 } as const;
 
+/** Client work shown on the landing, with the client's permission. */
+export const PROJECTS = {
+  casita: { name: 'La Casita del Dulce', url: 'https://www.lacasitadeldulce.app/' },
+} as const;
+
 /** Proper names, identical in every language. */
 export const TECHNOLOGIES = [
   'Flutter',
