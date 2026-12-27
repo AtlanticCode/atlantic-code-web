@@ -45,7 +45,7 @@ Lighthouse 13.9.1 repetido el 2026-12-27, tres pasadas por portada (ES y EN), co
 | 7   | UX            | Los errores del formulario siguen visibles mientras corriges, hasta volver a enviar. `contact-form.ts`                                                                      | Revalidar al escribir solo los campos marcados como erróneos y limpiar el estado anterior.                                   |
 | 8   | UX            | El campo trampa se llama `website`: si el autocompletado lo rellena, el mensaje se descarta y la persona ve «enviado». Riesgo no reproducido. `Contact.astro`, `handler.ts` | Darle un nombre neutro y actualizar los tests.                                                                               |
 | 9   | Textos        | El subtítulo empieza por «También sistemas a medida», que es secundario; en inglés dice otra cosa («back-end systems»).                                                     | ES: «Acordamos precio y plazo antes de empezar, y ves los avances cada semana. Hablas directamente conmigo.» EN equivalente. |
-| 10  | Confianza     | Nada demuestra experiencia: ni quién eres, ni trabajos, ni opiniones.                                                                                                       | Requiere material real y cambiar `SPECS.md`, que excluye «Sobre mí» y «Proyectos». No inventar nada.                         |
+| 10  | Confianza     | Nada demuestra experiencia: ni quién eres, ni trabajos, ni opiniones.                                                                                                       | Primer proyecto publicado en la sección Proyectos (2026-12-27). Faltan opiniones reales. No inventar nada.                   |
 | 11  | SEO           | Solo hay una página indexable por idioma, con títulos que empiezan por la marca.                                                                                            | Título: «Apps y webs a medida en Canarias · Atlantic Code». Después, una página por servicio si hay contenido propio.        |
 | 12  | Privacidad    | «Duplicada» y «pendiente» revelan si una web o un correo ya pidió auditoría. `queue.ts`, `es.ts`                                                                            | Un único mensaje para los dos casos.                                                                                         |
 | 13  | Proceso       | `main` publica en producción y nada en el repositorio obliga a esperar a la CI.                                                                                             | Hecho el 2026-12-27: `main` exige el trabajo `verify`. Se publica con un PR desde `develop`.                                 |
@@ -76,7 +76,7 @@ Cada fase es una rama desde `develop`, con commits pequeños y las comprobacione
 | 3    | `fix/auditorias`               | 12, conservación                | Tests de cola y migración D1; `security-reviewer`                      |
 | 4    | `feat/textos-seo`              | 9, 11                           | Tests de i18n; skill `copywriting`                                     |
 | 5    | `chore/mantenimiento`          | Resto de P3                     | CI completa y tests en WebKit y Firefox                                |
-| 6    | `feat/confianza`               | 10                              | Cuando haya material real                                              |
+| 6    | `feat/confianza`               | 10                              | Proyecto hecho en `feat/proyectos`; opiniones, cuando las haya         |
 
 La migración de la fase 3 está aplicada en D1 desde el 2026-12-27: ya se pueden anotar entregas y usar la limpieza nueva.
 
@@ -85,7 +85,7 @@ La migración de la fase 3 está aplicada en D1 desde el 2026-12-27: ya se puede
 1. **Analítica:** se mantiene, declarada en la política.
 2. **Titular:** nombre completo solo en el aviso legal y la política de privacidad.
 3. **Auditorías (punto 4):** se queda como está; las solicitudes se revisan a mano. Las falsas se borran como indica `CLOUDFLARE_SETUP.md`, apartado 10.
-4. **Confianza (punto 10):** no hay proyectos ni opiniones publicables. La fase 6 queda aparcada.
+4. **Confianza (punto 10):** no había proyectos ni opiniones publicables. Desde el 2026-12-27 se muestra La Casita del Dulce, con permiso del cliente; las opiniones siguen pendientes.
 
 ## Herramientas del proyecto
 
