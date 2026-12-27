@@ -3,6 +3,7 @@ import AuditBanner from '../components/sections/AuditBanner.astro';
 import Contact from '../components/sections/Contact.astro';
 import Hero from '../components/sections/Hero.astro';
 import Process from '../components/sections/Process.astro';
+import Projects from '../components/sections/Projects.astro';
 import Services from '../components/sections/Services.astro';
 import Stack from '../components/sections/Stack.astro';
 import { SITE } from '../config/site';
@@ -20,6 +21,7 @@ const t = getDictionary(locale);
   <Hero dictionary={t} />
   {SITE.audits.enabled && <AuditBanner dictionary={t} />}
   <Services dictionary={t} />
+  <Projects dictionary={t} />
   <Process dictionary={t} />
   <Stack dictionary={t} />
   <Contact locale={locale} dictionary={t} />

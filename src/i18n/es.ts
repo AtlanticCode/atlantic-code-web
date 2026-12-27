@@ -16,6 +16,7 @@ export const es = {
     label: 'Principal',
     menu: 'Menú',
     services: 'Servicios',
+    projects: 'Proyectos',
     process: 'Cómo trabajo',
     stack: 'Tecnologías',
     contact: 'Contacto',
@@ -57,6 +58,19 @@ export const es = {
         { title: 'Todo por escrito', text: 'Precio, plazo y alcance, antes de empezar.' },
         { title: 'Ayuda tras la entrega', text: 'Mantenimiento cuando lo necesites.' },
       ],
+    },
+  },
+  projects: {
+    title: 'Proyectos',
+    workTitle: 'Qué hice',
+    cta: 'Ver la web',
+    casita: {
+      client: 'Pastelería y cafetería en Cruce de Arinaga, Gran Canaria',
+      text: 'Una web para que sus clientes consulten la carta con precios, busquen un producto y sepan cómo llegar y encargar.',
+      work: ['Diseño de la web', 'Desarrollo y publicación', 'Textos y carta', 'Mantenimiento'],
+      desktopAlt:
+        'Portada de la web en un ordenador: logotipo, titular «Roscones de Reyes» y foto de un roscón relleno de crema',
+      mobileAlt: 'La misma portada en un móvil, con el menú y los botones centrados',
     },
   },
   process: {

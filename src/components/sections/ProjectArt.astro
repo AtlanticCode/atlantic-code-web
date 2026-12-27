@@ -1,0 +1,39 @@
+---
+// Real screenshots of the client's website, taken with scripts/capture-project.mjs.
+import { Image } from 'astro:assets';
+import desktop from '../../assets/images/casita-del-dulce-desktop.webp';
+import mobile from '../../assets/images/casita-del-dulce-mobile.webp';
+
+interface Props {
+  desktopAlt: string;
+  mobileAlt: string;
+}
+const { desktopAlt, mobileAlt } = Astro.props;
+---
+
+{/* The phone hangs below the browser window: the padding keeps its place. */}
+<div class="relative pr-4 pb-10 sm:pr-8">
+  <div class="overflow-hidden rounded-card border border-line bg-abyss shadow-raised">
+    <div class="flex gap-1.5 px-4 py-2.5" aria-hidden="true">
+      {[0, 1, 2].map(() => (
+        <span class="size-2 rounded-control bg-on-deep-muted" />
+      ))}
+    </div>
+    <Image
+      class="block h-auto w-full"
+      src={desktop}
+      alt={desktopAlt}
+      widths={[480, 720, 960, desktop.width]}
+      sizes="(min-width: 73rem) 40rem, (min-width: 64rem) 55vw, 92vw"
+    />
+  </div>
+  <div class="absolute right-0 bottom-0 w-1/4 overflow-hidden rounded-card border-4 border-abyss bg-abyss shadow-raised">
+    <Image
+      class="block h-auto w-full"
+      src={mobile}
+      alt={mobileAlt}
+      widths={[160, 320, mobile.width]}
+      sizes="(min-width: 73rem) 11rem, (min-width: 64rem) 15vw, 24vw"
+    />
+  </div>
+</div>
